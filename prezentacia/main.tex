@@ -1,0 +1,76 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usetheme{default} % pomenovanie po mestách kde sa konali konferencie
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[slovak]{babel}
+
+\title{Názov bakalarskej prace}
+\author{Alexander Kolcak}
+\institute{Fakulta chemickej a potravinarskej technologie}
+\date{\today}
+
+\begin{document}
+\begin{frame} % začiatok slajdu
+    \titlepage
+\end{frame}
+
+\begin{frame}{Obsah} % Fixed brackets -> braces
+    \tableofcontents
+\end{frame}
+
+\section{Motivacia a ciele}
+\section{Metodika} % Fixed typo in section title
+\section{Vysledky a diskusia}
+\section{Zaver}
+
+\begin{frame}{Prvy snimok} % Fixed brackets -> braces
+    Toto je prvy snimok
+\end{frame}
+
+\begin{frame}{Ciel prace}
+    \begin{itemize}
+        \item Ciel 
+        \item Ciel
+        \item Ciel
+    \end{itemize}
+
+    \begin{enumerate} % Fixed spelling (enumerate)
+        \item dcsk
+        \item sadvv
+        \item sadvv
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Zvyraznene bloky}
+    \begin{block}{Hlavna otazka}
+        Toto je priklad
+    \end{block}
+
+    \begin{exampleblock}{Priklad}
+        Toto je priklad
+    \end{exampleblock} % Fixed closing tag
+\end{frame}
+
+\begin{frame}{Dva stlpce}
+    \begin{columns} % Combined into one columns environment so they sit side-by-side
+        \begin{column}{0.45\textwidth} % Fixed brackets -> braces
+            \begin{itemize}
+                \item vfdve
+                \item dfv
+                \item dsv
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.45\textwidth} % Fixed brackets -> braces
+            \begin{itemize}
+                \item vfdve
+                \item dfv
+                \item dsv
+            \end{itemize}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\end{document}

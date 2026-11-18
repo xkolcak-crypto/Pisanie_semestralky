@@ -46,8 +46,7 @@
 \RequirePackage{mathtools}
 \RequirePackage{dcolumn}
 \RequirePackage{nicefrac}
-\RequirePackage{siunitx}
-
+%\RequirePackage{siunitx}
 %----------------------------------------------------------------%
 
 %----------------------------------------------------------------%
@@ -61,7 +60,7 @@
 \RequirePackage{wrapfig}
 \RequirePackage{placeins}
 \RequirePackage{bbm}
-\RequirePackage[hang,bf]{caption}
+%\RequirePackage[hang,bf]{caption}
 \RequirePackage{etoolbox}
 \RequirePackage{tabularx}
 \RequirePackage{paralist}
