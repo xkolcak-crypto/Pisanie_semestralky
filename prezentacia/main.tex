@@ -1,61 +1,97 @@
 \documentclass[aspectratio=169]{beamer}
-
-\usetheme{default} % pomenovanie po mestách kde sa konali konferencie
+\usetheme{Goettingen}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[slovak]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{appendixnumberbeamer}
+\pgfplotsset{compat=1.18}
+\graphicspath{{images/}}
 
-\title{Názov bakalarskej prace}
+\newlength\figureheight
+\newlength\figurewidth
+
+\setbeamertemplate{navigation symbols}{}
+
+\title{Názov bakalárskej práce}
 \author{Alexander Kolcak}
-\institute{Fakulta chemickej a potravinarskej technologie}
+\institute{Fakulta chemickej a potravinárskej technológie}
 \date{\today}
 
 \begin{document}
-\begin{frame} % začiatok slajdu
+
+\begin{frame}
     \titlepage
 \end{frame}
 
-\begin{frame}{Obsah} % Fixed brackets -> braces
+\begin{frame}{Obsah}
     \tableofcontents
 \end{frame}
 
-\section{Motivacia a ciele}
-\section{Metodika} % Fixed typo in section title
-\section{Vysledky a diskusia}
-\section{Zaver}
+% Sekcie umiestňujte vždy pred slajdy, do ktorých patria:
+\section{Motivácia a ciele}
 
-\begin{frame}{Prvy snimok} % Fixed brackets -> braces
-    Toto je prvy snimok
+\begin{frame}{Prvý snímok}
+    Toto je prvý snímok
 \end{frame}
 
-\begin{frame}{Ciel prace}
+\begin{frame}{Cieľ práce}
     \begin{itemize}
-        \item Ciel 
-        \item Ciel
-        \item Ciel
+        \item Cieľ 
+        \item Cieľ
+        \item Cieľ
     \end{itemize}
 
-    \begin{enumerate} % Fixed spelling (enumerate)
+    \begin{enumerate}
         \item dcsk
         \item sadvv
         \item sadvv
     \end{enumerate}
 \end{frame}
 
-\begin{frame}{Zvyraznene bloky}
-    \begin{block}{Hlavna otazka}
-        Toto je priklad
-    \end{block}
+\section{Metodika}
 
-    \begin{exampleblock}{Priklad}
-        Toto je priklad
-    \end{exampleblock} % Fixed closing tag
+\begin{frame}{Tabuľka}
+    \centering
+    {\large
+    \begin{tabular}{ccc}
+    \toprule
+    & \multicolumn{1}{c}{Meno} & \multicolumn{1}{c}{Predmet} \\ % OPRAVA: pridané \\
+    \midrule
+    1 & f & f \\
+    1 & f & f \\
+    \bottomrule 
+    \end{tabular}
+    }
+\end{frame} 
+
+\begin{frame}{Graf}
+    \centering
+    \includegraphics[width=0.8\textwidth, height=0.8\textheight, keepaspectratio]{images/časprieťahuanabehu.pdf}
 \end{frame}
 
-\begin{frame}{Dva stlpce}
-    \begin{columns} % Combined into one columns environment so they sit side-by-side
-        \begin{column}{0.45\textwidth} % Fixed brackets -> braces
+\section{Výsledky a diskusia}
+
+\begin{frame}{Zvýraznené bloky}
+    \begin{block}{Hlavná otázka}
+        Toto je príklad
+    \end{block}
+
+    \begin{exampleblock}{Príklad}
+        Toto je príklad
+    \end{exampleblock}
+\end{frame}
+
+\section{Záver}
+
+\begin{frame}{Dva stĺpce}
+    \begin{columns}
+        \begin{column}{0.45\textwidth}
             \begin{itemize}
                 \item vfdve
                 \item dfv
@@ -63,7 +99,7 @@
             \end{itemize}
         \end{column}
 
-        \begin{column}{0.45\textwidth} % Fixed brackets -> braces
+        \begin{column}{0.45\textwidth}
             \begin{itemize}
                 \item vfdve
                 \item dfv

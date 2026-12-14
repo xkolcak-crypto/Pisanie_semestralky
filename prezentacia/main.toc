@@ -1,5 +1,5 @@
 \babel@toc {slovak}{}\relax 
-\beamer@sectionintoc {1}{Motivacia a ciele}{3}{0}{1}
-\beamer@sectionintoc {2}{Metodika}{3}{0}{2}
-\beamer@sectionintoc {3}{Vysledky a diskusia}{3}{0}{3}
-\beamer@sectionintoc {4}{Zaver}{3}{0}{4}
+\beamer@sectionintoc {1}{Motivácia a ciele}{3}{0}{1}
+\beamer@sectionintoc {2}{Metodika}{5}{0}{2}
+\beamer@sectionintoc {3}{Výsledky a diskusia}{7}{0}{3}
+\beamer@sectionintoc {4}{Záver}{8}{0}{4}
