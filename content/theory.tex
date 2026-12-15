@@ -1,27 +1,190 @@
-\chapter{Theory}
+\chapter{Oboznámenie sa s výmenníkom tepla HT36X}
 
-\section{First Section}
-Some theory... 
+
+\section{Vstupné veličiny}
+\begin{itemize}
+    \item \texttt{power heater}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{power pump}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cooling valve}
+\end{itemize}
+
+\section{Výstupné veličiny}
+\begin{itemize}
+    \item \texttt{hot\_inlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{hot\_outlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cold\_inlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cold\_outlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t1}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t2}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t3}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t4}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t5}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t6}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{boiler\_t13}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{hot\_flow}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cold\_flow}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{level\_ok}
+\end{itemize}
+
+
+
+
+\chapter{Definovanie cieľa riadenia}
+Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chcem prácou dosiahnuť. Na začiatku musím poznať spôsob fungovania výmenníka tepla a jeho vstupné a výstupné veličiny. 
+
+\section{Riadiace veličiny}
+Veličinu, ktorou môžem meniť a ovplyvňovať výmenník tepla je:
+\begin{itemize}
+    \item \texttt{Power heater}
+\end{itemize}
+Výkon výhrevného telesa som zvolil ako intuitívny spôsob 
+Hodnota výkonu je \textit{integer}, ktorý má rozsah od 0 do 100 percent. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla.
+Preto som zvolil ako riadenú veličinu teplotu studenej vody na výstupe z výmenníka tepla.
+\section{Riadené veličiny}
+\begin{itemize}
+    \item \texttt{Cold outlet}
+\end{itemize}
+Teplota výstupnej studenej vody je v °C. 
+
+\section{Poruchové veličiny}
+\begin{itemize}
+    \item \texttt{Teplota studenej vody na vstupe}
+    \item \texttt{Teplota prostredia}
+\end{itemize}
+
+
+\section{Cieľ riadenia}
+\begin{itemize}
+    \item \texttt{Dosiahnutie požadovanej teploty studenej vody na výstupe}
+    \item \texttt{Teplota prostredia}
+\end{itemize}
+
+
+
+
+\chapter{Opis systému}
+
+
+\section{Spôsoby charakteristiky systému}
+Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo frekvenčnou charakteristikou. V tejto práci sa využíva prenosová funkcia, ktorá je vhodná pre lineárne systémy. Prenosová funkcia je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny
+\begin{itemize}
+    \item \texttt{Stavový opis systému}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{Opis systému prenosovou funkciou}
+\end{itemize}
+
+Prenosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny k Laplaceovej transformácii vstupnej veličiny. Prenosová funkcia je vhodná pre lineárne systémy, pretože umožňuje jednoduché riešenie diferenciálnych rovníc a analýzu stability systému.
+\begin{equation}
+G(s) = \frac{Y(s)}{U(s)}
+\end{equation}
+
+Prenosová funkcia je možné vyjadriť aj v tvare:
+\begin{equation}
+G(s) = \frac{Z}{(T.s+1)^n}
+\end{equation}
+kde Z je zosilnenie systému, T je časová konštanta a n je rád systému. 
+
+\begin{itemize}
+    \item \texttt{Opis systému diferenciálnymi rovnicami}
+\end{itemize}
+
+\chapter{Identifikácia systému prenosovou funkciou}
+Spustením simulácie pri rôznych hodnotách vstupnej veličiny \texttt{power heater} a následným zaznamenaním výstupnej veličiny \texttt{cold outlet} je možné získať prenosovú charakteristiku systému. Získané dáta je možné vyjadriť graficky, kde na osi x sa nachádza čas a na osi y sa nachádza hodnota výstupnej veličiny.
+Vykreslil som 6 skokových zmien vstupnej veličiny \texttt{power heater} a zaznamenal som výstupnú veličinu \texttt{cold outlet}.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/stepy.jpg}
+	\caption{Skokové zmeny vstupnej veličiny \texttt{power heater} v pravidelných 1200s intervaloch}
+	%\label{fig:label}
+\end{figure}
+\section{Prenosová charakteristika systému}
+Prenosová charakteristika je grafické znázornenie jednotlivej skokovej zmeny.
+
+Po
+\section{Združenie prenosových charakteristík systému}
+
+
+\chapter{Identifikácia systému prenosovou funkciou}
+\section{Prenosová funkcia}
+\section{Prenosová charakteristika systému}
+\section{Združenie prenosových charakteristík systému}
+
+
+\chapter{Vytvorenie a posúdenie kvality matematických modelov}
+\section{Matematický model prvého rádu}
+\section{Matematický model druhého rádu}
+\section{Porovnanie matematických modelov}
+\section{RMSE\_-\_Root Mean Square Error}
+
+
+\chapter{Syntéza PI regulátora}
+
+\chapter{Overenie PI regulátora}
+\section{Overenie PI regulátora v simulácii}
+\section{Overenie PI regulátora na reálnom systéme}
+
+\chapter{Posúdenie kritérií kvality riadenia}
+\section{Maximálne preregulovanie}
+\section{Čas regulácie}
+
+\chapter{Záver}
+
+
+%Cislovana ronvica:
+%\begin{equation}
+%a^2 + b^2 = c^2
+%\end{equation}
+
+%Necislovana ronvica:
+%\begin{equation}
+%a^2 + b^2 = c^2
+%\end{equation}
+
+%f{eq: pytagorova veta} je cislovana rovnica, v rovnici ~{}
+
+%\setcounter{tocdepth}{2}
+%\renewcommand{\baselinestretch}{0.1}\normalsize
+%\tableofcontents
+%\renewcommand{\baselinestretch}{1.1}\normalsize
 \begin{equation}
 	a^2 + b^2 = c^2
 \end{equation}
-
-\section{Second Section}
-Lorem ipsum
-
-\subsection{A Subsection}
 \label{subsec: a-subsection}
 \textit{Text kurzivou. }
 \textbf{Text boldom. }
 \emph{Vyznamovo zvyrazeny text } \newline
-\section{}
-Lorem ipsum 
-
-\subsection{A Subsection with Figure}
-
-
-Lorem ipsum 
-leo sit amet mattis ullamcorper.
 
 \begin{figure}[b]
 	\centering

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.18)  15 DEC 2026 19:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.18)  15 DEC 2026 22:13
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -873,7 +873,9 @@ File: tikzlibrarypositioning.code.tex 2026-08-01 v3.1.12 (3.1.12)
 ) (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
 File: tikzlibrarycalc.code.tex 2026-08-01 v3.1.12 (3.1.12)
 )
-(C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdftex.def
+(C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/comment\comment.sty
+\CommentStream=\write4
+ Excluding comment 'comment') (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\l3backend-pdftex.def
 File: l3backend-pdftex.def 2026-09-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count373
 ) (main.aux
@@ -985,8 +987,8 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 
 Package hyperref Info: Link coloring OFF on input line 46.
 (main.out) (main.out)
-\@outlinefile=\write4
-\openout4 = `main.out'.
+\@outlinefile=\write5
+\openout5 = `main.out'.
 
 Package babel Info: Main language set to 'slovak'.
  [1
@@ -1034,7 +1036,7 @@ Package pdfpages Warning: Option `page' is unknow to \includepdf.
 
 
 pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<content/assignment.pdf, id=161, 597.55246pt x 845.07718pt>
+<content/assignment.pdf, id=273, 597.55246pt x 845.07718pt>
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf>
 Package pdftex.def Info: content/assignment.pdf  used on input line 55.
@@ -1045,7 +1047,7 @@ pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found P
 
 
 pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<content/assignment.pdf, id=163, page=1, 597.55246pt x 845.07718pt>
+<content/assignment.pdf, id=275, page=1, 597.55246pt x 845.07718pt>
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
 Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
@@ -1093,11 +1095,11 @@ pdfTeX warning (ext4): destination with the same identifier (name{page.ii}) has 
                    \relax 
 l.70 \chapter
              *{Abstrakt} [2]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 75.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 104.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 75.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 104.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1109,28 +1111,20 @@ Package microtype Info: Loading generic protrusion settings for font family
 pdfTeX warning (ext4): destination with the same identifier (name{page.iii}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.96 \end{itemize}
-                   [3
+l.125 \end{itemize}
+                    [3
 
 {C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}]
 pdfTeX warning (ext4): destination with the same identifier (name{page.iv}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.132 \begin{equation}
-                       [4]
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 132.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 132.
+l.161 ...tion{Prenosová charakteristika systému}
+                                                   [4]
 Package babel Info: 'slovak' activates 'slovak' shorthands.
-(babel)             Reported on input line 184.
- [5{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}] [6
+(babel)             Reported on input line 188.
+ [5] [6
 
-] (main.toc [7])
-\tf@toc=\write5
-\openout5 = `main.toc'.
-
- [8]
+]
 \openout2 = `content/introduction.aux'.
 
  (content/introduction.tex
@@ -1147,13 +1141,16 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <14.4> on input line 1.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <12> on input line 1.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 4.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 4.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
 l.59 \end{verbatim}
                     [1
-
 
 
 ]
@@ -1175,55 +1172,91 @@ Overfull \hbox (6.69626pt too wide) in paragraph at lines 59--59
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.77 	\item a
-             ll figures are referenced in the text (remember, figure must not [2]
-
-LaTeX Warning: `h' float specifier changed to `ht'.
-
-)
+l.79 	\item a
+             ll tables are referenced in the text (remember, figure must not [2])
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.201 \include{content/introduction}
-                                     [3]
-pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
-<to be read again> 
-                   \relax 
-l.201 \include{content/introduction}
-                                     [4{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+l.197 \include{content/introduction}
+                                     [3{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}]
 \openout2 = `content/theory.aux'.
 
  (content/theory.tex
-Kapitola 2.
-
-Underfull \hbox (badness 10000) in paragraph at lines 14--17
-
- []
-
-<images/fchpt_logo_color.pdf, id=329, 79.29625pt x 21.07875pt>
-File: images/fchpt_logo_color.pdf Graphic file (type pdf)
-<use images/fchpt_logo_color.pdf>
-Package pdftex.def Info: images/fchpt_logo_color.pdf  used on input line 28.
-(pdftex.def)             Requested size: 185.65132pt x 49.35939pt.
-
-Underfull \vbox (badness 4429) has occurred while \output is active []
-
- [5
+pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.1 \chapter
+            {Oboznámenie sa s výmenníkom tepla HT36X} [4
 
 
 
 
 ]
+Kapitola 2.
+[5] [6]
+Kapitola 3.
+[7
+
+] [8]
+Kapitola 4.
+[9
+
+] [10
+
+]
+Kapitola 5.
+<images/stepy.jpg, id=387, 1040.88875pt x 751.80875pt>
+File: images/stepy.jpg Graphic file (type jpg)
+<use images/stepy.jpg>
+Package pdftex.def Info: images/stepy.jpg  used on input line 128.
+(pdftex.def)             Requested size: 278.47697pt x 201.13266pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11 <./images/stepy.jpg>] [12]
+Kapitola 6.
+[13
+
+] [14
+
+]
+Kapitola 7.
+[15] [16
+
+]
+Kapitola 8.
+[17] [18
+
+]
+Kapitola 9.
+[19] [20
+
+]
+Kapitola 10.
+[21] [22
+
+]
+Kapitola 11.
+
+Underfull \hbox (badness 10000) in paragraph at lines 183--188
+
+ []
+
+<images/fchpt_logo_color.pdf, id=439, 79.29625pt x 21.07875pt>
+File: images/fchpt_logo_color.pdf Graphic file (type pdf)
+<use images/fchpt_logo_color.pdf>
+Package pdftex.def Info: images/fchpt_logo_color.pdf  used on input line 191.
+(pdftex.def)             Requested size: 185.65132pt x 49.35939pt.
 
 LaTeX Warning: No positions in optional float specifier.
-               Default added (so using `tbp') on input line 51.
+               Default added (so using `tbp') on input line 214.
 
-) [6{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./images/fchpt_logo_color.pdf>]
+) [23{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc} <./images/fchpt_logo_color.pdf>] [24]
 \openout2 = `content/conclusions.aux'.
 
  (content/conclusions.tex
-Kapitola 3.
-) [7
+Kapitola 12.
+) [25
 
 
 
@@ -1231,18 +1264,18 @@ Kapitola 3.
 ]
 \openout2 = `content/resume.aux'.
 
- (content/resume.tex [8
+ (content/resume.tex [26
 
 
 
 
 ]
 Dodatok A.
-) [9] [10
+) [27] [28
 
 
 
-] (main.bbl) [11
+] (main.bbl) [29
 
 ] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
@@ -1252,20 +1285,20 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: F56F75781C82CDF3A574239C25E2BCF8;5320.
+(rerunfilecheck)             Checksum: A6ACE62B43B6EC3A3276575E63F036EF;11783.
  ) 
 Here is how much of TeX's memory you used:
- 30384 strings out of 467309
- 568524 string characters out of 5402792
- 1003376 words of memory out of 5000000
- 58945 multiletter control sequences out of 15000+600000
- 760953 words of font info for 212 fonts, out of 8000000 for 9000
+ 30521 strings out of 467309
+ 570446 string characters out of 5402792
+ 1007341 words of memory out of 5000000
+ 59021 multiletter control sequences out of 15000+600000
+ 761761 words of font info for 221 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  92i,17n,94p,1015b,680s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr12.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (27 pages, 436789 bytes).
+Output written on main.pdf (43 pages, 604410 bytes).
 PDF statistics:
- 458 PDF objects out of 1000 (max. 8388607)
- 64 named destinations out of 1000 (max. 500000)
- 78641 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 578 PDF objects out of 1000 (max. 8388607)
+ 106 named destinations out of 1000 (max. 500000)
+ 78870 words of extra memory for PDF output out of 89155 (max. 10000000)
 

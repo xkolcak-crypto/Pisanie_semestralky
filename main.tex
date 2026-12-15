@@ -3,8 +3,8 @@
 \usetikzlibrary{arrows.meta, positioning, calc}
 \usepackage{xcolor}
 \usepackage{amsmath}
+\usepackage{comment}
 %\usepackage{c}
-
 % changle "slovak" to "english" for english version of the thesis
 %----------------------------------------------------------------%
 % THESIS DATA
@@ -69,6 +69,35 @@
 
 \chapter*{Abstrakt}
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 \section{Oboznámenie sa s výmenníkom tepla HT36X}
 \subsection{Vstupné veličiny}
 \begin{itemize}
@@ -122,82 +151,49 @@ Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo 
 \begin{itemize}
     \item \texttt{Stavový opis systému}
     \item \texttt{Opis systému prenosovou funkciou}
-    \item \texttt{Opis systému diferenciálnymi r;ovnicami}
+    \item \texttt{Opis systému diferenciálnymi rovnicami}
 \end{itemize}
+
 
 \section{Identifikácia systému prenosovou funkciou}
 \subsection{Prenosová funkcia}
-
-Prenosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny k Laplaceovej transformácii vstupnej veličiny. Prenosová funkcia je vhodná pre lineárne systémy, pretože umožňuje jednoduché riešenie diferenciálnych rovníc a analýzu stability systému.
-\begin{equation}
-G(s) = \frac{Y(s)}{U(s)}
-\end{equation}
-
-Prenosová funkcia je možné vyjadriť aj v tvare:
-\begin{equation}
-G(s) = \frac{Z}{(T.s+1)^n}
-\end{equation}
-kde Z je zosilnenie systému, T je časová konštanta a n je rád systému. 
-%V tejto práci sa využíva prenosová funkcia prvého rádu, ktorá je vhodná pre modelovanie dynamických systémov.
-
+renosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny k Laplaceovej transformácii vstupnej veličiny. Prenosová funkcia je vhodná pre lineárne systémy, pretože umožňuje jednoduché riešenie diferenciálnych rovníc a analýzu stability systému.
 \subsection{Prenosová charakteristika systému}
-
 \subsection{Združenie prenosových charakteristík systému}
 
 
 
-\section{Vytvorenie matematického modelu}
-
-
+\section{Vytvorenie a posúdenie kvality matematických modelov}
 \subsection{Matematický model prvého rádu}
-Prenosová funkcia prvého rádu je pre n=1 a je definovaná ako:
-
 \subsection{Matematický model druhého rádu}
-
-\subsection{Kritéria kvality matematického modelu}
-\subsubsection{RMSE}
-
-\subsubsection{Suma štvorcov odchýliek}
 
 \section{Syntéza PI regulátora}
 
+\section{Overenie PI regulátora}
+\subsection{Overenie PI regulátora v simulácii}
+\subsection{Overenie PI regulátora na reálnom systéme}
+
+\section{Posúdenie kritérií kvality riadenia}
+\subsection{Maximálne preregulovanie}
+\subsection{Čas regulácie}
+
+\section{Záver}
 
 
-\section{}
-%Cislovana ronvica:
-%\begin{equation}
-%a^2 + b^2 = c^2
-%\end{equation}
 
-%Necislovana ronvica:
-%\begin{equation}
-%a^2 + b^2 = c^2
-%\end{equation}
-
-%f{eq: pytagorova veta} je cislovana rovnica, v rovnici ~{}
-%\end{comment}
-
-\section{}
-
-\setcounter{tocdepth}{2}
-\renewcommand{\baselinestretch}{0.1}\normalsize
-\tableofcontents
-\renewcommand{\baselinestretch}{1.1}\normalsize
 
 % ----------------------------------------------------------------%
 % The Mainmatter !! Do NOT change the structure!!                 %
 % ----------------------------------------------------------------%
 \mainmatter
-
 % individual chapters should be included via a separate tex file, as shown in 
 % here. When working in TexStudio (recomennded tool for Win and Mac) set the 
 % main.tex as an Explicit root document, so you can compile even you are
 % working on other chapter in other tex file.
-%
 % Open main.tex THEN click Options-> Root Document -> Set Current Document as
 % Explicit Root
 
-% introduction
+%introduction
 \include{content/introduction}
 % theory
 \include{content/theory}
