@@ -1,20 +1,14 @@
-This is BibTeX, Version 0.99e
+This is BibTeX, Version 0.99d (TeX Live 2023/Debian)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
-Reallocating 'name_of_file' (item size: 1) to 25 items.
 A level-1 auxiliary file: content/introduction.aux
-Reallocating 'name_of_file' (item size: 1) to 19 items.
 A level-1 auxiliary file: content/theory.aux
-Reallocating 'name_of_file' (item size: 1) to 24 items.
 A level-1 auxiliary file: content/conclusions.aux
-Reallocating 'name_of_file' (item size: 1) to 19 items.
 A level-1 auxiliary file: content/resume.aux
-Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: plain.bst
-Reallocating 'name_of_file' (item size: 1) to 8 items.
 Database file #1: bibfile.bib
 Warning--I'm ignoring boyd:book:2009:cvx's extra "publisher" field
---line 9 of file bibfile.bib
+--line 5 of file bibfile.bib
 You've used 1 entry,
             2118 wiz_defined-function locations,
             509 strings with 4198 characters,
