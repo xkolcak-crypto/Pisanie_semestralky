@@ -1,198 +1,301 @@
-\chapter{Oboznámenie sa s výmenníkom tepla HT36X}
-
-
-\section{Vstupné veličiny}
-\begin{itemize}
-    \item \texttt{power heater}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{power pump}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cooling valve}
-\end{itemize}
-
-\section{Výstupné veličiny}
-\begin{itemize}
-    \item \texttt{hot\_inlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{hot\_outlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cold\_inlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cold\_outlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t1}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t2}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t3}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t4}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t5}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t6}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{boiler\_t13}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{hot\_flow}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cold\_flow}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{level\_ok}
-\end{itemize}
-
-
-
-
-\chapter{Definovanie cieľa riadenia}
-Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chcem prácou dosiahnuť. Na začiatku musím poznať spôsob fungovania výmenníka tepla a jeho vstupné a výstupné veličiny. 
-
-\section{Riadiace veličiny}
-Veličinu, ktorou môžem meniť a ovplyvňovať výmenník tepla je:
-\begin{itemize}
-    \item \texttt{Power heater}
-\end{itemize}
-Výkon výhrevného telesa som zvolil ako intuitívny spôsob 
-Hodnota výkonu je \textit{integer}, ktorý má rozsah od 0 do 100 percent. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla.
-Preto som zvolil ako riadenú veličinu teplotu studenej vody na výstupe z výmenníka tepla.
-\section{Riadené veličiny}
-\begin{itemize}
-    \item \texttt{Cold outlet}
-\end{itemize}
-Teplota výstupnej studenej vody je v °C. 
-
-\section{Poruchové veličiny}
-\begin{itemize}
-    \item \texttt{Teplota studenej vody na vstupe}
-    \item \texttt{Teplota prostredia}
-\end{itemize}
-
-
-\section{Cieľ riadenia}
-\begin{itemize}
-    \item \texttt{Dosiahnutie požadovanej teploty studenej vody na výstupe}
-    \item \texttt{Teplota prostredia}
-\end{itemize}
-
-
-
-
 \chapter{Opis systému}
 
 
 \section{Spôsoby charakteristiky systému}
-Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo frekvenčnou charakteristikou. V tejto práci sa využíva prenosová funkcia, ktorá je vhodná pre lineárne systémy. Prenosová funkcia je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny
+Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo frekvenčnou charakteristikou. V tejto práci sa využíva prenosová funkcia, ktorá je vhodná pre lineárne systémy. Prenosová funkcia je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny a Laplaceovej transformácie vstupnej veličiny pri nulových začiatočných podmienkach. Lineárny dynamický systém možno okrem prenosovej funkcie opísať aj ďalšími spôsobmi:
 \begin{itemize}
     \item \texttt{Stavový opis systému}
-\end{itemize}
-\begin{itemize}
     \item \texttt{Opis systému prenosovou funkciou}
-\end{itemize}
-
-Prenosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny k Laplaceovej transformácii vstupnej veličiny. Prenosová funkcia je vhodná pre lineárne systémy, pretože umožňuje jednoduché riešenie diferenciálnych rovníc a analýzu stability systému.
-\begin{equation}
-G(s) = \frac{Y(s)}{U(s)}
-\end{equation}
-
-Prenosová funkcia je možné vyjadriť aj v tvare:
-\begin{equation}
-G(s) = \frac{Z}{(T.s+1)^n}
-\end{equation}
-kde Z je zosilnenie systému, T je časová konštanta a n je rád systému. 
-
-\begin{itemize}
     \item \texttt{Opis systému diferenciálnymi rovnicami}
 \end{itemize}
 
-\chapter{Identifikácia systému prenosovou funkciou}
-Spustením simulácie pri rôznych hodnotách vstupnej veličiny \texttt{power heater} a následným zaznamenaním výstupnej veličiny \texttt{cold outlet} je možné získať prenosovú charakteristiku systému. Získané dáta je možné vyjadriť graficky, kde na osi x sa nachádza čas a na osi y sa nachádza hodnota výstupnej veličiny.
-Vykreslil som 6 skokových zmien vstupnej veličiny \texttt{power heater} a zaznamenal som výstupnú veličinu \texttt{cold outlet}.
+\subsection{Stavový opis systému}
+Stavový opis popisuje dynamiku systému sústavou diferenciálnych rovníc prvého r\'adu, pričom využíva stavové premenné, ktoré určujú vnútorný stav systému:
+\begin{itemize}
+    \item \(\mathbf{x}(t)\) → vektor stavových premenných,
+    \item \(\mathbf{u}(t)\) → vektor vstupných veličín,
+    \item \(\mathbf{y}(t)\) → vektor výstupných veličín,
+    \item \(\mathbf{A}\) → matica systému, \(\mathbf{B}\) → matica vstupu,
+    \item \(\mathbf{C}\) → matica výstupu, \(\mathbf{D}\) → matica priameho prenosu.
+\end{itemize}
+Lineárny časovo invariantný systém je opísaný rovnicami:
+\begin{equation}
+    \dot{\mathbf{x}}(t) = \mathbf{A}\,\mathbf{x}(t) + \mathbf{B}\,\mathbf{u}(t)
+    \label{eq:stavova_rovnica}
+\end{equation}
+\begin{equation}
+    \mathbf{y}(t) = \mathbf{C}\,\mathbf{x}(t) + \mathbf{D}\,\mathbf{u}(t)
+    \label{eq:vystupna_rovnica}
+\end{equation}
+Výhodou stavového opisu je možnosť popisu systémov s viacerými vstupmi a výstupmi (MIMO) a prístup k vnútorným veličinám systému.
 
+\subsection{Opis systému prenosovou funkciou}
+Prenosová funkcia vyjadruje vzťah medzi vstupom a výstupom v komplexnej oblasti a je definovaná pri nulových začiatočných podmienkach:
+\begin{itemize}
+    \item \(Y(s)\) → Laplaceov obraz výstupnej veličiny,
+    \item \(U(s)\) → Laplaceov obraz vstupnej veličiny,
+    \item \(s\) → komplexná premenná Laplaceovej transformácie.
+\end{itemize}
+Všeobecný tvar prenosovej funkcie je:
+\begin{equation}
+    G(s) = \frac{Y(s)}{U(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \cdots + b_1 s + b_0}{a_n s^n + a_{n-1} s^{n-1} + \cdots + a_1 s + a_0}, \quad m \le n
+    \label{eq:prenosova_funkcia}
+\end{equation}
+Pre systém prvého r\'adu so zosilnením \(K\) a časovou konštantou \(T\) platí:
+\begin{equation}
+    G(s) = \frac{K}{T s + 1}
+    \label{eq:prvy_rad}
+\end{equation}
+Prenosovú funkciu je možné získať zo stavového opisu pomocou vzťahu:
+\begin{equation}
+    G(s) = \mathbf{C}\,(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B} + \mathbf{D}
+    \label{eq:ss_to_tf}
+\end{equation}
+
+\subsection{Opis systému diferenciálnymi rovnicami}
+Diferenciálna rovnica popisuje dynamické správanie systému v časovej oblasti a vyjadruje vzťah medzi vstupnou a výstupnou veličinou a ich deriváciami:
+\begin{itemize}
+    \item \(u(t)\) → vstupná veličina v čase,
+    \item \(y(t)\) → výstupná veličina v čase,
+    \item \(a_i,\, b_j\) → konštantné koeficienty určené parametrami systému.
+\end{itemize}
+Lineárny systém \(n\)-tého r\'adu je opísaný rovnicou:
+\begin{equation}
+    a_n \frac{d^n y(t)}{dt^n} + \cdots + a_1 \frac{dy(t)}{dt} + a_0\, y(t) = b_m \frac{d^m u(t)}{dt^m} + \cdots + b_1 \frac{du(t)}{dt} + b_0\, u(t)
+    \label{eq:diferencialna_rovnica}
+\end{equation}
+Pre systém prvého r\'adu z predchádzajúceho príkladu má rovnica tvar:
+\begin{equation}
+    T \frac{dy(t)}{dt} + y(t) = K\,u(t)
+    \label{eq:dif_prvy_rad}
+\end{equation}
+Aplikovaním Laplaceovej transformácie na túto rovnicu pri nulových začiatočných podmienkach získame prenosovú funkciu podľa rovnice~(\ref{eq:prvy_rad}).
+
+
+
+
+\chapter{Skokové zmeny vstupnej veličiny}
+
+
+\section{Opis skokových zmien}
+Skoková zmena je štandardný testovací vstupný signál, ktorým sa zisťuje dynamická odozva systému. Vstupná veličina sa v čase \(t_0\) skokovo zmení z pôvodnej hodnoty na novú a systém sa sleduje, kým sa výstup neustáli:
+\begin{itemize}
+    \item \(u_0\) → pôvodná hodnota vstupu,
+    \item \(\Delta u\) → veľkosť skoku,
+    \item \(\sigma(t)\) → jednotkový skok.
+\end{itemize}
+Skok vstupnej veličiny je opísaný vzťahom:
+\begin{equation}
+    u(t) = u_0 + \Delta u \cdot \sigma(t - t_0), \qquad
+    \sigma(t) =
+    \begin{cases}
+        0, & t < 0 \\
+        1, & t \ge 0
+    \end{cases}
+    \label{eq:skok}
+\end{equation}
+Laplaceov obraz skoku s veľkosťou \(\Delta u\) je:
+\begin{equation}
+    U(s) = \frac{\Delta u}{s}
+    \label{eq:skok_laplace}
+\end{equation}
+Pre systém prvého r\'adu podľa rovnice~(\ref{eq:prvy_rad}) je odozva na skok:
+\begin{equation}
+    y(t) = y_0 + K\,\Delta u \left(1 - e^{-\frac{t - t_0}{T}}\right), \quad t \ge t_0
+    \label{eq:odozva_skok}
+\end{equation}
+Z nameranej odozvy možno určiť zosilnenie systému ako
+\begin{equation}
+    K = \frac{\Delta y}{\Delta u} = \frac{y_{\infty} - y_0}{\Delta u}
+    \label{eq:zosilnenie}
+\end{equation}
+a časová konštanta \(T\) zodpovedá času, za ktorý výstup dosiahne približne 63,2~\% ustálenej zmeny.
+
+
+\section{Blok Step}
+Základný blok v Simulinku je blok \texttt{Step}, ktorý umožňuje nastaviť skokovú zmenu vstupnej veličiny. V simulácii som nastavil 6 skokových zmien vstupnej veličiny \texttt{power heater} v pravidelných 1200s intervaloch.
+\begin{tikzpicture}[scale=1.5, transform shape]
+    \node[draw, thick, fill=white, minimum size=1.2cm, outer sep=0pt] (step) at (0,0) {};
+    \draw[thick] (-0.35,-0.25) -- (0,-0.25) -- (0,0.25) -- (0.35,0.25);
+    \draw[thick] (0.6,0) -- (0.75,0.08) -- (0.75,-0.08) -- cycle;
+    \node[below=2pt, font=\sffamily\small] at (0,-0.6) {Step};
+\end{tikzpicture}
 \begin{figure}[H]
 	\centering
-	\includegraphics[width = 0.75\textwidth]{images/stepy.jpg}
+	\includegraphics[width = 0.75\textwidth]{images/stepy.pdf}
 	\caption{Skokové zmeny vstupnej veličiny \texttt{power heater} v pravidelných 1200s intervaloch}
 	%\label{fig:label}
 \end{figure}
-\section{Prenosová charakteristika systému}
-Prenosová charakteristika je grafické znázornenie jednotlivej skokovej zmeny.
 
-\begin{equation}
-G(s) = \frac{Z}{(T.s+1)^n}
-\end{equation}
-kde Z je zosilnenie systému, T je časová konštanta a n je rád systému. 
 
-Matematické modely systému vytvorili rôzne prenosy systému:
-\begin{itemize}
-    \item Model 1. rádu (n=1)
-\end{itemize}
-\begin{equation}
-    G(s) = \frac{0.182}{(T.s+1)^1}
-\end{equation}
-
-\begin{itemize}
-    \item Model 2. rádu (n=2)
-\end{itemize}
-\begin{equation}
-    G(s) = \frac{0.182}{(T.s+1)^2}
-\end{equation}
-
-\section{Združenie prenosových charakteristík systému}
 
 
 \chapter{Identifikácia systému prenosovou funkciou}
 \section{Prenosová funkcia}
+Prenosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny k Laplaceovej transformácii vstupnej veličiny. Prenosová funkcia je vhodná pre lineárne systémy, pretože umožňuje jednoduché riešenie diferenciálnych rovníc a analýzu stability systému.
+V mojej práci som sa rozhodol opísať systém prenosovou funkciou, pretože je vrámci teórie riadnia sa preň najľahšie navrhovať regulátory. Na základe prenosovej funkcie je možné navrhnúť regulátor, ktorý bude riadiť systém tak, aby dosiahol požadovaný cieľ riadenia. 
+
+Spustením simulácie pri rôznych hodnotách vstupnej veličiny \texttt{power heater} a následným zaznamenaním výstupnej veličiny \texttt{cold outlet} je možné získať prenosovú charakteristiku systému. Získané dáta je možné vyjadriť graficky, kde na osi x sa nachádza čas a na osi y sa nachádza hodnota výstupnej veličiny.
+Vykreslil som 6 skokových zmien vstupnej veličiny \texttt{power heater} a zaznamenal som výstupnú veličinu \texttt{cold outlet}.
+
 \section{Prenosová charakteristika systému}
+Výpočtom som získal prenos systému v tvare:
+\begin{equation}
+G(s) = \frac{0.182}{(0.1.s+1)^1}
+\end{equation}
+kde Z je zosilnenie systému, T je časová konštanta a n je rád systému. 
+
 \section{Združenie prenosových charakteristík systému}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/prechodove_charakteristiky.pdf}
+	\caption{Prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v pravidelných 1200s intervaloch}
+	%\label{fig:label}
+\end{figure}
 
 
-\chapter{Vytvorenie a posúdenie kvality matematických modelov}
-\section{Matematický model prvého rádu}
-\section{Matematický model druhého rádu}
-\section{Porovnanie matematických modelov}
-\section{RMSE\_-\_Root Mean Square Error}
+
+
+\chapter{Identifikácia modelu pre systém výmenníka tepla}
+\begin{enumerate}
+    \item Matematický model
+\end{enumerate}
+Matematický model je charakterizovaný optimalizačnými funkciami.  
+\begin{enumerate}
+    \item Fyzikálny model
+\end{enumerate}
+Fyzikálny model je charakterizovaný chemickoinžinierskymi výpočtami. Potrebujeme entalpické bilancie, z ktorých si určíme 
+
+
+\section{Modelovanie}
+Matematický model je 
+\begin{enumerate}[label=\arabic*.]
+    \item r\'adu → vzorec pre y(T)=0.63*Z
+    \item r\'adu → Strejcova metóda
+\end{enumerate}
+\section{Matematický model 1. r\'adu}
+Prebieha Strejcovou metódou cez určenie zosilnenia systému. Následne sa vypočíta 0,63* násobok Z, pre čas na xovej osi získame ako y(T)=0.63*Z
+\begin{itemize}
+    \item Model 1. r\'adu (n=1)
+\end{itemize}
+\begin{equation}
+    G(s) = \frac{0.182}{(0.1.s+1)^1}
+\end{equation}
+
+
+\section{Matematický model 2. r\'adu}
+
+\begin{equation}
+    G(s) = \frac{0.182}{(T.s+1)^2}
+\end{equation}
+Strejcová metóda
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/Overenie modelu.pdf}
+	\caption{Overenie modelov 1. a 2. rádu }
+	%\label{fig:label}
+\end{figure}
+
+
+
+
+\chapter{Posúdenie kvality matematických modelov}
+
+
+\section{Spôsoby posúdenia kvality matematických modelov}
+
+\begin{itemize}
+    \item RMSE
+\end{itemize}
+\begin{itemize}
+    \item SSO
+\end{itemize}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/SSO 1 - model vs. system.pdf}
+	\caption{Prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v pravidelných 1200s intervaloch}
+	%\label{fig:label}
+\end{figure}
+
+
+\section{Porovnanie RMSE v matematických modeloch}
+\subsection{Model 1. r\'adu}
+\subsection{Model 2. r\'adu}
+
+
+\section{Porovnanie SSO v matematických modeloch}
+\subsection{Model 1. r\'adu}
+\subsection{Model 2. r\'adu}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/SSO 2 - stvorce odchylok model vs. system.pdf}
+	\caption{Prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v pravidelných 1200s intervaloch}
+	%\label{fig:label}
+\end{figure}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/SSO 3 - kumulativna SSO model vs. system.pdf}
+	\caption{Prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v pravidelných 1200s intervaloch}
+	%\label{fig:label}
+\end{figure}
 
 
 \chapter{Syntéza PI regulátora}
+PID regulátor (proporcionálno-integračno-derivačný regulátor) je najrozšírenejší typ spätnoväzbového regulátora v priemyselnej automatizácii. Jeho úlohou je udržiavať regulovanú veličinu na žiadanej hodnote minimalizáciou regulačnej odchýlky $e(t) = w(t) - y(t)$, kde $w(t)$ je žiadaná hodnota a $y(t)$ je skutočná hodnota.
+Akčný zásah regulátora $u(t)$ je daný súčtom troch zložiek: proporčnej, integračnej a derivačnej. Proporcionálna zložka reaguje okamžite úmerne k veľkosti aktuálnej odchýlky. Integračná zložka sčítava odchýlku v čase, čím zabezpečuje úplné odstránenie trvalej regulačnej odchýlky. Derivačná zložka reaguje na rýchlosť zmeny odchýlky, čím zlepšuje dynamiku a stabilitu sústavy a tlmí prípadné prekmity.
+
+Derivačná zložka PID regulátora vydáva šum, ktorý sťažuje prácu. Vrámci semestrálnej práce som sa rozhodol pracovať len s proporcionálnou a integračnou zložkou regulátora. Prípadnu identifikáciu D zložky regulátora zvážim v rámci pokračovania na bakalársku prácu. 
+
+\section{Metódy syntézy regulátorov}
+Na prednáškach z riadenia procesov som sa naučil pracovať s 2 metódami syntézy PID regulátora. V semestrálnej práci som sa zoznámil s 3. metódou - SIMC. 
+\begin{enumerate}
+    \item Strejcova metóda
+    \item Ziegler-Nicolsonova metóda
+    \item  SIMC
+\end{enumerate}
+\subsection*{Strejcová metóda}
+Strejcova metóda syntézy je experimentálna inžinierska metóda návrhu parametrov PID regulátora, ktorá je vhodná pre aperiodické regulované sústavy vyšších rádov bez kmitov. Metóda je založená na aproximácii nameranej prechodovej charakteristiky sústavy pomocou modelu $n$-tého rádu s rovnakými časovými konštantami $T$ a zosilnením $K$.
+Postup návrhu pozostáva z dvoch hlavných krokov: najprv sa z prechodovej charakteristiky sústavy (získanej napríklad skokovou zmenou vstupu) pomocou dotyčnice v inflexnom bode identifikujú parametre sústavy $K$, $T$ a rád $n$. Následne sa na základe týchto zistených hodnôt priamo z tabuliek alebo empirických vzťahov vypočítajú optimálne parametre regulátora: zosilnenie $K_p$, integračná časová konštanta $T_i$ a derivačná časová konštanta $T_d$. Výhodou metódy je jej jednoduchosť a spoľahlivé tlmenie prechodových dejov v priemyselnej praxi.
+
+\subsection*{Ziegler-Nicolsonova metóda}
+
+\subsection*{SIMC metóda}
+SIMC
+
 
 \chapter{Overenie PI regulátora}
+
+
 \section{Overenie PI regulátora v simulácii}
+
+
 \section{Overenie PI regulátora na reálnom systéme}
 
+
+
+
 \chapter{Posúdenie kritérií kvality riadenia}
+
+
 \section{Maximálne preregulovanie}
+
+
 \section{Čas regulácie}
+
+
+
 
 \chapter{Záver}
 
 
-%Cislovana ronvica:
-%\begin{equation}
-%a^2 + b^2 = c^2
-%\end{equation}
 
-%Necislovana ronvica:
-%\begin{equation}
-%a^2 + b^2 = c^2
-%\end{equation}
 
+\begin{comment}
 %f{eq: pytagorova veta} je cislovana rovnica, v rovnici ~{}
-
 %\setcounter{tocdepth}{2}
 %\renewcommand{\baselinestretch}{0.1}\normalsize
 %\tableofcontents
@@ -213,9 +316,9 @@ Matematické modely systému vytvorili rôzne prenosy systému:
 \end{figure}
 
 \begin{tikzpicture}
-    \draw[-{Latex}] (0,0) -- (4,0) node[right] {$x$};
-    \draw[-{Latex}] (0,0) -- (0,3) node[above] {$y$};
-    \draw[red, very thick] (0,0) -- (1,1.4) -- (2.1,0.9) -- (2.8,2.2);
+    \draw[-{Latex}] (0,0) → (4,0) node[right] {$x$};
+    \draw[-{Latex}] (0,0) → (0,3) node[above] {$y$};
+    \draw[red, very thick] (0,0) → (1,1.4) → (2.1,0.9) → (2.8,2.2);
     \node[draw, rounded corners, fill=cyan] at (2.8,2.5) {merane udaje};
 \end{tikzpicture}
 
@@ -228,8 +331,6 @@ Matematické modely systému vytvorili rôzne prenosy systému:
 \end{cases}
 \end{equation*}
 
-
-Maecenas posuere 
 \begin{table}[]
 \centering
 \caption{Zoznam studentov a predmetov FCHPT}
@@ -241,3 +342,4 @@ Maecenas posuere
  &       &  &  & 
 \end{tabular}
 \end{table}
+\end{comment}

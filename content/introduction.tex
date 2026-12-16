@@ -1,4 +1,99 @@
 \chapter{Úvod}
+~\cite{bakosova:book:2003}.
+
+\chapter{Oboznámenie sa s výmenníkom tepla HT36X}
+
+
+\section{Vstupné veličiny}
+\begin{itemize}
+    \item \texttt{power heater}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{power pump}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cooling valve}
+\end{itemize}
+
+\section{Výstupné veličiny}
+\begin{itemize}
+    \item \texttt{hot\_inlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{hot\_outlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cold\_inlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cold\_outlet}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t1}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t2}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t3}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t4}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t5}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{t6}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{boiler\_t13}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{hot\_flow}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{cold\_flow}
+\end{itemize}
+\begin{itemize}
+    \item \texttt{level\_ok}
+\end{itemize}
+
+
+
+
+\chapter{Definovanie cieľa riadenia}
+Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chcem prácou dosiahnuť. Na začiatku musím poznať spôsob fungovania výmenníka tepla a jeho vstupné a výstupné veličiny. 
+
+\section{Riadiace veličiny}
+Veličinu, ktorou môžem meniť a ovplyvňovať výmenník tepla je:
+\begin{itemize}
+    \item \texttt{Power heater}
+\end{itemize}
+Výkon výhrevného telesa som zvolil ako intuitívny spôsob 
+Hodnota výkonu je \textit{integer}, ktorý má rozsah od 0 do 100 percent. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla.
+Preto som zvolil ako riadenú veličinu teplotu studenej vody na výstupe z výmenníka tepla.
+\section{Riadené veličiny}
+\begin{itemize}
+    \item \texttt{Cold outlet}
+\end{itemize}
+Teplota výstupnej studenej vody je v °C. 
+
+\section{Poruchové veličiny}
+\begin{itemize}
+    \item \texttt{Teplota studenej vody na vstupe}
+    \item \texttt{Teplota prostredia}
+\end{itemize}
+
+
+\section{Cieľ riadenia}
+\begin{itemize}
+    \item \texttt{Dosiahnutie požadovanej teploty studenej vody na výstupe}
+    \item \texttt{Teplota prostredia}
+\end{itemize}
+
+\begin{comment}
+\chapter{Úvod}
 \label{ch:intro}
 
 Tento \LaTeX template je určený pre študentov, ktorí píšu svoje záverečné práce na 
@@ -128,3 +223,4 @@ Before submitting the thesis check if
 \end{table}
 
 Example of citing literature~\cite{boyd:book:2009:cvx}.
+\end{comment}

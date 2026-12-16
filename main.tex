@@ -1,6 +1,8 @@
 \documentclass[slovak]{iamthesis}
 \usepackage{tikz} % základná kžnica pre tvorenie obrázkov
 \usetikzlibrary{arrows.meta, positioning, calc}
+%\usepackage{graphicx}
+%\usepackage{pdfpage}
 \usepackage{xcolor}
 \usepackage{amsmath}
 \usepackage{comment}
@@ -58,45 +60,16 @@
 % do not remove following commands
 % do not following commands
 \chapter*{\thesisack}
-\markboth{}{}
+%\markboth{}{}
 \addcontentsline{toc}{chapter}{\thesisack}
 \input{content/acknowledgment}
 
-\maketitle
-\markboth{}{}
+%\maketitle
+%\markboth{}{}
 \addcontentsline{toc}{chapter}{Abstrakt}
 \input{content/abstract_sk}
 
 \chapter*{Abstrakt}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 \section{Oboznámenie sa s výmenníkom tepla HT36X}
 \subsection{Vstupné veličiny}
@@ -124,7 +97,16 @@
     \item \texttt{level\_ok}
 \end{itemize}
 
-\section{Definovanie cieľa riadenia}
+\section{Úvod do teórie riadenia}
+\subsection{Časová a Laplaceova oblasť}
+\subsection{Uzavretý regulačný obvod}
+\subsection{Prechodová charakteristika}
+
+
+
+
+\section{Ciele práce}
+\subsection{Uzavretý regulačný obvod}
 \subsection{Riadiace veličiny}
 \begin{itemize}
     \item \texttt{Power heater}
@@ -145,9 +127,9 @@
     \item \texttt{Teplota prostredia}
 \end{itemize}
 
+
 \section{Opis systému}
 \subsection{Spôsoby charakteristiky systému}
-Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo frekvenčnou charakteristikou. V tejto práci sa využíva prenosová funkcia, ktorá je vhodná pre lineárne systémy. Prenosová funkcia je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny
 \begin{itemize}
     \item \texttt{Stavový opis systému}
     \item \texttt{Opis systému prenosovou funkciou}
@@ -155,17 +137,36 @@ Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo 
 \end{itemize}
 
 
+\section{Skokové zmeny vstupnej veličiny}
+
 \section{Identifikácia systému prenosovou funkciou}
 \subsection{Prenosová funkcia}
-renosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny k Laplaceovej transformácii vstupnej veličiny. Prenosová funkcia je vhodná pre lineárne systémy, pretože umožňuje jednoduché riešenie diferenciálnych rovníc a analýzu stability systému.
 \subsection{Prenosová charakteristika systému}
 \subsection{Združenie prenosových charakteristík systému}
 
 
+\section{Matematický model systému}
+\subsection{Modely systému}
+\subsection{Modelovanie}
+\subsection{Matematický model 1. r\'adu}
+\subsection{Matematický model 2. r\'adu}
 
-\section{Vytvorenie a posúdenie kvality matematických modelov}
-\subsection{Matematický model prvého rádu}
-\subsection{Matematický model druhého rádu}
+
+
+\section{Posúdenie kvality matematických modelov}
+\subsection{Spôsoby posúdenia kvality matematických modelov}
+\begin{itemize}
+    \item RMSE
+    \item SSO
+\end{itemize}
+
+\subsection{Porovnanie RMSE v matematických modeloch}
+\subsubsection{Model 1. r\'adu}
+\subsubsection{Model 2. r\'adu}
+
+\subsection{Porovnanie RMSE v matematických modeloch}
+\subsubsection{Model 1. r\'adu}
+\subsubsection{Model 2. r\'adu}
 
 \section{Syntéza PI regulátora}
 
@@ -177,9 +178,27 @@ renosová funkcia prebieha v Laplaceovej rovine a je definovaná ako pomer Lapla
 \subsection{Maximálne preregulovanie}
 \subsection{Čas regulácie}
 
+\section{Syntéza PI regulátora}
+
+\subsection{Metódy syntézy regulátorov}
+
+\begin{enumerate}
+    \item Strejcova metóda
+    \item Ziegler-Nicolsonova metóda
+    \item  SIMC
+\end{enumerate}
+
+\section{Overenie PI regulátora}
+
+\subsection{Overenie PI regulátora v simulácii}
+\subsection{Overenie PI regulátora na reálnom systéme}
+
+\section{Posúdenie kritérií kvality riadenia}
+
+\subsection{Maximálne preregulovanie}
+\subsection{Čas regulácie}
+
 \section{Záver}
-
-
 
 
 % ----------------------------------------------------------------%

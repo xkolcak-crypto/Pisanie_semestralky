@@ -1,8 +1,9 @@
 \begin{thebibliography}{1}
 
-\bibitem{boyd:book:2009:cvx}
-S.~Boyd and L.~Vandenberghe.
-\newblock {\em Convex Optimization}.
-\newblock {C}ambridge {U}niversity {P}ress, New York, USA, 7th edition, 2009.
+\bibitem{bakosova:book:2003}
+M.~Bako{\v{s}}ov{\'a}, M.~Fikar, and {\v{L}}.~{\v{C}}irka.
+\newblock {\em Laborat{\'o}rne cvi{\v{c}}enia zo z{\'a}kladov
+  automatiz{\'a}cie}.
+\newblock STU v Bratislave, Bratislava, 2003.
 
 \end{thebibliography}
