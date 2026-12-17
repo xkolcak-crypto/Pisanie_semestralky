@@ -1,226 +1,82 @@
 \chapter{Úvod}
-~\cite{bakosova:book:2003}.
+\label{ch:intro}
 
-\chapter{Oboznámenie sa s výmenníkom tepla HT36X}
+Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
 
+\section{Oboznámenie sa s výmenníkom tepla HT36X}
+\label{ch:ht36x}
 
-\section{Vstupné veličiny}
-\begin{itemize}
-    \item \texttt{power heater}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{power pump}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cooling valve}
-\end{itemize}
+Laboratórny systém tvorí základná servisná jednotka \textbf{HT30XA} a vymeniteľný modul rozšíreného rúrkového výmenníka tepla \textbf{HT36X}. Servisná jednotka zabezpečuje napájanie, meranie a riadenie dvoch kvapalinových okruhov (horúcej a studenej vody) a komunikuje s počítačom cez port COM4 [cite: 14, 15].
+Fyzické prepojenie servisnej jednotky HT30XA s výmenníkom HT36X je znázornené na obr. %~\ref{fig:ht36x_connection}
+a možnosti nastavenia dĺžky chladiaceho okruhu pomocou ventilov \texttt{V1}--\texttt{V4} na obr.~\ref{fig:ht36x_lengths}.
 
-\section{Výstupné veličiny}
+\begin{figure}[htbp]
+	\centering
+    \begin{tikzpicture}
+        %\draw[thick, dashed, rounded corners=4pt, fill=gray!8] (0,0) rectangle (13.5,5.0);
+        %\node[align=center, text width=11cm, font=\small] at (6.75,2.5) {
+        \node[inner sep=0pt] at (6.75,2.5) {\includegraphics[width=10cm]{images/ht36x_connection.jpg}};
+    \end{tikzpicture}
+	\caption{Fyzické prepojenie servisnej jednotky HT30XA s rozšíreným rúrkovým výmenníkom tepla HT36X.}
+	%\label{fig:label}
+\end{figure}
+
+\section{Hlavné súčasti HT30XA a HT36X}
+
+Medzi kľúčové súčasti servisnej jednotky HT30XA a modulu HT36X patria[cite: 1, 2, 6, 8, 14, 21]:
 \begin{itemize}
-    \item \texttt{hot\_inlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{hot\_outlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cold\_inlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cold\_outlet}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t1}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t2}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t3}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t4}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t5}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{t6}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{boiler\_t13}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{hot\_flow}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{cold\_flow}
-\end{itemize}
-\begin{itemize}
-    \item \texttt{level\_ok}
+    \item \textbf{Nádrž s elektrickým ohrievačom (\texttt{Heater}):} Akrylová nádoba na horúcu vodu s elektrickým výhrevným telesom (ovládané v rozsahu $0\text{--}100\,\%$, resp. $0\text{--}1720~\text{W}$, nominálny maximálny výkon podľa katalógu $2~\text{kW}$), ponorným teplotným snímačom \texttt{T13} a hladinovým snímačom \texttt{LS1}. Termostatická ochrana obmedzuje maximálnu teplotu vody na $75~^\circ\text{C}$ a bezpečnostný signál \texttt{LS1\_ok} blokuje spustenie ohrievača pri nedostatku vody[cite: 2, 14, 15].
+    \item \textbf{Obehové čerpadlo (\texttt{Pump}):} Obojsmerné odstredivé čerpadlo zabezpečujúce cirkuláciu horúcej vody cez výmenník. Umožňuje prepínať medzi súprúdovým (\texttt{co\_current}) a protiprúdovým (\texttt{counter\_current}) usporiadaním, pričom smer prúdenia sa smie meniť len pri zastavenom čerpadle[cite: 3, 14].
+    \item \textbf{Chladiaci okruh a regulačný ventil (\texttt{Cooling valve}):} Studená voda z vodovodnej siete prechádza cez ručný regulátor tlaku a softvérovo riadený proporcionálny ventil otváraný v rozsahu $0\text{--}100\,\%$[cite: 1, 14].
+    \item \textbf{Prietokomery (\texttt{HFR1}, \texttt{CFR2}):} Merajú objemový prietok v horúcom (\texttt{HFR1}) a studenom (\texttt{CFR2}) okruhu v rozmedzí $0{,}3\text{--}10~\text{L/min}$ s rozlíšením $0{,}1~\text{L/min}$[cite: 2, 15].
+    \item \textbf{Sústava koaxiálnych rúrok HT36X:} Výmenník pozostáva zo štyroch rúrkových sekcií s celkovou teplovýmennou plochou $0{,}08~\text{m}^2$. Vnútorné rúrky z nehrdzavejúcej ocele vedú horúcu kvapalinu, vonkajšie medzikružie z číreho akrylu vedie studenú kvapalinu (znižuje tepelné straty bez nutnosti dodatočnej izolácie a umožňuje vizuálnu kontrolu). Rozmery modulu sú $0{,}2~\text{m} \times 0{,}95~\text{m} \times 0{,}4~\text{m}$[cite: 21].
+    \item \textbf{Snímače teplôt (\texttt{T1}--\texttt{T6}, \texttt{T9}--\texttt{T13}):} Na servisnej jednotke sú umiestnené vstupy a výstupy oboch vetiev (\texttt{T9}/\texttt{T12} pre horúci okruh s aliasmi \texttt{THI}/\texttt{THO} podľa smeru prúdenia, \texttt{T11} = \texttt{TCI}, \texttt{T10} = \texttt{TCO}) a teplota nádrže \texttt{T13}. Modul HT36X dopĺňa šesť pomocných termočlánkov \texttt{T1}--\texttt{T6} pre meranie medziteplôt pozdĺž oboch prúdov[cite: 2, 6, 21].
+    \item \textbf{Konfiguračné ventily (\texttt{V1}--\texttt{V4}):} Štyri manuálne ventily na telese výmenníka umožňujú meniť aktívnu dĺžku chladiaceho okruhu na štvrtinovú ($1/4$), polovičnú ($1/2$), trojštvrtinovú ($3/4$) alebo plnú ($1/1$) dĺžku[cite: 7, 8].
 \end{itemize}
 
+\subsection{Vstupné veličiny}
+Základnými vstupnými (ovplyvňujúcimi) veličinami systému sú:
+\begin{itemize}
+    \item \texttt{power heater} -- výkon elektrického ohrievača ($0\text{--}100\,\%$, resp. $0\text{--}1720~\text{W}$),
+    \item \texttt{power pump} -- výkon obehového čerpadla horúcej vody ($0\text{--}100\,\%$),
+    \item \texttt{cooling valve} -- otvorenie ventilu chladiacej vody ($0\text{--}100\,\%$).
+\end{itemize}
 
+\subsection{Výstupné veličiny}
+Systém poskytuje nasledujúce merané výstupné veličiny:
+\begin{itemize}
+    \item \texttt{hot\_inlet}, \texttt{hot\_outlet} -- vstupná a výstupná teplota horúcej vody ($^\circ\text{C}$),
+    \item \texttt{cold\_inlet}, \texttt{cold\_outlet} -- vstupná a výstupná teplota studenej vody ($^\circ\text{C}$),
+    \item \texttt{t1}, \texttt{t2}, \texttt{t3} -- pomocné teplotné snímače v horúcom okruhu ($^\circ\text{C}$),
+    \item \texttt{t4}, \texttt{t5}, \texttt{t6} -- pomocné teplotné snímače v studenom okruhu ($^\circ\text{C}$),
+    \item \texttt{boiler\_t13} -- teplota horúcej vody v zásobníku ohrievača ($^\circ\text{C}$),
+    \item \texttt{hot\_flow}, \texttt{cold\_flow} -- prietok horúcej a studenej vody ($\text{L/min}$),
+    \item \texttt{level\_ok} -- binárny signál dostatočnej hladiny vody v nádrži (\texttt{LS1\_ok}).
+\end{itemize}
 
+\section{Definovanie cieľa riadenia}
+Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chceme prácou dosiahnuť. Pred návrhom regulátora musíme poznať spôsob fungovania výmenníka tepla, jeho vstupné a výstupné veličiny, ako aj technologické obmedzenia akčných členov.
 
-\chapter{Definovanie cieľa riadenia}
-Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chcem prácou dosiahnuť. Na začiatku musím poznať spôsob fungovania výmenníka tepla a jeho vstupné a výstupné veličiny. 
-
-\section{Riadiace veličiny}
-Veličinu, ktorou môžem meniť a ovplyvňovať výmenník tepla je:
+\subsection{Riadiace veličiny}
+Veličinou, ktorou meníme a ovplyvňujeme výmenník tepla, je:
 \begin{itemize}
     \item \texttt{Power heater}
 \end{itemize}
-Výkon výhrevného telesa som zvolil ako intuitívny spôsob 
-Hodnota výkonu je \textit{integer}, ktorý má rozsah od 0 do 100 percent. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla.
-Preto som zvolil ako riadenú veličinu teplotu studenej vody na výstupe z výmenníka tepla.
-\section{Riadené veličiny}
+Výkon výhrevného telesa sme zvolili ako intuitívny spôsob ovplyvňovania tepelnej bilancie systému pri konštantnom nastavení čerpadla a chladiaceho ventilu. Hodnota výkonu je celočíselná (\textit{integer}) v rozsahu od $0$ do $100\,\%$. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla, preto sme ako riadenú veličinu zvolili práve túto výstupnú teplotu.
+
+\subsection{Riadené veličiny}
 \begin{itemize}
     \item \texttt{Cold outlet}
 \end{itemize}
-Teplota výstupnej studenej vody je v °C. 
+Teplota výstupnej studenej vody je udávaná v $^\circ\text{C}$.
 
-\section{Poruchové veličiny}
+\subsection{Poruchové veličiny}
 \begin{itemize}
-    \item \texttt{Teplota studenej vody na vstupe}
-    \item \texttt{Teplota prostredia}
+    \item teplota studenej vody na vstupe,
+    \item teplota prostredia.
 \end{itemize}
 
-
-\section{Cieľ riadenia}
-\begin{itemize}
-    \item \texttt{Dosiahnutie požadovanej teploty studenej vody na výstupe}
-    \item \texttt{Teplota prostredia}
-\end{itemize}
-
-\begin{comment}
-\chapter{Úvod}
-\label{ch:intro}
-
-Tento \LaTeX template je určený pre študentov, ktorí píšu svoje záverečné práce na 
-Fakulte chemickej a potravinárskej technológie. Táto kapitola pokrýva základný nastavenie 
-LaTeX template a tiež jednoduché smernice pre vysokokvalitný typografický výstup. 
-Tento template generuje štruktúru práce podľa požiadaviek. The 
-template is intended for Slovak-writing as well as for English-writing students
-\begin{verbatim}
-\documentclass[slovak]{iamthesis}
-% changle "slovak" to "english" for english version of the thesis
-\end{verbatim}
-
-The file structure of this LaTeX template
-\begin{verbatim}
-	|-- content/
-	   |-- abstract_en.tex
-	   |-- abstract_sk.tex
-	   |-- introduction.tex	   
-	   |-- assignment.pdf
-	   |-- theory.tex
-	   |-- conclusions.tex
-	   |-- resume.tex
-	|-- images/
-		 |-- fchpt_logo_color.pdf
-	|-- main.tex
-	|-- bibfile.bib
-\end{verbatim}
-
-The root document is the \texttt{main.tex}. Here, the student must specify 
-key-values of the thesis (lines 7 to 32), namely:
-\begin{verbatim}
-% student name with title e.g. Ing. Martin Klaučo
-\def\thesisauthor{Students Name} 
-
-% year of submmiting to AIS
-\def\thesisyear{Year}
-
-% registration number generated by AIS e.g. 19990-50920
-\def\thesisnumber{Number} 
-
-% thesis type: BACHELOR|MASTER|DISSERTATION or in slovak 
-% BAKALÁRSKA|DIPLOMOVÁ|DIZERTAČNÁ
-\def\thesistype{DIPLOMOVÁ}
-
-% thesis title
-\def\thesistitle{Title of the Thesis}
-
-% thesis supervisor including degrees e.g. MSc. Ing. Martin Klaučo, PhD.
-\def\thesissupervisor{Ing. Martin Klaučo, PhD.}
-
-% study field (translate to english if neccesarry) e.g. 
-% "Riadenie Procesov" or "Process Control"
-\def\thesisprogram{Riadenie Procesov}
-
-% Institute (translate to english if neccesary)
-% e.g., "Institute of Information Engineering, Automation, and Mathematics"
-\def\thesisinst{Ústav Automatizácie, Informatizácie a Riadenia Procesov}
-\end{verbatim}
-
-The file \texttt{assignment.pdf} is to be replaced by assignment generated by 
-the AIS system.
-
-The file \texttt{bibfile.bib} is to be expanded with your references. You can 
-also provide your own bibfile. See command 
-\texttt{\textbackslash{providebibliography}}.
-
-\section{Typesetting Guidelines}
-This template comes with predefined macros, help to ease up the typesetting of 
-math. Refer to table~\ref{tab:commands} for examples.
-
-
-Before submitting the thesis check if
-\begin{itemize}
-	\item all equations are referenced in the text (remember, you can refer only 
-	to equation which was already written),
-	\item all figures are referenced in the text (remember, figure must not 
-	appear necessarily on the same page as you would like),
-	\item all tables are referenced in the text (remember, figure must not 
-		appear necessarily on the same page as you would like),
-	\item every chapter, section or subsection must start with a paragraph,
-	\item every chapter, section or subsection must end with text, not with 
-	equation, nor with table or figure,
-	\item if writing in English, check you grammar with free tool 
-	\url{www.grammarly.com}.
-\end{itemize}
-
-
-\begin{table}[h]
-	\centering
-	\caption{Example of built-in commands}
-	\label{tab:commands}
-	\begin{tabular}{llp{5cm}}
-		\toprule
-			command & results & remark\\
-		\midrule
-		  \texttt{\textbackslash{ui\{F\}\{a\}}} &  $\ui{F}{a}$ & is used 
-		  when the subindex ''a'' is part 
-		  of notation\\
-		  \texttt{\textbackslash{uis\{F\}\{a\}\{k\}}} &  $\uis{F}{a}{k}$ & is 
-		  used  when  the  subindex ''a'' is  part  of notation and ''k'' is 
-		  variable 
-		  \\
-		  \texttt{\textbackslash{Ts}} & $\Ts$ & sampling time \\[2pt]
-		  \texttt{\textbackslash{lrp\{ \textbackslash{frac\{a\}\{b\}} \}}} & 
-		  $\displaystyle\lrp{\frac{a}{b}}$& 
-		  expandable parenthesis based on 
-		  the expression size\\
-		  \texttt{\textbackslash{lrb\{ \textbackslash{frac\{a\}\{b\}} \}}} & 
-		  $\displaystyle\lrb{\frac{a}{b}}$& 
-		  expandable brackets based on 
-		  the expression size\\
-		  \texttt{\textbackslash{dif\{f(x)\}\{x\}}} & 
-		  $\displaystyle\dif{f(x)}{x}$& \\[10pt]
-		  \texttt{\textbackslash{diff\{f(x, y)\}\{x\}}} & 
-		  $\displaystyle\diff{f(x,y )}{x}$& \\[10pt]
-		  \texttt{\textbackslash{diffxy\{f(x,y)\}\{x\}\{y\}}} & 
-		  $\displaystyle\diffxy{f(x, y)}{x}{y}$& \\[10pt]
-		  \texttt{\textbackslash{diffat\{f(x,y)\}\{x\}\{x=0\}}} & 
-		  $\displaystyle\diffat{f(x, y)}{x}{x=0}$& \\[10pt]
-		  \texttt{\textbackslash{difat\{f(x,y)\}\{x\}\{x=0\}}} & 
-		  $\displaystyle\difat{f(x, y)}{x}{x=0}$& \\[10pt]
-		  \texttt{\textbackslash{dt\{f(t)\} } } & $\displaystyle\dt{f(t)}$  & \\
-		\bottomrule
-	\end{tabular}
-	% the "\displaystyle" command for increased font size of the math expression 
-	%  in table
-\end{table}
-
-Example of citing literature~\cite{boyd:book:2009:cvx}.
-\end{comment}
+\subsection{Cieľ riadenia}
+\begin{enumerate}
+    \item Dosiahnutie a udržanie požadovanej teploty studenej vody na výstupe pri pôsobení porúch a rešpektovaní obmedzení akčného zásahu ($0\text{--}100\,\%$).
+\end{enumerate}

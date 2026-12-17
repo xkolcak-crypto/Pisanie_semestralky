@@ -41,9 +41,9 @@ Všeobecný tvar prenosovej funkcie je:
     G(s) = \frac{Y(s)}{U(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \cdots + b_1 s + b_0}{a_n s^n + a_{n-1} s^{n-1} + \cdots + a_1 s + a_0}, \quad m \le n
     \label{eq:prenosova_funkcia}
 \end{equation}
-Pre systém prvého r\'adu so zosilnením \(K\) a časovou konštantou \(T\) platí:
+Pre systém prvého r\'adu so zosilnením \(K\), časovou konštantou \(T\) a dopravným oneskorením \(D\)  platí:
 \begin{equation}
-    G(s) = \frac{K}{T s + 1}
+    G(s) = \frac{K}{T s + 1}e^{-D\,s}
     \label{eq:prvy_rad}
 \end{equation}
 Prenosovú funkciu je možné získať zo stavového opisu pomocou vzťahu:
@@ -112,21 +112,30 @@ Z nameranej odozvy možno určiť zosilnenie systému ako
 a časová konštanta \(T\) zodpovedá času, za ktorý výstup dosiahne približne 63,2~\% ustálenej zmeny.
 
 
-\section{Blok Step}
-Základný blok v Simulinku je blok \texttt{Step}, ktorý umožňuje nastaviť skokovú zmenu vstupnej veličiny. V simulácii som nastavil 6 skokových zmien vstupnej veličiny \texttt{power heater} v pravidelných 1200s intervaloch.
-\begin{tikzpicture}[scale=1.5, transform shape]
-    \node[draw, thick, fill=white, minimum size=1.2cm, outer sep=0pt] (step) at (0,0) {};
-    \draw[thick] (-0.35,-0.25) -- (0,-0.25) -- (0,0.25) -- (0.35,0.25);
+\subsection{Blok Step}
+Základný blok v Simulinku je blok \texttt{Step}, ktorý umožňuje nastaviť skokovú zmenu vstupnej veličiny. V simulácii som nastavil 8 skokových zmien vstupnej veličiny \texttt{power heater} v pravidelných 1200s intervaloch.
+\begin{tikzpicture}[scale=1.2, transform shape]
+    \node[draw, thick, fill=white, minimum size=1cm, outer sep=0pt] (step) at (0,0) {};
+    \draw[thick] (-0.3,-0.2) -- (0,-0.2) -- (0,0.2) -- (0.3,0.2);
     \draw[thick] (0.6,0) -- (0.75,0.08) -- (0.75,-0.08) -- cycle;
     \node[below=2pt, font=\sffamily\small] at (0,-0.6) {Step};
 \end{tikzpicture}
+
+\section{Vektory skokových zmien}
+Simulácia a namerané dáta v súbore \texttt{HT36X\_final.mat} nezodpovedali jednej skokovej zmene, ale vektoru skokových zmien \texttt{heater} v časovom vektore \texttt{t\_heater}. Pre jednotlivé vektory platí:
+\begin{align}
+    \mathbf{t\_heater} &= [\,0,\; 600,\; 600,\; 1800,\; 1800,\; 3000,\; 3000,\; 4200,\; 4200, \notag \\
+                            &\quad 5400,\; 5400,\; 6600,\; 6600,\; 7800,\; 7800,\; 9000,\; 9000,\; 10200\,] \\
+    \mathbf{heater} &= [\,20,\; 20,\; 25,\; 25,\; 40,\; 40,\; 20,\; 20,\; 15,\; 15,\; 35,\; 35,\; 30,\; 30,\; 25,\; 25,\; 20,\; 20\,]
+\end{align}
+Hodnoty sa vo vektoroch opakujú dvakrát nie náhodou. Na základe zistení, redundancia zabraňuje nežiadúcej interpolácii hodnôt v čase vznikom rampovej funkcie.
+Každá skoková zmena má vlastný subplot. 
 \begin{figure}[H]
 	\centering
-	\includegraphics[width = 0.75\textwidth]{images/stepy.pdf}
+	\includegraphics[width = 0.8\textwidth]{images/stepy.pdf}
 	\caption{Skokové zmeny vstupnej veličiny \texttt{power heater} v pravidelných 1200s intervaloch}
 	%\label{fig:label}
 \end{figure}
-
 
 
 
@@ -141,18 +150,18 @@ Vykreslil som 6 skokových zmien vstupnej veličiny \texttt{power heater} a zazn
 \section{Prenosová charakteristika systému}
 Výpočtom som získal prenos systému v tvare:
 \begin{equation}
-G(s) = \frac{0.182}{(0.1.s+1)^1}
+G(s) = \frac{0.182}{(138.27s+1)^1}e^{-24.23\,s}
 \end{equation}
-kde Z je zosilnenie systému, T je časová konštanta a n je rád systému. 
+kde Z je zosilnenie systému, T je časová konštanta, D je dopravné oneskorenie a n je rád systému. 
 
 \section{Združenie prenosových charakteristík systému}
 \begin{figure}[H]
 	\centering
 	\includegraphics[width = 0.75\textwidth]{images/prechodove_charakteristiky.pdf}
-	\caption{Prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v pravidelných 1200s intervaloch}
+	\caption{Normalizované prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v čase 0 sekúnd od bodu [0, 0]}
 	%\label{fig:label}
 \end{figure}
-
+Na obrázkoch vidíme symetrické dopady skových zmien, pokiaľ nastanú z rovnakých hodnôt
 
 
 
@@ -175,21 +184,29 @@ Matematický model je
 \end{enumerate}
 \section{Matematický model 1. r\'adu}
 Prebieha Strejcovou metódou cez určenie zosilnenia systému. Následne sa vypočíta 0,63* násobok Z, pre čas na xovej osi získame ako y(T)=0.63*Z
-\begin{itemize}
-    \item Model 1. r\'adu (n=1)
-\end{itemize}
+
+Výpočtom som získal prenos systému v tvare:
 \begin{equation}
-    G(s) = \frac{0.182}{(0.1.s+1)^1}
+G(s) = \frac{0.182}{(138.27s+1)^1}e^{-24.23\,s}
 \end{equation}
+kde Z je zosilnenie systému, T je časová konštanta a D je dopravné oneskorenie. 
 
 
 \section{Matematický model 2. r\'adu}
-
+Výpočtom som získal prenos systému v tvare:
 \begin{equation}
-    G(s) = \frac{0.182}{(T.s+1)^2}
+G(s) = \frac{0.1823}{(55.13 s + 1)^2}e^{-8.65\,s}
 \end{equation}
-Strejcová metóda
 
+
+
+
+
+
+
+\chapter{Posúdenie kvality matematických modelov}
+V hornom subplote môžete vidieť spoločnú prechodovú charakteristiku systému, model 1. rádu, model 2. rádu.
+V dolnom subplote sú zobrazené skoky na heater, ktoré nastali v priebehu času 
 \begin{figure}[H]
 	\centering
 	\includegraphics[width = 0.75\textwidth]{images/Overenie modelu.pdf}
@@ -197,20 +214,24 @@ Strejcová metóda
 	%\label{fig:label}
 \end{figure}
 
-
-
-
-\chapter{Posúdenie kvality matematických modelov}
-
-
 \section{Spôsoby posúdenia kvality matematických modelov}
 
 \begin{itemize}
     \item RMSE
 \end{itemize}
+RMSE (Root Mean Square Error, niekedy aj RMSD) je metrika, ktorá meria, ako ďaleko sú predpovede modelu (alebo odhady) od skutočných hodnôt – je to druhá odmocnina z priemeru druhých mocnín chýb.
+\begin{equation}
+\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i - y_i)^2}
+\end{equation}
 \begin{itemize}
     \item SSO
 \end{itemize}
+Suma štvorcov odchýliek je súčet druhých mocnín rozdielov medzi pozorovanými (skutočnými) hodnotami a referenčnými hodnotami (najčastejšie predpovedanými hodnotami modelu alebo priemerom).
+\begin{equation}
+\text{SSO} = \sum_{i=1}^{n}(\hat{y}_i - y_i)^2
+\end{equation}
+
+
 
 \begin{figure}[H]
 	\centering
@@ -221,8 +242,28 @@ Strejcová metóda
 
 
 \section{Porovnanie RMSE v matematických modeloch}
-\subsection{Model 1. r\'adu}
-\subsection{Model 2. r\'adu}
+\begin{table}[htbp]
+    \centering
+    \caption{Porovnanie chýb modelov 1. a 2. rádu pre jednotlivé skoky a celkovo.}
+    \label{tab:porovnanie_rmse}
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Úsek / Metrika} & \textbf{Model 1. rádu ($^\circ$C)} & \textbf{Model 2. rádu ($^\circ$C)} \\
+        \hline
+        Skok 1 (RMSE)           & 1,196 & 1,093 \\
+        Skok 2 (RMSE)           & 2,109 & 1,974 \\
+        Skok 3 (RMSE)           & 0,888 & 0,760 \\
+        Skok 4 (RMSE)           & 2,427 & 2,539 \\
+        Skok 5 (RMSE)           & 1,655 & 1,790 \\
+        Skok 6 (RMSE)           & 0,432 & 0,536 \\
+        Skok 7 (RMSE)           & 0,473 & 0,622 \\
+        Skok 8 (RMSE)           & 0,231 & 0,380 \\
+        \hline
+        \textbf{Celkové RMSE}   & \textbf{1,403} & \textbf{1,420} \\
+        \textbf{Max. $|\mathrm{chyba}|$} & \textbf{3,131} & \textbf{3,144} \\
+        \hline
+    \end{tabular}
+\end{table}
 
 
 \section{Porovnanie SSO v matematických modeloch}
@@ -262,16 +303,37 @@ Strejcova metóda syntézy je experimentálna inžinierska metóda návrhu param
 Postup návrhu pozostáva z dvoch hlavných krokov: najprv sa z prechodovej charakteristiky sústavy (získanej napríklad skokovou zmenou vstupu) pomocou dotyčnice v inflexnom bode identifikujú parametre sústavy $K$, $T$ a rád $n$. Následne sa na základe týchto zistených hodnôt priamo z tabuliek alebo empirických vzťahov vypočítajú optimálne parametre regulátora: zosilnenie $K_p$, integračná časová konštanta $T_i$ a derivačná časová konštanta $T_d$. Výhodou metódy je jej jednoduchosť a spoľahlivé tlmenie prechodových dejov v priemyselnej praxi.
 
 \subsection*{Ziegler-Nicolsonova metóda}
-
+Ziegle
 \subsection*{SIMC metóda}
 SIMC
 
 
 \chapter{Overenie PI regulátora}
 
+\begin{table}[htbp]
+    \centering
+    \caption{Parametre PI regulátora pre jednotlivé metódy ladenia.}
+    \label{tab:parametre_pi}
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Metóda ladenia} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i}$ \\
+        \hline
+        A) Ziegler-Nichols      & 28,219 & 80,768  & 0,34938 \\
+        B) Strejc               & 16,417 & 138,270 & 0,11873 \\
+        C) SIMC                 & 15,677 & 138,270 & 0,11338 \\
+        D) Manuálny PI          & 20,000 & 100,000 & 0,20000 \\
+        \hline
+    \end{tabular}
+\end{table}
+
 
 \section{Overenie PI regulátora v simulácii}
-
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 0.75\textwidth]{images/hranicne_teploty.png}
+	\caption{Prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v pravidelných 1200s intervaloch}
+	%\label{fig:label}
+\end{figure}
 
 \section{Overenie PI regulátora na reálnom systéme}
 
@@ -287,9 +349,6 @@ SIMC
 \section{Čas regulácie}
 
 
-
-
-\chapter{Záver}
 
 
 

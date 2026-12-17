@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.18)  17 DEC 2026 00:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.18)  17 DEC 2026 17:13
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -884,34 +884,34 @@ Package babel Info: 'slovak' activates 'slovak' shorthands.
  (content/introduction.aux) (content/theory.aux) (content/conclusions.aux) (content/resume.aux))
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Info: Redefining \microtypecontext on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 47.
+LaTeX Font Info:    ... okay on input line 47.
+LaTeX Info: Redefining \microtypecontext on input line 47.
 
 
-Package microtype Warning: Unable to apply patch `item' on input line 48.
+Package microtype Warning: Unable to apply patch `item' on input line 47.
 
-Package microtype Info: Applying patch `toc' on input line 48.
-Package microtype Info: Applying patch `eqnum' on input line 48.
-Package microtype Info: Applying patch `footnote' on input line 48.
-Package microtype Info: Applying patch `verbatim' on input line 48.
-LaTeX Info: Redefining \microtypesetup on input line 48.
+Package microtype Info: Applying patch `toc' on input line 47.
+Package microtype Info: Applying patch `eqnum' on input line 47.
+Package microtype Info: Applying patch `footnote' on input line 47.
+Package microtype Info: Applying patch `verbatim' on input line 47.
+LaTeX Info: Redefining \microtypesetup on input line 47.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -985,7 +985,7 @@ Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring OFF on input line 48.
+Package hyperref Info: Link coloring OFF on input line 47.
 (main.out) (main.out)
 \@outlinefile=\write5
 \openout5 = `main.out'.
@@ -994,35 +994,35 @@ Package babel Info: Main language set to 'slovak'.
  [1
 
 {C:/Users/alexa/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ec.enc}] [2]
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 53.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 51.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 53.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 51.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 53.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 51.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 53.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 51.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 53.
+(Font)              <9> on input line 51.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 53.
+(Font)              <6> on input line 51.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 53.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 53.
+(Font)              <5> on input line 51.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 51.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 ) (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 53.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 51.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
@@ -1036,10 +1036,10 @@ Package pdfpages Warning: Option `page' is unknow to \includepdf.
 
 
 pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<content/assignment.pdf, id=393, 597.55246pt x 845.07718pt>
+<content/assignment.pdf, id=214, 597.55246pt x 845.07718pt>
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf>
-Package pdftex.def Info: content/assignment.pdf  used on input line 57.
+Package pdftex.def Info: content/assignment.pdf  used on input line 55.
 (pdftex.def)             Requested size: 597.551pt x 845.07512pt.
 
 
@@ -1047,32 +1047,32 @@ pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found P
 
 
 pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<content/assignment.pdf, id=395, page=1, 597.55246pt x 845.07718pt>
+<content/assignment.pdf, id=216, page=1, 597.55246pt x 845.07718pt>
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
-Package pdftex.def Info: content/assignment.pdf , page1 used on input line 57.
+Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
 (pdftex.def)             Requested size: 597.551pt x 845.07512pt.
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
-Package pdftex.def Info: content/assignment.pdf , page1 used on input line 57.
+Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
 (pdftex.def)             Requested size: 501.22945pt x 708.8542pt.
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
-Package pdftex.def Info: content/assignment.pdf , page1 used on input line 57.
+Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
 (pdftex.def)             Requested size: 501.22945pt x 708.8542pt.
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
-Package pdftex.def Info: content/assignment.pdf , page1 used on input line 57.
+Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
 (pdftex.def)             Requested size: 501.22945pt x 708.8542pt.
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
-Package pdftex.def Info: content/assignment.pdf , page1 used on input line 57.
+Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
 (pdftex.def)             Requested size: 501.22945pt x 708.8542pt.
 [1
 
 
  <./content/assignment.pdf>]
-LaTeX Font Info:    Trying to load font information for T1+lmss on input line 62.
+LaTeX Font Info:    Trying to load font information for T1+lmss on input line 60.
  (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
@@ -1082,32 +1082,27 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             See the microtype manual for details.
  [2
 
-] (content/acknowledgment.tex) (content/abstract_sk.tex) [3] [4
+] (content/acknowledgment.tex) [3] [4
 
-]
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 77.
- (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
-File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 77.
- (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
-Package microtype Info: Loading generic protrusion settings for font family
-(microtype)             `lmtt' (encoding: T1).
-(microtype)             For optimal results, create family-specific settings.
-(microtype)             See the microtype manual for details.
- [5{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}] [6]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+] (content/abstract_en.tex) [5] [6
 
+] (content/abstract_sk.tex) [7] [8
+
+] (main.toc
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <10> on input line 6.
+LaTeX Font Info:    External font `lmex10' loaded for size
+(Font)              <7> on input line 6.
+ [9]
 Package babel Info: 'slovak' activates 'slovak' shorthands.
-(babel)             Reported on input line 187.
- [7]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+(babel)             Reported on input line 35.
+ [10])
+\tf@toc=\write6
+\openout6 = `main.toc'.
 
- [8] [9] [10
+ [11] [12
 
-]
+] Excluding 'comment' comment.
 \openout2 = `content/introduction.aux'.
 
  (content/introduction.tex
@@ -1124,149 +1119,163 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <14.4> on input line 1.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <12> on input line 1.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 11.
+(C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+
+
+LaTeX Warning: Reference `fig:ht36x_lengths' on page 1 undefined on input line 11.
+
+<images/ht36x_connection.jpg, id=379, 498.663pt x 169.8345pt>
+File: images/ht36x_connection.jpg Graphic file (type jpg)
+<use images/ht36x_connection.jpg>
+Package pdftex.def Info: images/ht36x_connection.jpg  used on input line 18.
+(pdftex.def)             Requested size: 284.52756pt x 96.90514pt.
 
 pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.4 \chapter
-            {Oboznámenie sa s výmenníkom tepla HT36X} [1
+l.28     \item \textbf
+                      {Nádrž s elektrickým ohrievačom (\texttt{Heater}):... [1
 
 
-]
+ <./images/ht36x_connection.jpg>]
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 28.
+ (C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex/latex/lm\ts1lmr.fd
+File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
+(Font)              Font shape `T1/lmtt/b/n' tried instead on input line 28.
+
 pdfTeX warning (ext4): destination with the same identifier (name{page.2}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.4 \chapter
-            {Oboznámenie sa s výmenníkom tepla HT36X} [2
-
-]
-Kapitola 2.
-
+l.40     \item \texttt
+                      {power heater} -- výkon elektrického ohrievača ($0\... [2{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-ts1.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}]
 pdfTeX warning (ext4): destination with the same identifier (name{page.3}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.45 \end{itemize}
-                   [3]
+l.66 
+      [3])
 pdfTeX warning (ext4): destination with the same identifier (name{page.4}) has been already used, duplicate ignored
 <to be read again> 
                    \relax 
-l.65 \chapter
-             {Definovanie cieľa riadenia} [4]
-Kapitola 3.
-[5
-
-] Excluding 'comment' comment.) [6]
+l.212 \include{content/introduction}
+                                     [4]
 \openout2 = `content/theory.aux'.
 
  (content/theory.tex
-Kapitola 4.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 15.
-LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 15.
-[7
+Kapitola 2.
+[5
 
 
 
 
-{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-rm.enc}{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathit.enc}] [8{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathsy.enc}] [9] [10
+] [6] [7] [8
 
 ]
-Kapitola 5.
-<images/stepy.pdf, id=522, 899.36pt x 456.70625pt>
+Kapitola 3.
+[9{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}]
+<images/stepy.pdf, id=447, 899.36pt x 456.70625pt>
 File: images/stepy.pdf Graphic file (type pdf)
 <use images/stepy.pdf>
-Package pdftex.def Info: images/stepy.pdf  used on input line 125.
-(pdftex.def)             Requested size: 278.47697pt x 141.41022pt.
-[11{C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/lm/lm-mathex.enc}] [12 <./images/stepy.pdf>]
-Kapitola 6.
-<images/prechodove_charakteristiky.pdf, id=669, 629.35126pt x 353.32pt>
+Package pdftex.def Info: images/stepy.pdf  used on input line 135.
+(pdftex.def)             Requested size: 297.04324pt x 150.83896pt.
+ [10 <./images/stepy.pdf>]
+Kapitola 4.
+<images/prechodove_charakteristiky.pdf, id=583, 629.35126pt x 353.32pt>
 File: images/prechodove_charakteristiky.pdf Graphic file (type pdf)
 <use images/prechodove_charakteristiky.pdf>
-Package pdftex.def Info: images/prechodove_charakteristiky.pdf  used on input line 151.
+Package pdftex.def Info: images/prechodove_charakteristiky.pdf  used on input line 160.
 (pdftex.def)             Requested size: 278.47697pt x 156.33466pt.
+[11
+
+] [12 <./images/prechodove_charakteristiky.pdf>]
+Kapitola 5.
+[13
+
+] [14]
+Kapitola 6.
+<images/Overenie modelu.pdf, id=634, 709.65125pt x 427.5975pt>
+File: images/Overenie modelu.pdf Graphic file (type pdf)
+<use images/Overenie modelu.pdf>
+Package pdftex.def Info: images/Overenie modelu.pdf  used on input line 212.
+(pdftex.def)             Requested size: 278.47697pt x 167.79976pt.
+
+Underfull \vbox (badness 2990) has occurred while \output is active []
+
+ [15
+
+ <./images/Overenie modelu.pdf>]
+<images/SSO 1 - model vs. system.pdf, id=660, 575.14874pt x 353.32pt>
+File: images/SSO 1 - model vs. system.pdf Graphic file (type pdf)
+<use images/SSO 1 - model vs. system.pdf>
+Package pdftex.def Info: images/SSO 1 - model vs. system.pdf  used on input line 238.
+(pdftex.def)             Requested size: 278.47697pt x 171.07425pt.
+<images/SSO 2 - stvorce odchylok model vs. system.pdf, id=661, 544.0325pt x 343.2825pt>
+File: images/SSO 2 - stvorce odchylok model vs. system.pdf Graphic file (type pdf)
+<use images/SSO 2 - stvorce odchylok model vs. system.pdf>
+Package pdftex.def Info: images/SSO 2 - stvorce odchylok model vs. system.pdf  used on input line 275.
+(pdftex.def)             Requested size: 278.47697pt x 175.7265pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [13
-
-] [14 <./images/prechodove_charakteristiky.pdf>]
-Kapitola 7.
-[15
-
-]
-<images/Overenie modelu.pdf, id=715, 709.65125pt x 427.5975pt>
-File: images/Overenie modelu.pdf Graphic file (type pdf)
-<use images/Overenie modelu.pdf>
-Package pdftex.def Info: images/Overenie modelu.pdf  used on input line 195.
-(pdftex.def)             Requested size: 278.47697pt x 167.79976pt.
- [16 <./images/Overenie modelu.pdf>]
-Kapitola 8.
-<images/SSO 1 - model vs. system.pdf, id=741, 575.14874pt x 353.32pt>
-File: images/SSO 1 - model vs. system.pdf Graphic file (type pdf)
-<use images/SSO 1 - model vs. system.pdf>
-Package pdftex.def Info: images/SSO 1 - model vs. system.pdf  used on input line 217.
-(pdftex.def)             Requested size: 278.47697pt x 171.07425pt.
-<images/SSO 2 - stvorce odchylok model vs. system.pdf, id=742, 544.0325pt x 343.2825pt>
-File: images/SSO 2 - stvorce odchylok model vs. system.pdf Graphic file (type pdf)
-<use images/SSO 2 - stvorce odchylok model vs. system.pdf>
-Package pdftex.def Info: images/SSO 2 - stvorce odchylok model vs. system.pdf  used on input line 234.
-(pdftex.def)             Requested size: 278.47697pt x 175.7265pt.
-
-Underfull \vbox (badness 4024) has occurred while \output is active []
-
- [17
-
- <./images/SSO 1 - model vs. system.pdf>]
-<images/SSO 3 - kumulativna SSO model vs. system.pdf, id=781, 554.07pt x 341.275pt>
+ [16 <./images/SSO 1 - model vs. system.pdf>]
+<images/SSO 3 - kumulativna SSO model vs. system.pdf, id=701, 554.07pt x 341.275pt>
 File: images/SSO 3 - kumulativna SSO model vs. system.pdf Graphic file (type pdf)
 <use images/SSO 3 - kumulativna SSO model vs. system.pdf>
-Package pdftex.def Info: images/SSO 3 - kumulativna SSO model vs. system.pdf  used on input line 241.
+Package pdftex.def Info: images/SSO 3 - kumulativna SSO model vs. system.pdf  used on input line 282.
 (pdftex.def)             Requested size: 278.47697pt x 171.52754pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [18 <./images/SSO 2 - stvorce odchylok model vs. system.pdf>] [19 <./images/SSO 3 - kumulativna SSO model vs. system.pdf>] [20
+ [17 <./images/SSO 2 - stvorce odchylok model vs. system.pdf>] [18 <./images/SSO 3 - kumulativna SSO model vs. system.pdf>]
+Kapitola 7.
+[19
 
-]
+] [20]
+Kapitola 8.
+<images/hranicne_teploty.png, id=783, 391.34206pt x 237.0456pt>
+File: images/hranicne_teploty.png Graphic file (type png)
+<use images/hranicne_teploty.png>
+Package pdftex.def Info: images/hranicne_teploty.png  used on input line 333.
+(pdftex.def)             Requested size: 278.47697pt x 168.69055pt.
+[21
+
+ <./images/hranicne_teploty.png>] [22]
 Kapitola 9.
-[21] [22]
-Kapitola 10.
-[23
-
-] [24
+Excluding 'comment' comment.) [23
 
 ]
-Kapitola 11.
-[25] [26
-
-]
-Kapitola 12.
-Excluding 'comment' comment.) [27]
 \openout2 = `content/conclusions.aux'.
 
- (content/conclusions.tex [28
+ (content/conclusions.tex [24
 
 
 
 
 ]
-Kapitola 13.
-) [29]
+Kapitola 10.
+) [25]
 \openout2 = `content/resume.aux'.
 
- (content/resume.tex [30
+ (content/resume.tex [26
 
 
 
 
 ]
 Dodatok A.
-) [31] [32
+) [27] [28
 
 
 
-] (main.bbl) [33
+] (main.bbl) [29
 
 ] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
@@ -1275,21 +1284,25 @@ enddocument/afterlastpage (AED): lastpage setting LastPage.
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: AE00EB1AE08B103720FCEC28080A0251;17456.
+(rerunfilecheck)             Checksum: 064CB0413FA0CB01DE928FB7FC348238;8565.
  ) 
 Here is how much of TeX's memory you used:
  30648 strings out of 467309
- 573198 string characters out of 5402792
- 1005766 words of memory out of 5000000
- 59076 multiletter control sequences out of 15000+600000
- 755914 words of font info for 223 fonts, out of 8000000 for 9000
+ 573423 string characters out of 5402792
+ 1006049 words of memory out of 5000000
+ 59067 multiletter control sequences out of 15000+600000
+ 764062 words of font info for 248 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,17n,94p,1015b,647s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (47 pages, 1531521 bytes).
+ 92i,17n,94p,1015b,689s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmss9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
+Output written on main.pdf (45 pages, 1748025 bytes).
 PDF statistics:
- 1042 PDF objects out of 1200 (max. 8388607)
- 171 named destinations out of 1000 (max. 500000)
- 75034 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 957 PDF objects out of 1000 (max. 8388607)
+ 127 named destinations out of 1000 (max. 500000)
+ 79292 words of extra memory for PDF output out of 89155 (max. 10000000)
 

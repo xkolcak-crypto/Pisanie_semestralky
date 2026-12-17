@@ -27,7 +27,7 @@
 \def\thesissupervisor{Ing. Juraj Holaza, PhD.}
 % study field (translate to english if neccesarry) e.g. "Riadenie procesov" or
 % "Process Control"
-\def\thesisprogram{Riadenie procesov}
+\def\thesisprogram{Riadenie procesov, Dynamické systémy, Modelovanie procesov chemickej a potravinárskej technológie}
 % Institute (translate to english if neccesary)
 % e.g., "Institute of Information Engineering, Automation, and Mathematics"
 \def\thesisinst{Oddelenie informatizácie a riadenia procesov}
@@ -44,12 +44,10 @@
 %\usepackage{layouts}
 %\usepackage{layout}
 
-
 \begin{document}
 % ---------------------------------------------------------------%
 % The Frontmatter  !! Do NOT change the structure !!             % 
 %----------------------------------------------------------------%
-% kommentovanie
 \coverpage
 \frontmatter
 \pagenumbering{roman}
@@ -64,13 +62,34 @@
 \addcontentsline{toc}{chapter}{\thesisack}
 \input{content/acknowledgment}
 
+\chapter*{Abstract}
 %\maketitle
-%\markboth{}{}
+\markboth{}{}
+\addcontentsline{toc}{chapter}{Abstract}
+\input{content/abstract_en}
+
+\chapter*{Abstrakt}
+%\maketitle
+\markboth{}{}
 \addcontentsline{toc}{chapter}{Abstrakt}
 \input{content/abstract_sk}
 
-\chapter*{Abstrakt}
+\renewcommand{\baselinestretch}{1.1}\normalsize
+\tableofcontents
+\renewcommand{\baselinestretch}{1.1}\normalsize 
 
+% ----------------------------------------------------------------%
+% The Mainmatter !! Do NOT change the structure!!                 %
+% ----------------------------------------------------------------%
+\mainmatter
+% individual chapters should be included via a separate tex file, as shown in 
+% here. When working in TexStudio (recomennded tool for Win and Mac) set the 
+% main.tex as an Explicit root document, so you can compile even you are
+% working on other chapter in other tex file.
+% Open main.tex THEN click Options-> Root Document -> Set Current Document as
+% Explicit Root
+
+\begin{comment}
 \section{Oboznámenie sa s výmenníkom tepla HT36X}
 \subsection{Vstupné veličiny}
 \begin{itemize}
@@ -187,30 +206,7 @@
     \item Ziegler-Nicolsonova metóda
     \item  SIMC
 \end{enumerate}
-
-\section{Overenie PI regulátora}
-
-\subsection{Overenie PI regulátora v simulácii}
-\subsection{Overenie PI regulátora na reálnom systéme}
-
-\section{Posúdenie kritérií kvality riadenia}
-
-\subsection{Maximálne preregulovanie}
-\subsection{Čas regulácie}
-
-\section{Záver}
-
-
-% ----------------------------------------------------------------%
-% The Mainmatter !! Do NOT change the structure!!                 %
-% ----------------------------------------------------------------%
-\mainmatter
-% individual chapters should be included via a separate tex file, as shown in 
-% here. When working in TexStudio (recomennded tool for Win and Mac) set the 
-% main.tex as an Explicit root document, so you can compile even you are
-% working on other chapter in other tex file.
-% Open main.tex THEN click Options-> Root Document -> Set Current Document as
-% Explicit Root
+\end{comment}
 
 %introduction
 \include{content/introduction}
