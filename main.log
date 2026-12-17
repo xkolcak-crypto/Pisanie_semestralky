@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.18)  17 DEC 2026 23:24
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.11.18)  18 DEC 2026 00:51
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1040,7 +1040,7 @@ Package pdfpages Warning: Option `page' is unknow to \includepdf.
 
 
 pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<content/assignment.pdf, id=238, 597.55246pt x 845.07718pt>
+<content/assignment.pdf, id=242, 597.55246pt x 845.07718pt>
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf>
 Package pdftex.def Info: content/assignment.pdf  used on input line 55.
@@ -1051,7 +1051,7 @@ pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found P
 
 
 pdfTeX warning: pdflatex (file ./content/assignment.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<content/assignment.pdf, id=240, page=1, 597.55246pt x 845.07718pt>
+<content/assignment.pdf, id=244, page=1, 597.55246pt x 845.07718pt>
 File: content/assignment.pdf Graphic file (type pdf)
 <use content/assignment.pdf, page 1>
 Package pdftex.def Info: content/assignment.pdf , page1 used on input line 55.
@@ -1177,21 +1177,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 141--153
 
  []
 
-[7]
-Underfull \vbox (badness 1817) has occurred while \output is active []
-
- [8] [9] [10]
-Overfull \hbox (11.44495pt too wide) in paragraph at lines 251--252
+[7] [8] [9] [10]
+Overfull \hbox (11.44495pt too wide) in paragraph at lines 253--254
 []\T1/lmr/bx/n/10 (-20) Vz´ahy pre PI re-gu-lá-tor: \T1/lmr/m/n/10 (-20) Pre ²tan-dardný sé-ri-ový re-gu-lá-tor $\OML/lmm/m/it/10 G[]\OT1/lmr/m/n/10 (-20) (\OML/lmm/m/it/10 s\OT1/lmr/m/n/10 (-20) ) = \OML/lmm/m/it/10 K[] []$
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 277--281
+Underfull \hbox (badness 10000) in paragraph at lines 279--283
 
  []
 
 [11]
-Underfull \hbox (badness 10000) in paragraph at lines 290--293
+Underfull \hbox (badness 10000) in paragraph at lines 292--295
 
  []
 
@@ -1203,7 +1200,7 @@ Kapitola 3.
 
 LaTeX Warning: Reference `fig:ht36x_lengths' on page 13 undefined on input line 17.
 
-<images/ht36x_connection.jpg, id=523, 498.663pt x 169.8345pt>
+<images/ht36x_connection.jpg, id=529, 498.663pt x 169.8345pt>
 File: images/ht36x_connection.jpg Graphic file (type jpg)
 <use images/ht36x_connection.jpg>
 Package pdftex.def Info: images/ht36x_connection.jpg  used on input line 24.
@@ -1226,13 +1223,13 @@ LaTeX Font Info:    Font shape `T1/lmtt/bx/n' in size <10> not available
 
 ]
 Kapitola 4.
-<images/stepy.pdf, id=545, 899.36pt x 456.70625pt>
+<images/stepy.pdf, id=551, 899.36pt x 456.70625pt>
 File: images/stepy.pdf Graphic file (type pdf)
 <use images/stepy.pdf>
 Package pdftex.def Info: images/stepy.pdf  used on input line 26.
 (pdftex.def)             Requested size: 297.04324pt x 150.83896pt.
 [17]
-<images/prechodove_charakteristiky.pdf, id=553, 629.35126pt x 353.32pt>
+<images/prechodove_charakteristiky.pdf, id=559, 629.35126pt x 353.32pt>
 File: images/prechodove_charakteristiky.pdf Graphic file (type pdf)
 <use images/prechodove_charakteristiky.pdf>
 Package pdftex.def Info: images/prechodove_charakteristiky.pdf  used on input line 36.
@@ -1248,21 +1245,18 @@ Underfull \hbox (badness 10000) in paragraph at lines 51--52
  []
 
 [19]
-
-LaTeX Warning: Reference `eq:rmse' on page 20 undefined on input line 79.
-
-<images/SSO 1 - model vs. system.pdf, id=723, 575.14874pt x 353.32pt>
+<images/SSO 1 - model vs. system.pdf, id=730, 575.14874pt x 353.32pt>
 File: images/SSO 1 - model vs. system.pdf Graphic file (type pdf)
 <use images/SSO 1 - model vs. system.pdf>
 Package pdftex.def Info: images/SSO 1 - model vs. system.pdf  used on input line 82.
 (pdftex.def)             Requested size: 259.9107pt x 159.67181pt.
-Excluding 'comment' comment.
+ Excluding 'comment' comment.
 File: images/SSO 1 - model vs. system.pdf Graphic file (type pdf)
 <use images/SSO 1 - model vs. system.pdf>
 Package pdftex.def Info: images/SSO 1 - model vs. system.pdf  used on input line 127.
 (pdftex.def)             Requested size: 259.9107pt x 159.67181pt.
  [20 <./images/SSO 1 - model vs. system.pdf>]
-<images/SSO 2 - stvorce odchylok model vs. system.pdf, id=764, 544.0325pt x 343.2825pt>
+<images/SSO 2 - stvorce odchylok model vs. system.pdf, id=771, 544.0325pt x 343.2825pt>
 File: images/SSO 2 - stvorce odchylok model vs. system.pdf Graphic file (type pdf)
 <use images/SSO 2 - stvorce odchylok model vs. system.pdf>
 Package pdftex.def Info: images/SSO 2 - stvorce odchylok model vs. system.pdf  used on input line 135.
@@ -1271,7 +1265,7 @@ Package pdftex.def Info: images/SSO 2 - stvorce odchylok model vs. system.pdf  u
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [21]
-<images/SSO 3 - kumulativna SSO model vs. system.pdf, id=774, 554.07pt x 341.275pt>
+<images/SSO 3 - kumulativna SSO model vs. system.pdf, id=781, 554.07pt x 341.275pt>
 File: images/SSO 3 - kumulativna SSO model vs. system.pdf Graphic file (type pdf)
 <use images/SSO 3 - kumulativna SSO model vs. system.pdf>
 Package pdftex.def Info: images/SSO 3 - kumulativna SSO model vs. system.pdf  used on input line 142.
@@ -1281,51 +1275,71 @@ Package pdftex.def Info: images/SSO 3 - kumulativna SSO model vs. system.pdf  us
 
  (content/05_synteza_pid_a_simulacia.tex
 Kapitola 5.
-) [23
+
+Underfull \vbox (badness 6893) has occurred while \output is active []
+
+ [23
 
 
 
 
-]
+]) [24]
 \openout2 = `content/06_riadenie_realneho_systemu.aux'.
 
- (content/06_riadenie_realneho_systemu.tex [24
+ (content/06_riadenie_realneho_systemu.tex
+Kapitola 6.
+<images/PI regulatory ABC - cold outlet (najlepsi model).pdf, id=860, 747.79375pt x 463.7325pt>
+File: images/PI regulatory ABC - cold outlet (najlepsi model).pdf Graphic file (type pdf)
+<use images/PI regulatory ABC - cold outlet (najlepsi model).pdf>
+Package pdftex.def Info: images/PI regulatory ABC - cold outlet (najlepsi model).pdf  used on input line 13.
+(pdftex.def)             Requested size: 426.99576pt x 264.79727pt.
+
+Overfull \hbox (55.69312pt too wide) in paragraph at lines 13--14
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [25
 
 
 
 
 ]
-Kapitola 6.
-<images/hranicne_teploty.png, id=849, 391.34206pt x 237.0456pt>
+<images/hranicne_teploty.png, id=867, 391.34206pt x 237.0456pt>
 File: images/hranicne_teploty.png Graphic file (type png)
 <use images/hranicne_teploty.png>
-Package pdftex.def Info: images/hranicne_teploty.png  used on input line 12.
+Package pdftex.def Info: images/hranicne_teploty.png  used on input line 43.
 (pdftex.def)             Requested size: 278.47697pt x 168.69055pt.
-) [25 <./images/hranicne_teploty.png>]
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [26 <./images/PI regulatory ABC - cold outlet (najlepsi model).pdf>] [27 <./images/hranicne_teploty.png>]
 \openout2 = `content/07_zaver.aux'.
 
- (content/07_zaver.tex [26
+ (content/07_zaver.tex [28
 
 
 
 
 ]
 Kapitola 7.
-) [27]
+) [29]
 \openout2 = `content/resume.aux'.
 
- (content/resume.tex [28
+ (content/resume.tex [30
 
 
 
 
 ]
 Dodatok A.
-) [29] [30
+) [31] [32
 
 
 
-] (main.bbl) [31
+] (main.bbl) [33
 
 ] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
@@ -1342,20 +1356,20 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 7205AD46B42EE04A4738DAB29246F675;9722.
+(rerunfilecheck)             Checksum: 1AA788FB01A77315B5A4925F0D60DD9B;9965.
  ) 
 Here is how much of TeX's memory you used:
- 30813 strings out of 467309
- 579430 string characters out of 5402792
- 1013287 words of memory out of 5000000
- 59152 multiletter control sequences out of 15000+600000
- 762376 words of font info for 260 fonts, out of 8000000 for 9000
+ 30937 strings out of 467309
+ 582130 string characters out of 5402792
+ 1013746 words of memory out of 5000000
+ 59262 multiletter control sequences out of 15000+600000
+ 765857 words of font info for 264 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 92i,17n,94p,1015b,689s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb>
-Output written on main.pdf (47 pages, 1197130 bytes).
+ 92i,17n,94p,1015b,796s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx12.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmbx7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmcsc10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmex10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmmi7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr17.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr8.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmr9.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmri10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmssbx10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy5.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmsy7.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtk10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt10.pfb><C:/Users/alexa/AppData/Local/Programs/MiKTeX/fonts/type1/public/lm/lmtt8.pfb>
+Output written on main.pdf (49 pages, 2372865 bytes).
 PDF statistics:
- 1015 PDF objects out of 1200 (max. 8388607)
- 154 named destinations out of 1000 (max. 500000)
- 77287 words of extra memory for PDF output out of 89155 (max. 10000000)
+ 1090 PDF objects out of 1200 (max. 8388607)
+ 162 named destinations out of 1000 (max. 500000)
+ 79860 words of extra memory for PDF output out of 89155 (max. 10000000)
 

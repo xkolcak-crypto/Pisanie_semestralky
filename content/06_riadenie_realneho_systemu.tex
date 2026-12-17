@@ -1,4 +1,35 @@
 \chapter{Riadenie reálneho systému}
+Mám zvolené vektory referenčných hodnôt cold outlet a časov skokových zmien referenčných hodnôt.
+\begin{align}
+    \mathbf{t\_react}     &= [\,0,\; 1000,\; 1000,\; 1500,\; 1500,\; 4000,\; 4000,\; 5000,\; 5000, \notag \\
+                          &\quad 6000,\; 6000,\; 7000,\; 7000,\; 8000,\; 8000,\; 9000,\; 9000,\; 10000\,] \\
+    \mathbf{cold\_outlet} &= [\,20,\; 20,\; 25,\; 25,\; 35,\; 35,\; 20,\; 20,\; 15,\; 15,\; 25,\; 25,\; 30,\; 30,\; 25,\; 25,\; 20,\; 20\,]
+\end{align}
+
+\section{Overenie PI regulátora v simulácii}
+Implemtácie PI regulátorov vyšli nasledovne:
+\begin{figure}[H]
+	\centering
+	\includegraphics[width = 1.15\textwidth]{images/PI regulatory ABC - cold outlet (najlepsi model)}
+	\caption{Horná a dolná hranica teploty cold outlet v [°C]}
+	\label{fig:pi_ABCD}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Regulátor} & \textbf{IAE} & \textbf{ISE} & \textbf{Saturácia (\%)} \\
+        \hline
+        A) Ziegler--Nichols & 15\,399,3 & 72\,926,9 & 28,6 \\
+        B) Strejc           & 16\,671,6 & 76\,003,3 & 26,5 \\
+        C) SIMC             & 16\,607,6 & 75\,819,9 & 26,5 \\
+        D) Manuálny PI      & 16\,625,6 & 75\,878,9 & 26,5 \\
+        \hline
+    \end{tabular}
+    \caption{Porovnanie kvality riadenia jednotlivých PI regulátorov podľa kritérií IAE, ISE a času saturácie akčného zásahu.}
+    \label{tab:kvalita_riadenia}
+\end{table}
 
 \section{Overenie PI regulátora na reálnom systéme}
 % Doplniť výsledky a grafy z overenia na reálnom systéme

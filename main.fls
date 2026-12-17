@@ -698,12 +698,19 @@ OUTPUT content\05_synteza_pid_a_simulacia.aux
 INPUT .\content\05_synteza_pid_a_simulacia.tex
 INPUT .\content\05_synteza_pid_a_simulacia.tex
 INPUT content\05_synteza_pid_a_simulacia.tex
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr8.tfm
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt8.tfm
 INPUT .\content\06_riadenie_realneho_systemu.tex
 INPUT .\content\06_riadenie_realneho_systemu.tex
 OUTPUT content\06_riadenie_realneho_systemu.aux
 INPUT .\content\06_riadenie_realneho_systemu.tex
 INPUT .\content\06_riadenie_realneho_systemu.tex
 INPUT content\06_riadenie_realneho_systemu.tex
+INPUT .\images\PI regulatory ABC - cold outlet (najlepsi model).pdf
+INPUT .\images\PI regulatory ABC - cold outlet (najlepsi model).pdf
+INPUT .\images\PI regulatory ABC - cold outlet (najlepsi model).pdf
+INPUT .\images\PI regulatory ABC - cold outlet (najlepsi model).pdf
+INPUT .\images\PI regulatory ABC - cold outlet (najlepsi model).pdf
 INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
@@ -777,6 +784,8 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr5.pf
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr5.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr7.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr7.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr8.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr8.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr9.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr9.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmri10.pfb
@@ -793,3 +802,5 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtk10.
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtk10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt10.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt8.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtt8.pfb

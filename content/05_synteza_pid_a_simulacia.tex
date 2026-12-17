@@ -7,25 +7,75 @@ Na prednáškach z riadenia procesov som sa naučil pracovať s 2 metódami synt
 
 \begin{table}[htbp]
     \centering
-    \caption{Parametre PI regulátora pre jednotlivé metódy ladenia.}
     \label{tab:parametre_pi}
     \begin{tabular}{lccc}
         \hline
-        \textbf{Metóda ladenia} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i}$ \\
+        \textbf{Metóda syntézy regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i}$ \\
         \hline
-        A) Ziegler-Nichols      & 28,219 & 80,768  & 0,34938 \\
-        B) Strejc               & 16,417 & 138,270 & 0,11873 \\
-        C) SIMC                 & 15,677 & 138,270 & 0,11338 \\
-        D) Manuálny PI          & 20,000 & 100,000 & 0,20000 \\
+        A Ziegler-Nichols      & 28,219 & 80,768  & 0,34938 \\
+        B Strejc               & 16,417 & 138,270 & 0,11873 \\
+        C SIMC                 & 15,677 & 138,270 & 0,11338 \\
+        D Manuálny PI          & 16,000 & 138,000 & 0.11594 \\
         \hline
     \end{tabular}
+        \caption{Parametre PI regulátora pre jednotlivé metódy ladenia.}
 \end{table}
 
+Do systému budem implementovať regulátor D, ktorého konštanty $\mathbf{K_p}$ a $\mathbf{T_i}$ som si zvolil.
+
 \section{Simulácia uzatvorenej slučky}
+V schéme URO umiestnim regulátor pred systém podľa obr.~\ref{fig:uzatvoreny_obvod}. 
+
+\begin{figure}[htbp]
+    \centering
+    \shorthandoff{-}
+    \begin{tikzpicture}[
+        auto,
+        node distance=2cm,
+        block/.style={
+            draw, thick, rectangle,
+            minimum height=1cm, minimum width=1.5cm,
+            align=center, fill=gray!8
+        },
+        sum/.style={
+            draw, thick, circle,
+            inner sep=0pt, minimum size=0.5cm,
+            fill=white
+        },
+        line/.style={draw, thick, -{Latex}}
+    ]
+        % Uzly
+        \node (input) {};
+        \node[sum, right=1.2cm of input] (sum) {};
+        \node[block, right=1.6cm of sum] (controller) {\shortstack{PI regulátor}};
+        \node[block, right=2.0cm of controller] (system) {\shortstack{HT36X}};
+        \node[right=2.5cm of system] (output) {};
+        \node[above=1.0cm of system] (disturbance) {};
+
+        % Znamienka v sčítacom uzle
+        \node[font=\scriptsize] at ([shift={(-0.14,0)}]sum.center) {$+$};
+        \node[font=\scriptsize] at ([shift={(0,-0.14)}]sum.center) {$-$};
+
+        % Hlavná vetva
+        \draw[line] (input) -- node[above] {$w(t)$} (sum);
+        \draw[line] (sum) -- node[above] {$e(t)$} (controller);
+        \draw[line] (controller) -- node[above] {\shortstack{$u(t)$\\\footnotesize(\texttt{heater})}} (system);
+        \draw[line] (system) -- coordinate (fb_point) node[above] {\shortstack{$y(t)$\\\footnotesize(\texttt{cold\_outlet})}} (output);
+
+        % Porucha
+        %\draw[line] (disturbance) -- node[right] {\shortstack[l]{$d(t)$\\\footnotesize(poruchy)}} (system);
+
+        % Spätná väzba
+        \draw[line] (fb_point) |- ([yshift=-0.5cm]system.south) -| (sum);
+    \end{tikzpicture}
+    \caption{Bloková schéma uzatvoreného regulačného obvodu pre výmenník HT36X.}
+    \label{fig:uzatvoreny_obvod}
+\end{figure}
 
 \section{Vyhodnotenie kvality riadenia}
+Ako kvalitné parametre riadenia systému PI regulátorom som zvolil tieto: 
 \subsection{Maximálne preregulovanie}
-% Doplniť výsledky maximálneho preregulovania
+
 
 \subsection{Čas regulácie}
 % Doplniť výsledky času regulácie

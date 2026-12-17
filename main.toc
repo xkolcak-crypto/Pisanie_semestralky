@@ -44,12 +44,13 @@
 \contentsline {chapter}{\numberline {5}Syntéza PID regulátora a simulácia}{23}{chapter.5}%
 \contentsline {section}{\numberline {5.1}Navrhnutie PID regulátora}{23}{section.5.1}%
 \contentsline {section}{\numberline {5.2}Simulácia uzatvorenej slučky}{23}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Vyhodnotenie kvality riadenia}{23}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Maximálne preregulovanie}{23}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Čas regulácie}{23}{subsection.5.3.2}%
+\contentsline {section}{\numberline {5.3}Vyhodnotenie kvality riadenia}{24}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Maximálne preregulovanie}{24}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Čas regulácie}{24}{subsection.5.3.2}%
 \contentsline {chapter}{\numberline {6}Riadenie reálneho systému}{25}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Overenie PI regulátora na reálnom systéme}{25}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Posúdenie kritérii kvality riadeného systému}{25}{section.6.2}%
-\contentsline {chapter}{\numberline {7}Záver}{27}{chapter.7}%
-\contentsline {chapter}{\numberline {A}Resumé}{29}{appendix.A}%
-\contentsline {chapter}{Literatúra}{31}{appendix.A}%
+\contentsline {section}{\numberline {6.1}Overenie PI regulátora v simulácii}{25}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Overenie PI regulátora na reálnom systéme}{27}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Posúdenie kritérii kvality riadeného systému}{27}{section.6.3}%
+\contentsline {chapter}{\numberline {7}Záver}{29}{chapter.7}%
+\contentsline {chapter}{\numberline {A}Resumé}{31}{appendix.A}%
+\contentsline {chapter}{Literatúra}{33}{appendix.A}%
