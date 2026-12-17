@@ -1,0 +1,32 @@
+\chapter{Úvod}
+\label{ch:intro}
+
+Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
+
+
+\section{Definovanie cieľa riadenia}
+Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chceme prácou dosiahnuť. Pred návrhom regulátora musíme poznať spôsob fungovania výmenníka tepla, jeho vstupné a výstupné veličiny, ako aj technologické obmedzenia akčných členov.
+
+\subsection{Riadiace veličiny}
+Veličinou, ktorou meníme a ovplyvňujeme výmenník tepla, je:
+\begin{itemize}
+    \item \texttt{Power heater}
+\end{itemize}
+Výkon výhrevného telesa sme zvolili ako intuitívny spôsob ovplyvňovania tepelnej bilancie systému pri konštantnom nastavení čerpadla a chladiaceho ventilu. Hodnota výkonu je celočíselná (\textit{integer}) v rozsahu od $0$ do $100\,\%$. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla, preto sme ako riadenú veličinu zvolili práve túto výstupnú teplotu.
+
+\subsection{Riadené veličiny}
+\begin{itemize}
+    \item \texttt{Cold outlet}
+\end{itemize}
+Teplota výstupnej studenej vody je udávaná v $^\circ\text{C}$.
+
+\subsection{Poruchové veličiny}
+\begin{itemize}
+    \item teplota studenej vody na vstupe,
+    \item teplota prostredia.
+\end{itemize}
+
+\subsection{Cieľ riadenia}
+\begin{enumerate}
+    \item Dosiahnutie a udržanie požadovanej teploty studenej vody na výstupe \texttt{cold outlet} pri pôsobení porúch a rešpektovaní obmedzení akčného zásahu ($0\text{--}100\,\%$).
+\end{enumerate}

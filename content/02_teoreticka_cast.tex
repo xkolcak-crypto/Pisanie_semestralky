@@ -1,0 +1,300 @@
+\chapter{Teoretická časť}
+\section{Opis a charakteristika systému}
+Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo frekvenčnou charakteristikou. V tejto práci sa využíva prenosová funkcia, ktorá je vhodná pre lineárne systémy. Prenosová funkcia je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny a Laplaceovej transformácie vstupnej veličiny pri nulových začiatočných podmienkach. Lineárny dynamický systém možno okrem prenosovej funkcie opísať aj ďalšími spôsobmi:
+~\cite{bakosova:book:2003}
+\begin{itemize}
+    \item \texttt{Stavový opis systému}
+    \item \texttt{Opis systému prenosovou funkciou}
+    \item \texttt{Opis systému diferenciálnymi rovnicami}
+\end{itemize}
+
+\subsection{Stavový opis systému}
+Stavový opis popisuje dynamiku systému sústavou diferenciálnych rovníc prvého r\'adu, pričom využíva stavové premenné, ktoré určujú vnútorný stav systému:
+\begin{itemize}
+    \item \(\mathbf{x}(t)\) → vektor stavových premenných,
+    \item \(\mathbf{u}(t)\) → vektor vstupných veličín,
+    \item \(\mathbf{y}(t)\) → vektor výstupných veličín,
+    \item \(\mathbf{A}\) → matica systému, \(\mathbf{B}\) → matica vstupu,
+    \item \(\mathbf{C}\) → matica výstupu, \(\mathbf{D}\) → matica priameho prenosu.
+\end{itemize}
+Lineárny časovo invariantný systém je opísaný rovnicami:
+\begin{equation}
+    \dot{\mathbf{x}}(t) = \mathbf{A}\,\mathbf{x}(t) + \mathbf{B}\,\mathbf{u}(t)
+    \label{eq:stavova_rovnica}
+\end{equation}
+\begin{equation}
+    \mathbf{y}(t) = \mathbf{C}\,\mathbf{x}(t) + \mathbf{D}\,\mathbf{u}(t)
+    \label{eq:vystupna_rovnica}
+\end{equation}
+Výhodou stavového opisu je možnosť popisu systémov s viacerými vstupmi a výstupmi (MIMO) a prístup k vnútorným veličinám systému.
+
+\subsection{Opis systému prenosovou funkciou}
+Prenosová funkcia vyjadruje vzťah medzi vstupom a výstupom v komplexnej oblasti a je definovaná pri nulových začiatočných podmienkach:
+\begin{itemize}
+    \item \(Y(s)\) → Laplaceov obraz výstupnej veličiny,
+    \item \(U(s)\) → Laplaceov obraz vstupnej veličiny,
+    \item \(s\) → komplexná premenná Laplaceovej transformácie.
+\end{itemize}
+Všeobecný tvar prenosovej funkcie je:
+\begin{equation}
+    G(s) = \frac{Y(s)}{U(s)} = \frac{b_m s^m + b_{m-1} s^{m-1} + \cdots + b_1 s + b_0}{a_n s^n + a_{n-1} s^{n-1} + \cdots + a_1 s + a_0}, \quad m \le n
+    \label{eq:prenosova_funkcia}
+\end{equation}
+Pre systém prvého r\'adu so zosilnením \(K\), časovou konštantou \(T\) a dopravným oneskorením \(D\) platí:
+\begin{equation}
+    G(s) = \frac{K}{T s + 1}e^{-D\,s}
+    \label{eq:prvy_rad}
+\end{equation}
+Prenosovú funkciu je možné získať zo stavového opisu pomocou vzťahu:
+\begin{equation}
+    G(s) = \mathbf{C}\,(s\mathbf{I} - \mathbf{A})^{-1}\mathbf{B} + \mathbf{D}
+    \label{eq:ss_to_tf}
+\end{equation}
+
+\subsection{Opis systému diferenciálnymi rovnicami}
+Diferenciálna rovnica popisuje dynamické správanie systému v časovej oblasti a vyjadruje vzťah medzi vstupnou a výstupnou veličinou a ich deriváciami:
+\begin{itemize}
+    \item \(u(t)\) → vstupná veličina v čase,
+    \item \(y(t)\) → výstupná veličina v čase,
+    \item \(a_i,\, b_j\) → konštantné koeficienty určené parametrami systému.
+\end{itemize}
+Lineárny systém \(n\)-tého r\'adu je opísaný rovnicou:
+\begin{equation}
+    a_n \frac{d^n y(t)}{dt^n} + \cdots + a_1 \frac{dy(t)}{dt} + a_0\, y(t) = b_m \frac{d^m u(t)}{dt^m} + \cdots + b_1 \frac{du(t)}{dt} + b_0\, u(t)
+    \label{eq:diferencialna_rovnica}
+\end{equation}
+Pre systém prvého r\'adu z predchádzajúceho príkladu má rovnica tvar:
+\begin{equation}
+    T \frac{dy(t)}{dt} + y(t) = K\,u(t)
+    \label{eq:dif_prvy_rad}
+\end{equation}
+Aplikovaním Laplaceovej transformácie na túto rovnicu pri nulových začiatočných podmienkach získame prenosovú funkciu podľa rovnice~(\ref{eq:prvy_rad}).
+
+\section{Identifikácia systému}
+\subsection{Opis skokových zmien}
+Skoková zmena je štandardný testovací vstupný signál, ktorým sa zisťuje dynamická odozva systému. Vstupná veličina sa v čase \(t_0\) skokovo zmení z pôvodnej hodnoty na novú a systém sa sleduje, kým sa výstup neustáli:
+\begin{itemize}
+    \item \(u_0\) → pôvodná hodnota vstupu,
+    \item \(\Delta u\) → veľkosť skoku,
+    \item \(\sigma(t)\) → jednotkový skok.
+\end{itemize}
+Skok vstupnej veličiny je opísaný vzťahom:
+\begin{equation}
+    u(t) = u_0 + \Delta u \cdot \sigma(t - t_0), \qquad
+    \sigma(t) =
+    \begin{cases}
+        0, & t < 0 \\
+        1, & t \ge 0
+    \end{cases}
+    \label{eq:skok}
+\end{equation}
+Laplaceov obraz skoku s veľkosťou \(\Delta u\) je:
+\begin{equation}
+    U(s) = \frac{\Delta u}{s}
+    \label{eq:skok_laplace}
+\end{equation}
+Pre systém prvého r\'adu podľa rovnice~(\ref{eq:prvy_rad}) je odozva na skok:
+\begin{equation}
+    y(t) = y_0 + K\,\Delta u \left(1 - e^{-\frac{t - t_0}{T}}\right), \quad t \ge t_0
+    \label{eq:odozva_skok}
+\end{equation}
+Z nameranej odozvy možno určiť zosilnenie systému ako
+\begin{equation}
+    K = \frac{\Delta y}{\Delta u} = \frac{y_{\infty} - y_0}{\Delta u}
+    \label{eq:zosilnenie}
+\end{equation}
+a časová konštanta \(T\) zodpovedá času, za ktorý výstup dosiahne približne 63,2~\% ustálenej zmeny.
+
+\section{Modely systémov}
+\begin{enumerate}
+    \item Fyzikálny model → charakterizovaný chemickoinžinierskymi výpočtami (entalpické bilancie).
+    \item Matematický model → charakterizovaný optimalizačnými funkciami (1. r\'adu: $y(T)=0{,}63\cdot Z$, 2. r\'adu: Strejcova metóda).
+\end{enumerate}
+
+\subsection{Fyzikálny model}
+Fyzikálny model systému predstavuje matematické vyjadrenie dynamického alebo statického správania zariadenia odvodené priamo zo základných fyzikálnych zákonov (zákon zachovania hmotnosti a energie, Fourierov zákon vedenia tepla, Newtonov zákon prestupu tepla prúdením). Každý parameter modelu má svoj priamy fyzikálny význam a rozmer.
+
+\subsubsection{Základné rovnice modelu (protiprúdový výmenník Armfield HT36X)}
+
+\begin{itemize}
+    \item \textbf{Entalpická (tepelná) bilancia:}
+    \begin{equation}
+        \dot{Q} = \dot{m}_h c_{Ph} (t_{h1} - t_{h2}) = \dot{m}_s c_{Ps} (t_{s2} - t_{s1})
+    \end{equation}
+
+    \item \textbf{Rýchlostná rovnica prenosu tepla:}
+    \begin{equation}
+        \dot{Q} = k A \Delta t_{ls} = k_L L \Delta t_{ls}
+    \end{equation}
+
+    \item \textbf{Stredný logaritmický teplotný spád (protiprúd):}
+    \begin{equation}
+        \Delta t_{ls} = \frac{\Delta t_1 - \Delta t_2}{\ln\left(\frac{\Delta t_1}{\Delta t_2}\right)} = \frac{(t_{h1} - t_{s2}) - (t_{h2} - t_{s1})}{\ln\left(\frac{t_{h1} - t_{s2}}{t_{h2} - t_{s1}}\right)}
+    \end{equation}
+
+    \item \textbf{Úhrnný koeficient prechodu tepla cez valcovú stenu:}
+    \begin{equation}
+        k_L = \frac{\pi}{\frac{1}{\alpha_1 d_1} + \frac{1}{2\lambda_w}\ln\left(\frac{d_2}{d_1}\right) + \frac{1}{\alpha_2 d_2}}
+    \end{equation}
+\end{itemize}
+
+$\dot{Q}$ → celkový prenesený tepelný tok ($\mathrm{W}$) \\
+$\dot{m}_h, \dot{m}_s$ → hmotnostný tok teplej a studenej tekutiny ($\mathrm{kg\cdot s^{-1}}$) \\
+$c_{Ph}, c_{Ps}$ → hmotnostná izobarická tepelná kapacita tekutín ($\mathrm{J\cdot kg^{-1}\cdot K^{-1}}$) \\
+$t_{h1}, t_{h2}$ → vstupná a výstupná teplota teplej tekutiny ($^\circ\mathrm{C}$) \\
+$t_{s1}, t_{s2}$ → vstupná a výstupná teplota studenej tekutiny ($^\circ\mathrm{C}$) \\
+$k, k_L$ → úhrnný koeficient prechodu tepla vzťahovaný na plochu ($\frac{\mathrm{W}}{\mathrm{m^2\cdot K}}$) a na dĺžku ($\frac{\mathrm{W}}{\mathrm{m\cdot K}}$) \\
+$A, L$ → teplovýmenná plocha ($\mathrm{m^2}$) a dĺžka trubiek ($\mathrm{m}$) \\
+$\Delta t_{ls}$ → stredný logaritmický teplotný spád ($\mathrm{K}$ alebo $^\circ\mathrm{C}$) \\
+$\Delta t_1, \Delta t_2$ → krajné teplotné rozdiely na koncoch výmenníka ($\mathrm{K}$ alebo $^\circ\mathrm{C}$) \\
+$\alpha_1, \alpha_2$ → koeficient prestupu tepla prúdením vnútri a vonku trubky ($\mathrm{W\cdot m^{-2}\cdot K^{-1}}$) \\
+$d_1, d_2$ → vnútorný a vonkajší priemer trubky ($\mathrm{m}$) \\
+$\lambda_w$ → tepelná vodivosť materiálu steny trubky ($\mathrm{W\cdot m^{-1}\cdot K^{-1}}$) \\
+
+\subsection{Matematický model}
+
+Matematický model systému predstavuje abstraktný matematický opis vzťahov medzi vstupnými a výstupnými veličinami reálneho zariadenia bez priameho vyjadrenia vnútorných fyzikálnych dejov. Vytvára sa spravidla na základe experimentálne nameraných dát metódami identifikácie systémov (napr. metódou podpriestorovej identifikácie \texttt{n4sid} v prostredí MATLAB), ktorá generuje diskrétny stavový model vhodný na simuláciu a návrh riadenia.
+
+\subsection{Stavový model systému (výmenník Armfield HT36X)}
+
+\begin{itemize}
+    \item \textbf{Stavová rovnica (diskrétny tvar):}
+    \begin{equation}
+        x(k+1) = A x(k) + B u(k) + K e(k)
+    \end{equation}
+
+    \item \textbf{Výstupná rovnica:}
+    \begin{equation}
+        y(k) = C x(k) + D u(k) + e(k)
+    \end{equation}
+
+    \item \textbf{Vektor vstupov $u(k)$ a výstupov $y(k)$:}
+    \begin{equation}
+        u(k) = \begin{bmatrix} \dot{m}_h(k) \\ \dot{m}_s(k) \\ t_{h1}(k) \end{bmatrix}, \qquad
+        y(k) = \begin{bmatrix} t_{h2}(k) \\ t_{s2}(k) \end{bmatrix}
+    \end{equation}
+\end{itemize}
+
+\noindent
+$k$ $\rightarrow$ diskrétny krok času ($k = 0, 1, 2, \dots$) \\
+$T_s$ $\rightarrow$ perióda vzorkovania meraných dát ($\mathrm{s}$) \\
+$x(k)$ $\rightarrow$ vektor vnútorných stavových premenných systému (rozmer $n_x \times 1$) \\
+$u(k)$ $\rightarrow$ vektor vstupných (akčných a poruchových) veličín \\
+$y(k)$ $\rightarrow$ vektor výstupných (meraných) veličín \\
+$e(k)$ $\rightarrow$ vektor šumu merania a modelovej nepresnosti (biely šum) \\
+$A$ $\rightarrow$ matica dynamiky systému (stavová matica, rozmer $n_x \times n_x$) \\
+$B$ $\rightarrow$ vstupná matica (rozmer $n_x \times n_u$) \\
+$C$ $\rightarrow$ výstupná matica (rozmer $n_y \times n_x$) \\
+$D$ $\rightarrow$ matica priamej väzby (rozmer $n_y \times n_u$) \\
+$K$ $\rightarrow$ matica Kalmanovho zosilnenia (pre odhad šumu) \\
+$\dot{m}_h, \dot{m}_s$ $\rightarrow$ hmotnostný tok teplej a studenej tekutiny ($\frac{\mathrm{kg}}{\mathrm{s}}$) \\
+$t_{h1}$ $\rightarrow$ vstupná teplota teplej tekutiny ($^\circ\mathrm{C}$) \\
+$t_{h2}, t_{s2}$ $\rightarrow$ výstupná teplota teplej a studenej tekutiny ($^\circ\mathrm{C}$)
+
+\subsection{Spôsoby posúdenia kvality matematických modelov:}
+\begin{itemize}
+    \item \textbf{RMSE} (Root Mean Square Error, niekedy aj RMSD) je metrika, ktorá meria, ako ďaleko sú predpovede modelu (alebo odhady) od skutočných hodnôt – je to druhá odmocnina z priemeru druhých mocnín chýb:
+    \begin{equation}
+        \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i - y_i)^2}
+    \end{equation}
+    \item \textbf{SSO} (Suma štvorcov odchýliek) je súčet druhých mocnín rozdielov medzi pozorovanými (skutočnými) hodnotami a referenčnými hodnotami (najčastejšie predpovedanými hodnotami modelu alebo priemerom):
+    \begin{equation}
+        \text{SSO} = \sum_{i=1}^{n}(\hat{y}_i - y_i)^2
+    \end{equation}
+\end{itemize}
+
+\section{Syntéza a riadenie PID regulátora}
+PID regulátor (proporcionálno-integračno-derivačný regulátor) je najrozšírenejší typ spätnoväzbového regulátora v priemyselnej automatizácii. Jeho úlohou je udržiavať regulovanú veličinu na žiadanej hodnote minimalizáciou regulačnej odchýlky $e(t) = w(t) - y(t)$, kde $w(t)$ je žiadaná hodnota a $y(t)$ je skutočná hodnota.
+
+Akčný zásah regulátora $u(t)$ je daný súčtom troch zložiek: proporčnej, integračnej a derivačnej. Proporcionálna zložka reaguje okamžite úmerne k veľkosti aktuálnej odchýlky. Integračná zložka sčítava odchýlku v čase, čím zabezpečuje úplné odstránenie trvalej regulačnej odchýlky. Derivačná zložka reaguje na rýchlosť zmeny odchýlky, čím zlepšuje dynamiku a stabilitu sústavy a tlmí prípadné prekmity.
+
+\subsection{Metódy syntézy regulátorov}
+\begin{enumerate}
+    \item Strejcova metóda
+    \item Ziegler-Nicolsonova metóda
+    \item SIMC
+\end{enumerate}
+
+
+\subsubsection*{Strejcova metóda}
+\textbf{Strejcova metóda} (metóda dotyčnice v inflexnom bode) slúži na experimentálnu identifikáciu a následný návrh regulátora pre aperiodické (nekmitavé) proporcionálne sústavy vyšších rádov bez dopravného oneskorenia, prípadne s dopravným oneskorením.
+
+\begin{itemize}
+    \item \textbf{Model sústavy:} Skutočná sústava sa z nameranej prechodovej charakteristiky $h(t)$ aproximuje prenosovou funkciou $n$-tého rádu s rovnakými časovými konštantami $T$:
+    \begin{equation}
+    G_S(s) = \frac{K}{(T s + 1)^n} e^{-T_d s}
+    \end{equation}
+    \item \textbf{Postup identifikácie:} V inflexnom bode prechodovej charakteristiky sa zostrojí dotyčnica, z ktorej sa odčíta čas prietahu $T_u$ a čas nábehu $T_n$. Z pomeru $T_u / T_n$ sa z tabuliek určí rád sústavy $n$ a časová konštanta $T$ (ak je pomer $T_u / T_n$ väčší ako tabuľková hodnota pre dané $n$, rozdiel sa pripočíta ako dopravné oneskorenie $T_d$).
+    \item \textbf{Syntéza regulátora:} Z takto získaných parametrov modelu $(K, T, n, T_d)$ sa pomocou tabuľkových koeficientov alebo metódy inverznej dynamiky vypočítajú parametre P, PI alebo PID regulátora.
+\end{itemize}
+
+\subsubsection*{Ziegler-Nicholsova metóda}
+\textbf{Ziegler-Nicholsova metóda} patrí medzi klasické experimentálne (empirické) metódy ladenia P, PI a PID regulátorov bez nutnosti poznať presný matematický model sústavy. Jej cieľom je dosiahnuť tlmený kmitavý dej so štvrtinovým útlmom (pomer dvoch za sebou idúcich maxím je približne $4:1$, čo zodpovedá preregulovaniu cca $25\,\%$). Má dve základné varianty:
+
+\begin{itemize}
+    \item \textbf{Metóda medze stability (v uzavretej slučke):} Integračná a derivačná zložka regulátora sa vypnú ($T_i \to \infty$, $T_d = 0$) a zosilnenie proporcionálneho regulátora $K_R$ sa postupne zvyšuje až na kritickú hodnotu $K_{\text{krit}}$, pri ktorej sústava začne netlmene kmitať s periódou $T_{\text{krit}}$. Parametre PID regulátora sa následne určia ako:
+    \begin{equation}
+    K_R = 0{,}6\,K_{\text{krit}}, \qquad T_i = 0{,}5\,T_{\text{krit}}, \qquad T_d = 0{,}125\,T_{\text{krit}}
+    \end{equation}
+    \item \textbf{Metóda prechodovej charakteristiky (v otvorenej slučke):} Vychádza z aproximácie prechodovej odozvy sústavy dotyčnicou v inflexnom bode (s parametrami $K$, $T_u$, $T_n$).
+    \item \textbf{Vlastnosti:} Návrh je veľmi rýchly, no v praxi často príliš agresívny (vedie k výraznému preregulovaniu a nízkej robustnosti).
+\end{itemize}
+
+\subsubsection*{SIMC metóda}
+\textbf{SIMC metóda} (\textit{Simple Control} alebo \textit{Skogestad IMC}) je moderná analytická metóda návrhu PI a PID regulátorov založená na princípe regulácie s vnútorným modelom (IMC). Vyznačuje sa výborným kompromisom medzi rýchlosťou regulácie a robustnosťou.
+
+\begin{itemize}
+    \item \textbf{Redukcia modelu:} Zložitejšie modely sústav sa najprv pomocou tzv. polovičného pravidla (\textit{half-rule}) zredukujú na model 1. rádu s dopravným oneskorením (FOPDT) pre návrh PI regulátora, alebo 2. rádu s dopravným oneskorením (SOPDT) pre návrh PID regulátora:
+    \begin{equation}
+    G_S(s) = \frac{K}{\tau_1 s + 1} e^{-\theta s}
+    \end{equation}
+    \item \textbf{Vzťahy pre PI regulátor:} Pre štandardný sériový regulátor $G_R(s) = K_c \left(1 + \frac{1}{\tau_I s}\right)$ platí:
+    \begin{equation}
+    K_c = \frac{1}{K} \frac{\tau_1}{\tau_c + \theta}, \qquad \tau_I = \min\big(\tau_1,\; 4(\tau_c + \theta)\big)
+    \end{equation}
+    \item \textbf{Jediný ladiaci parameter:} Používateľ volí len požadovanú časovú konštantu uzavretej slučky $\tau_c$ (odporúčaná voľba pre dobrú robustnosť je $\tau_c = \theta$). Menšie $\tau_c$ znamená rýchlejšiu odozvu, väčšie $\tau_c$ pokojnejšie a robustnejšie riadenie.
+\end{itemize}
+
+\subsection{Riadenie regulátorov}
+
+
+\section{Kritériá kvality riadenia}
+Kritéria kvality riadenia sú:
+\begin{enumerate}
+    \item Trvalá regulačná odchýlka
+    \item Čas regulácie
+    \item Maximálne preregulovanie
+    \item Čas preregulovania
+    \item Počet preregulovaní
+\end{enumerate}
+
+Spomedzi kritérii kvality som sa rozhdol vrámci odbornej práce vyhodncovať tieto kriéria kvality:
+\subsubsection*{Maximálne preregulovanie}
+\textbf{Maximálne preregulovanie} ($\sigma_{\max}$) je ukazovateľ kvality riadenia v časovej oblasti, ktorý udáva, o koľko (zvyčajne v percentách) najväčšia hodnota riadenej veličiny $y_{\max}$ prekročí jej ustálenú hodnotu $y(\infty)$ pri prechodovom deji.
+
+\begin{equation}
+\sigma_{\max} = \frac{y_{\max} - y(\infty)}{y(\infty)} \cdot 100\,\%
+\end{equation}
+$y_{\max}$ → najväčšia hodnota výstupnej veličiny počas prechodového deju \\
+$y(\infty)$ → ustálená hodnotu riadenej veličiny (predpokladá sa stabilný systém) \\
+$t_\sigma$ → čas maximálneho preregulovania, teda okamih, v ktorom sa dosiahne $y_{\max}$ \\
+
+\subsubsection*{Čas regulácie}
+\textbf{Čas regulácie} ($t_{\text{reg}}$) je ukazovateľ kvality riadenia v časovej oblasti, ktorý udáva čas od začiatku prechodového deju až po okamih, od ktorého sa riadená veličina $y(t)$ natrvalo udrží v predpísanom pásme necitlivosti (tolerancii) okolo svojej ustálenej hodnoty $y(\infty)$.
+Čas regulácie $t_{\text{reg}}$ je najmenší čas, pre ktorý platí, že pre všetky $t \ge t_{\text{reg}}$ je splnená nerovnosť:
+\begin{equation}
+|y(t) - y(\infty)| \le \Delta
+\end{equation}
+kde $\Delta$ je povolená odchýlka (pásmo tolerancie), najčastejšie volená ako $2\,\%$ alebo $5\,\%$ z ustálenej hodnoty $y(\infty)$ (prípadne z celkovej zmeny výstupu $\Delta y = |y(\infty) - y(0)|$).
+
+$t_{\text{reg}}$ → čas regulácie (okamih posledného vstupu do tolerančného pásma), \\
+$y(\infty)$ → ustálená hodnota riadenej veličiny \\
+$\Delta$ → šírka polovičného pásma tolerancie  \\
+
+\subsubsection*{Čo to znamená v praxi}
+\begin{itemize}
+    \item \textbf{Rýchlosť ustálenia procesu:} kratší čas regulácie znamená, že systém sa rýchlejšie vráti do rovnovážneho stavu po zmene žiadanej hodnoty alebo po pôsobení poruchy.
+    \item \textbf{Citlivosť na voľbu pásma:} pri zmene tolerančného pásma z $\pm 5\,\%$ na prísnejších $\pm 2\,\%$ sa čas regulácie predĺži (pri slabo tlmených kmitavých sústavách výrazne).
+    \item \textbf{Vzťah k preregulovaniu:} snaha príliš skrátiť čas regulácie zvýšením zosilnenia regulátora často vedie k rozkmitaniu systému, čo v konečnom dôsledku môže $t_{\text{reg}}$ opäť predĺžiť, lebo výstup opakovane opúšťa tolerančné pásmo.
+\end{itemize}
+

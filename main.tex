@@ -60,7 +60,7 @@
 \chapter*{\thesisack}
 %\markboth{}{}
 \addcontentsline{toc}{chapter}{\thesisack}
-\input{content/acknowledgment}
+\input{content/podakovanie}
 
 \chapter*{Abstract}
 %\maketitle
@@ -89,131 +89,30 @@
 % Open main.tex THEN click Options-> Root Document -> Set Current Document as
 % Explicit Root
 
-\begin{comment}
-\section{Oboznámenie sa s výmenníkom tepla HT36X}
-\subsection{Vstupné veličiny}
-\begin{itemize}
-    \item \texttt{power heater}
-    \item \texttt{power pump}
-    \item \texttt{cooling valve}
-\end{itemize}
-
-\subsection{Výstupné veličiny}
-\begin{itemize}
-    \item \texttt{hot\_inlet}
-    \item \texttt{hot\_outlet}
-    \item \texttt{cold\_inlet}
-    \item \texttt{cold\_outlet}
-    \item \texttt{t1}
-    \item \texttt{t2}
-    \item \texttt{t3}
-    \item \texttt{t4}
-    \item \texttt{t5}
-    \item \texttt{t6}
-    \item \texttt{boiler\_t13}
-    \item \texttt{hot\_flow}
-    \item \texttt{cold\_flow}
-    \item \texttt{level\_ok}
-\end{itemize}
-
-\section{Úvod do teórie riadenia}
-\subsection{Časová a Laplaceova oblasť}
-\subsection{Uzavretý regulačný obvod}
-\subsection{Prechodová charakteristika}
-
-
-
-
-\section{Ciele práce}
-\subsection{Uzavretý regulačný obvod}
-\subsection{Riadiace veličiny}
-\begin{itemize}
-    \item \texttt{Power heater}
-\end{itemize}
-
-\subsection{Riadené veličiny}
-\begin{itemize}
-    \item \texttt{Cold outlet}
-\end{itemize}
-\subsection{Poruchové veličiny}
-\begin{itemize}
-    \item \texttt{Teplota studenej vody na vstupe}
-    \item \texttt{Teplota prostredia}
-\end{itemize}
-\subsection{Cieľ riadenia}
-\begin{itemize}
-    \item \texttt{Dosiahnutie požadovanej teploty studenej vody na výstupe}
-    \item \texttt{Teplota prostredia}
-\end{itemize}
-
-
-\section{Opis systému}
-\subsection{Spôsoby charakteristiky systému}
-\begin{itemize}
-    \item \texttt{Stavový opis systému}
-    \item \texttt{Opis systému prenosovou funkciou}
-    \item \texttt{Opis systému diferenciálnymi rovnicami}
-\end{itemize}
-
-
-\section{Skokové zmeny vstupnej veličiny}
-
-\section{Identifikácia systému prenosovou funkciou}
-\subsection{Prenosová funkcia}
-\subsection{Prenosová charakteristika systému}
-\subsection{Združenie prenosových charakteristík systému}
-
-
-\section{Matematický model systému}
-\subsection{Modely systému}
-\subsection{Modelovanie}
-\subsection{Matematický model 1. r\'adu}
-\subsection{Matematický model 2. r\'adu}
-
-
-
-\section{Posúdenie kvality matematických modelov}
-\subsection{Spôsoby posúdenia kvality matematických modelov}
-\begin{itemize}
-    \item RMSE
-    \item SSO
-\end{itemize}
-
-\subsection{Porovnanie RMSE v matematických modeloch}
-\subsubsection{Model 1. r\'adu}
-\subsubsection{Model 2. r\'adu}
-
-\subsection{Porovnanie RMSE v matematických modeloch}
-\subsubsection{Model 1. r\'adu}
-\subsubsection{Model 2. r\'adu}
-
-\section{Syntéza PI regulátora}
-
-\section{Overenie PI regulátora}
-\subsection{Overenie PI regulátora v simulácii}
-\subsection{Overenie PI regulátora na reálnom systéme}
-
-\section{Posúdenie kritérií kvality riadenia}
-\subsection{Maximálne preregulovanie}
-\subsection{Čas regulácie}
-
-\section{Syntéza PI regulátora}
-
-\subsection{Metódy syntézy regulátorov}
-
-\begin{enumerate}
-    \item Strejcova metóda
-    \item Ziegler-Nicolsonova metóda
-    \item  SIMC
-\end{enumerate}
-\end{comment}
-
-%introduction
-\include{content/introduction}
 % theory
-\include{content/theory}
-% conclusions
-\include{content/conclusions}
+%\include{content/theory}
+
+% 1. Úvod
+\include{content/01_uvod}
+
+% 2. Teoretická časť
+\include{content/02_teoreticka_cast}
+
+% 3. Opis systému
+\include{content/03_opis_systemu}
+
+% 4. Identifikácia systému
+\include{content/04_identifikacia_systemu}
+
+% 5. Syntéza PID regulátora a simulácia
+\include{content/05_synteza_pid_a_simulacia}
+
+% 6. Riadenie reálneho systému
+\include{content/06_riadenie_realneho_systemu}
+
+% 7. Záver
+\include{content/07_zaver}
+
 % Appendices (Prílohy) comment by "%" if not neccesary
 \appendix
 \include{content/resume}

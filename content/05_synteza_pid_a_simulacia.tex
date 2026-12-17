@@ -1,0 +1,31 @@
+\chapter{Syntéza PID regulátora a simulácia}
+
+\section{Navrhnutie PID regulátora}
+Derivačná zložka PID regulátora vydáva šum, ktorý sťažuje prácu. V rámci semestrálnej práce som sa rozhodol pracovať len s proporcionálnou a integračnou zložkou regulátora. Prípadnú identifikáciu D zložky regulátora zvážim v rámci pokračovania na bakalársku prácu.
+
+Na prednáškach z riadenia procesov som sa naučil pracovať s 2 metódami syntézy PID regulátora. V semestrálnej práci som sa zoznámil s 3. metódou -- SIMC.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Parametre PI regulátora pre jednotlivé metódy ladenia.}
+    \label{tab:parametre_pi}
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Metóda ladenia} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i}$ \\
+        \hline
+        A) Ziegler-Nichols      & 28,219 & 80,768  & 0,34938 \\
+        B) Strejc               & 16,417 & 138,270 & 0,11873 \\
+        C) SIMC                 & 15,677 & 138,270 & 0,11338 \\
+        D) Manuálny PI          & 20,000 & 100,000 & 0,20000 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\section{Simulácia uzatvorenej slučky}
+
+\section{Vyhodnotenie kvality riadenia}
+\subsection{Maximálne preregulovanie}
+% Doplniť výsledky maximálneho preregulovania
+
+\subsection{Čas regulácie}
+% Doplniť výsledky času regulácie

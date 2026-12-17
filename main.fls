@@ -417,15 +417,27 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\l3kernel\l3backend-
 INPUT .\main.aux
 INPUT .\main.aux
 INPUT main.aux
-INPUT .\content\introduction.aux
-INPUT .\content\introduction.aux
-INPUT content\introduction.aux
-INPUT .\content\theory.aux
-INPUT .\content\theory.aux
-INPUT content\theory.aux
-INPUT .\content\conclusions.aux
-INPUT .\content\conclusions.aux
-INPUT content\conclusions.aux
+INPUT .\content\01_uvod.aux
+INPUT .\content\01_uvod.aux
+INPUT content\01_uvod.aux
+INPUT .\content\02_teoreticka_cast.aux
+INPUT .\content\02_teoreticka_cast.aux
+INPUT content\02_teoreticka_cast.aux
+INPUT .\content\03_opis_systemu.aux
+INPUT .\content\03_opis_systemu.aux
+INPUT content\03_opis_systemu.aux
+INPUT .\content\04_identifikacia_systemu.aux
+INPUT .\content\04_identifikacia_systemu.aux
+INPUT content\04_identifikacia_systemu.aux
+INPUT .\content\05_synteza_pid_a_simulacia.aux
+INPUT .\content\05_synteza_pid_a_simulacia.aux
+INPUT content\05_synteza_pid_a_simulacia.aux
+INPUT .\content\06_riadenie_realneho_systemu.aux
+INPUT .\content\06_riadenie_realneho_systemu.aux
+INPUT content\06_riadenie_realneho_systemu.aux
+INPUT .\content\07_zaver.aux
+INPUT .\content\07_zaver.aux
+INPUT content\07_zaver.aux
 INPUT .\content\resume.aux
 INPUT .\content\resume.aux
 INPUT content\resume.aux
@@ -531,11 +543,11 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmss10
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmssbx10.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr17.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
-INPUT .\content\acknowledgment.tex
-INPUT .\content\acknowledgment.tex
-INPUT .\content\acknowledgment.tex
-INPUT .\content\acknowledgment.tex
-INPUT content\acknowledgment.tex
+INPUT .\content\podakovanie.tex
+INPUT .\content\podakovanie.tex
+INPUT .\content\podakovanie.tex
+INPUT .\content\podakovanie.tex
+INPUT content\podakovanie.tex
 INPUT .\content\abstract_en.tex
 INPUT .\content\abstract_en.tex
 INPUT .\content\abstract_en.tex
@@ -566,12 +578,12 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\lmmib7.tf
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\lmbsy10.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\lmbsy7.tfm
 OUTPUT main.toc
-INPUT .\content\introduction.tex
-INPUT .\content\introduction.tex
-OUTPUT content\introduction.aux
-INPUT .\content\introduction.tex
-INPUT .\content\introduction.tex
-INPUT content\introduction.tex
+INPUT .\content\01_uvod.tex
+INPUT .\content\01_uvod.tex
+OUTPUT content\01_uvod.aux
+INPUT .\content\01_uvod.tex
+INPUT .\content\01_uvod.tex
+INPUT content\01_uvod.tex
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmcsc10.tfm
@@ -604,37 +616,48 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\lmbsy10.t
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\lmbsy10.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr12.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmbx12.tfm
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
-INPUT .\images\ht36x_connection.jpg
-INPUT .\images\ht36x_connection.jpg
-INPUT .\images\ht36x_connection.jpg
-INPUT .\images\ht36x_connection.jpg
-INPUT .\images\ht36x_connection.jpg
-INPUT .\images\ht36x_connection.jpg
-INPUT .\images\ht36x_connection.jpg
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.fd
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.fd
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\ts1lmr.fd
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ts1-lmr10.tfm
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtk10.tfm
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr7.tfm
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr5.tfm
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt10.tfm
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-ts1.enc
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-rm.enc
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr7.tfm
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr5.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathsy.enc
+INPUT .\content\02_teoreticka_cast.tex
+INPUT .\content\02_teoreticka_cast.tex
+OUTPUT content\02_teoreticka_cast.aux
+INPUT .\content\02_teoreticka_cast.tex
+INPUT .\content\02_teoreticka_cast.tex
+INPUT content\02_teoreticka_cast.tex
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathit.enc
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
-INPUT .\content\theory.tex
-INPUT .\content\theory.tex
-OUTPUT content\theory.aux
-INPUT .\content\theory.tex
-INPUT .\content\theory.tex
-INPUT content\theory.tex
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmss9.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathex.enc
+INPUT .\content\03_opis_systemu.tex
+INPUT .\content\03_opis_systemu.tex
+OUTPUT content\03_opis_systemu.aux
+INPUT .\content\03_opis_systemu.tex
+INPUT .\content\03_opis_systemu.tex
+INPUT content\03_opis_systemu.tex
+INPUT .\images\ht36x_connection.jpg
+INPUT .\images\ht36x_connection.jpg
+INPUT .\images\ht36x_connection.jpg
+INPUT .\images\ht36x_connection.jpg
+INPUT .\images\ht36x_connection.jpg
+INPUT .\images\ht36x_connection.jpg
+INPUT .\images\ht36x_connection.jpg
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtk10.tfm
+INPUT .\content\04_identifikacia_systemu.tex
+INPUT .\content\04_identifikacia_systemu.tex
+OUTPUT content\04_identifikacia_systemu.aux
+INPUT .\content\04_identifikacia_systemu.tex
+INPUT .\content\04_identifikacia_systemu.tex
+INPUT content\04_identifikacia_systemu.tex
 INPUT .\images\stepy.pdf
 INPUT .\images\stepy.pdf
 INPUT .\images\stepy.pdf
@@ -647,12 +670,10 @@ INPUT .\images\prechodove_charakteristiky.pdf
 INPUT .\images\prechodove_charakteristiky.pdf
 INPUT .\images\prechodove_charakteristiky.pdf
 INPUT .\images\prechodove_charakteristiky.pdf
-INPUT .\images\Overenie modelu.pdf
-INPUT .\images\Overenie modelu.pdf
-INPUT .\images\Overenie modelu.pdf
-INPUT .\images\Overenie modelu.pdf
-INPUT .\images\Overenie modelu.pdf
-INPUT .\images\Overenie modelu.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
 INPUT .\images\SSO 1 - model vs. system.pdf
 INPUT .\images\SSO 1 - model vs. system.pdf
 INPUT .\images\SSO 1 - model vs. system.pdf
@@ -671,6 +692,18 @@ INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
 INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
 INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
 INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
+INPUT .\content\05_synteza_pid_a_simulacia.tex
+INPUT .\content\05_synteza_pid_a_simulacia.tex
+OUTPUT content\05_synteza_pid_a_simulacia.aux
+INPUT .\content\05_synteza_pid_a_simulacia.tex
+INPUT .\content\05_synteza_pid_a_simulacia.tex
+INPUT content\05_synteza_pid_a_simulacia.tex
+INPUT .\content\06_riadenie_realneho_systemu.tex
+INPUT .\content\06_riadenie_realneho_systemu.tex
+OUTPUT content\06_riadenie_realneho_systemu.aux
+INPUT .\content\06_riadenie_realneho_systemu.tex
+INPUT .\content\06_riadenie_realneho_systemu.tex
+INPUT content\06_riadenie_realneho_systemu.tex
 INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
@@ -678,12 +711,12 @@ INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
 INPUT .\images\hranicne_teploty.png
-INPUT .\content\conclusions.tex
-INPUT .\content\conclusions.tex
-OUTPUT content\conclusions.aux
-INPUT .\content\conclusions.tex
-INPUT .\content\conclusions.tex
-INPUT content\conclusions.tex
+INPUT .\content\07_zaver.tex
+INPUT .\content\07_zaver.tex
+OUTPUT content\07_zaver.aux
+INPUT .\content\07_zaver.tex
+INPUT .\content\07_zaver.tex
+INPUT content\07_zaver.tex
 INPUT .\content\resume.tex
 INPUT .\content\resume.tex
 OUTPUT content\resume.aux
@@ -694,15 +727,27 @@ INPUT .\main.bbl
 INPUT .\main.bbl
 INPUT main.bbl
 INPUT main.aux
-INPUT .\content\introduction.aux
-INPUT .\content\introduction.aux
-INPUT content\introduction.aux
-INPUT .\content\theory.aux
-INPUT .\content\theory.aux
-INPUT content\theory.aux
-INPUT .\content\conclusions.aux
-INPUT .\content\conclusions.aux
-INPUT content\conclusions.aux
+INPUT .\content\01_uvod.aux
+INPUT .\content\01_uvod.aux
+INPUT content\01_uvod.aux
+INPUT .\content\02_teoreticka_cast.aux
+INPUT .\content\02_teoreticka_cast.aux
+INPUT content\02_teoreticka_cast.aux
+INPUT .\content\03_opis_systemu.aux
+INPUT .\content\03_opis_systemu.aux
+INPUT content\03_opis_systemu.aux
+INPUT .\content\04_identifikacia_systemu.aux
+INPUT .\content\04_identifikacia_systemu.aux
+INPUT content\04_identifikacia_systemu.aux
+INPUT .\content\05_synteza_pid_a_simulacia.aux
+INPUT .\content\05_synteza_pid_a_simulacia.aux
+INPUT content\05_synteza_pid_a_simulacia.aux
+INPUT .\content\06_riadenie_realneho_systemu.aux
+INPUT .\content\06_riadenie_realneho_systemu.aux
+INPUT content\06_riadenie_realneho_systemu.aux
+INPUT .\content\07_zaver.aux
+INPUT .\content\07_zaver.aux
+INPUT content\07_zaver.aux
 INPUT .\content\resume.aux
 INPUT .\content\resume.aux
 INPUT content\resume.aux
@@ -736,8 +781,6 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr9.pf
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmr9.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmri10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmri10.pfb
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmss9.pfb
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmss9.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmssbx10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmssbx10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy10.pfb

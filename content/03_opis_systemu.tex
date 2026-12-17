@@ -1,9 +1,15 @@
-\chapter{Úvod}
-\label{ch:intro}
+\chapter{Opis systému}
+V tejto práci sa rozhodlo opísať systém prenosovou funkciou, pretože v rámci teórie riadenia sa pre ňu najľahšie navrhujú regulátory. Na základe prenosovej funkcie je možné navrhnúť regulátor, ktorý bude riadiť systém tak, aby dosiahol požadovaný cieľ riadenia.
+~\cite{huba:book:2002}
+Spustením simulácie pri rôznych hodnotách vstupnej veličiny \texttt{power heater} a následným zaznamenaním výstupnej veličiny \texttt{cold outlet} je možné získať prenosovú charakteristiku systému. Získané dáta je možné vyjadriť graficky, kde na osi x sa nachádza čas a na osi y sa nachádza hodnota výstupnej veličiny.
+Vykreslil som 8 skokových zmien vstupnej veličiny \texttt{power heater} a zaznamenal som výstupnú veličinu \texttt{cold outlet}.
 
 Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
 
-\section{Oboznámenie sa s výmenníkom tepla HT36X}
+
+
+
+\section{Oboznámenie sa s výmenníkom tepla HT36X}   ~\cite{kaluz:manual:2026}
 \label{ch:ht36x}
 
 Laboratórny systém tvorí základná servisná jednotka \textbf{HT30XA} a vymeniteľný modul rozšíreného rúrkového výmenníka tepla \textbf{HT36X}. Servisná jednotka zabezpečuje napájanie, meranie a riadenie dvoch kvapalinových okruhov (horúcej a studenej vody) a komunikuje s počítačom cez port COM4 [cite: 14, 15].
@@ -54,29 +60,3 @@ Systém poskytuje nasledujúce merané výstupné veličiny:
     \item \texttt{level\_ok} -- binárny signál dostatočnej hladiny vody v nádrži (\texttt{LS1\_ok}).
 \end{itemize}
 
-\section{Definovanie cieľa riadenia}
-Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chceme prácou dosiahnuť. Pred návrhom regulátora musíme poznať spôsob fungovania výmenníka tepla, jeho vstupné a výstupné veličiny, ako aj technologické obmedzenia akčných členov.
-
-\subsection{Riadiace veličiny}
-Veličinou, ktorou meníme a ovplyvňujeme výmenník tepla, je:
-\begin{itemize}
-    \item \texttt{Power heater}
-\end{itemize}
-Výkon výhrevného telesa sme zvolili ako intuitívny spôsob ovplyvňovania tepelnej bilancie systému pri konštantnom nastavení čerpadla a chladiaceho ventilu. Hodnota výkonu je celočíselná (\textit{integer}) v rozsahu od $0$ do $100\,\%$. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla, preto sme ako riadenú veličinu zvolili práve túto výstupnú teplotu.
-
-\subsection{Riadené veličiny}
-\begin{itemize}
-    \item \texttt{Cold outlet}
-\end{itemize}
-Teplota výstupnej studenej vody je udávaná v $^\circ\text{C}$.
-
-\subsection{Poruchové veličiny}
-\begin{itemize}
-    \item teplota studenej vody na vstupe,
-    \item teplota prostredia.
-\end{itemize}
-
-\subsection{Cieľ riadenia}
-\begin{enumerate}
-    \item Dosiahnutie a udržanie požadovanej teploty studenej vody na výstupe pri pôsobení porúch a rešpektovaní obmedzení akčného zásahu ($0\text{--}100\,\%$).
-\end{enumerate}

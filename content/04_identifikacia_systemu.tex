@@ -1,0 +1,145 @@
+\chapter{Identifikácia systému}
+
+\section{Skokové zmeny}
+\subsection{Blok Step}
+Základný blok v Simulinku je blok \texttt{Step}, ktorý umožňuje nastaviť skokovú zmenu vstupnej veličiny. V simulácii som nastavil 8 skokových zmien vstupnej veličiny \texttt{power heater} v pravidelných 1200\,s intervaloch.
+\begin{center}
+\begin{tikzpicture}[scale=0.8, transform shape]
+    \node[draw, thick, fill=white, minimum size=1cm, outer sep=0pt] (step) at (0,0) {};
+    \draw[thick] (-0.3,-0.2) -- (0,-0.2) -- (0,0.2) -- (0.3,0.2);
+    \draw[thick] (0.6,0) -- (0.75,0.08) -- (0.75,-0.08) -- cycle;
+\end{tikzpicture}
+\end{center}
+\subsection{Vektory a grafické znázornenie skokových zmien}
+Simulácia a namerané dáta v súbore \texttt{HT36X\_final.mat} nezodpovedali jednej skokovej zmene, ale vektoru skokových zmien \texttt{heater} v časovom vektore \texttt{t\_heater}. Pre jednotlivé vektory platí:
+\begin{align}
+\mathbf{t\_heater} &= [\,0,\; 600,\; 600,\; 1800,\; 1800,\; 3000,\; 3000,\; 4200,\; 4200, \notag \\
+&\quad 5400,\; 5400,\; 6600,\; 6600,\; 7800,\; 7800,\; 9000,\; 9000,\; 10200\,] \\
+    \mathbf{heater}    &= [\,40,\; 40,\; 60,\; 60,\; 80,\; 80,\; 100,\; 100,\; 80,\; 80,\; 60,\; 60,\; 40,\; 40,\; 20,\; 20,\; 40,\; 40\,]
+\end{align}
+
+Hodnoty sa vo vektoroch opakujú dvakrát nie náhodou. Na základe zistení táto redundancia zabraňuje nežiaducej interpolácii hodnôt v čase vznikom rampovej funkcie.
+Každá skoková zmena má vlastný subplot. Skokové zmeny začínajú vždy v 0\,s a následne smerujú k svojmu ustálenému stavu. Čas ustálenia som zvolil na 1200 sekúnd. Je to viac času, než je potrebné. V rámci ďalšieho výskumu je vhodné zvážiť kratší čas ustaľovania v mene efektivity času práce. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/stepy.pdf}
+    \caption{Skokové zmeny vstupnej veličiny \texttt{power heater} v pravidelných 1200\,s intervaloch.}
+    \label{fig:stepy}
+\end{figure}
+
+\section{Normalizácia}
+Z obr.~\ref{fig:stepy} vidíme jednotlivé skokové zmeny. Keď výslednú teplotu na osi $y$ (\texttt{cold outlet}) dáme do absolútnej hodnoty a $y(0)$ položíme rovné $0$, získame:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/prechodove_charakteristiky.pdf}
+    \caption{Normalizované prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v čase 0\,s od bodu $[0, 0]$.}
+    \label{fig:prechodove_char}
+\end{figure}
+
+Na obr.~\ref{fig:prechodove_char} môžeme vidieť približne rovnakú odozvu medzi dvojicami rastu a poklesu vstupného signálu. Príkladom je dvojica skokov 80 $\to$ 100\,\% (žltá) a 100 $\to$ 80\,\% (fialová). \\
+Skokové zmeny smerujúce k najvyššiemu výkonu ohrevu \texttt{heater} a od neho majú najnižšiu odozvu na výstupnej teplote \texttt{cold\_outlet}.
+Naopak, najvyššiu zmenu teploty \texttt{cold\_outlet}, a teda najväčšie statické zosilnenie, majú skoky 40 $\to$ 60\,\% (modrá) a 60 $\to$ 40\,\% (svetlomodrá). \\
+
+Ďalej pokračujem od prechodových charakteristík smerom k modelovaniu systému. 
+Prechodové charakteristiky som aproximoval do 1 spoločnej prechodovej charakteristiky, ktorá je na obr.~\ref{fig:prechodove_char} znázornená čiernou krivkou. Ostatné prechodové charakteristiky zanedbám. Vzniká tak odchýlka budúceho modelu systému od reality, čo sa prejaví už v nasledujúcej kapitole.
+
+\section{Aplikovanie identifikačných metód}
+Matematický model systému určím na základe rôznych paramertov systému a na základe rôzneho opisu systému.
+
+V mojej práci budem opisovať matematický model \textbf{prenosom systému}, kde \texttt{n} je rád systému, \texttt{Z} zosilnenie systému, \texttt{T} časová konštanta, \texttt{D} časové oneskorenie \\
+\begin{equation}
+G(s) = \frac{Z}{(T s + 1)^n} e^{-D s}
+\end{equation}
+Na základe spoločnej prechodovej charakteristiky (označenej čiernou v obr.~\ref{fig:prechodove_char}) neviem jednoznačne určiť, či funkcia je hladká. Následkom neznalosti kvantifikácie hladkosti čiernej prechodovej funkcie v obr.~\ref{fig:prechodove_char} neviem jednoznačne určiť rád systému.  
+Z tohto dôvodu budem predpokladať 2 rôzne rády systému. Vytvorím 2 rôzne matematické modely výmenníka tepla pre 1. a 2. rád systému, ktoré neskôr na základe kvalitatívnych ukazovateľov porovnám a pre ten lepší budem syntetizovať regulátor.
+\subsection{Matematický model 1. rádu}
+
+Identifikácia prebieha Strejcovou metódou cez určenie zosilnenia systému $Z$. Následne sa vypočíta $0{,}63$-násobok $Z$, pričom čas na osi $x$ získame zo vzťahu $y(T) = 0{,}63 \cdot Z$.
+
+Dosadením získaných premenných získam prenos systému pre 1. rád v tvare: 
+\begin{equation}
+G(s) = \frac{0{,}182}{(138{,}27 s + 1)^1} e^{-24{,}23\,s}
+\end{equation}
+%kde $Z$ je zosilnenie systému, $T$ je časová konštanta a $D$ je dopravné oneskorenie.
+
+\subsection{Matematický model 2. rádu}
+Dosadením získaných premenných získam prenos systému pre 2. rád v tvare:
+\begin{equation}
+G(s) = \frac{0{,}1823}{(55{,}13 s + 1)^2} e^{-8{,}65\,s}
+\end{equation}
+
+\section{Vyhodnotenie najlepšieho modelu}
+Ako kritérium kvality matematického modelu som zvolil RMSE
+\subsection{Porovnanie RMSE v matematických modeloch}
+V hornom subplote môžete vidieť spoločnú prechodovú charakteristiku systému, modelu 1. rádu a modelu 2. rádu.
+V dolnom subplote sú zobrazené skoky na vstupe \texttt{heater}, ktoré nastali v priebehu času.
+
+Jednotlivé skokové zmeny majú rôzne hodnoty RMSE. Celkové RMSE pre oba modely vypočítame podľa vzorca~\eqref{eq:rmse}:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/SSO 1 - model vs. system.pdf}
+    \caption{Porovnanie výstupu modelu a systému (SSO 1).} % UPRAV POPIS
+    \label{fig:sso1}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \label{tab:porovnanie_rmse}
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Skoková zmena} & \textbf{Model 1. rádu ($^\circ$C)} & \textbf{Model 2. rádu ($^\circ$C)} \\
+        \hline
+        Skok 1  (40 $\to$ 60)   & 1,196 & 1,093 \\
+        Skok 2  (60 $\to$ 80)   & 2,109 & 1,974 \\
+        Skok 3  (80 $\to$ 100)   & 0,888 & 0,760 \\
+        Skok 4  (100 $\to$ 80)   & 2,427 & 2,539 \\
+        Skok 5  (80 $\to$ 60)   & 1,655 & 1,790 \\
+        Skok 6  (60 $\to$ 40)   & 0,432 & 0,536 \\
+        Skok 7  (40 $\to$ 20)   & 0,473 & 0,622 \\
+        Skok 8  (20 $\to$ 40)   & 0,231 & 0,380 \\
+        \hline
+        \textbf{Celkové RMSE} & \textbf{1,403} & \textbf{1,420} \\
+        \textbf{Max. chyba}   & \textbf{3,131} & \textbf{3,144} \\
+        \hline
+    \end{tabular}
+    \caption{Porovnanie chýb RMSE modelov 1. a 2. rádu}
+\end{table}
+
+Model 1. rádu, ktorý má nižšie RMSE je kvalitnejší. 
+
+Pre zvolený model 1. rádu určím sumu štvorcov odchýliek metódou najmenších štvorcov. 
+
+\begin{comment}
+
+\subsection{Porovnanie SSO v matematických modeloch}
+\subsubsection*{Model 1. rádu}
+% Doplň vyhodnotenie pre model 1. rádu
+
+\subsubsection*{Model 2. rádu}
+% Doplň vyhodnotenie pre model 2. rádu
+\end{comment}
+\subsection{Určenie SSO vo zvolenom matematickom modeli}
+Suma štvorcov odchýliek charakterizuje rozdiel medzi reálnym systémom a matematickým modelom. V obr.~\ref{fig:sso1} je SSO znázornená ružovou plochou. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{images/SSO 1 - model vs. system.pdf}
+    \caption{Porovnanie výstupu modelu a systému (SSO 1).} % UPRAV POPIS
+    \label{fig:sso1}
+\end{figure}
+SSO pozostáva z prírastu príspevkov odchýliek v čase. \\
+V obr.~\ref{fig:sso2} sú znázornené hodnoty SSO v čase
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/SSO 2 - stvorce odchylok model vs. system.pdf}
+    \caption{Štvorce odchýlok modelu voči systému (SSO 2).} % UPRAV POPIS
+    \label{fig:sso2}
+\end{figure}
+V obr.~\ref{fig:sso3} je znázornená akumulácia SSO v čase
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/SSO 3 - kumulativna SSO model vs. system.pdf}
+    \caption{Kumulatívna suma štvorcov odchýlok modelu voči systému (SSO 3).} % UPRAV POPIS
+    \label{fig:sso3}
+\end{figure}

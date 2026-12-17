@@ -1,56 +1,64 @@
 This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
-Reallocating 'name_of_file' (item size: 1) to 25 items.
-A level-1 auxiliary file: content/introduction.aux
-Reallocating 'name_of_file' (item size: 1) to 19 items.
-A level-1 auxiliary file: content/theory.aux
-Reallocating 'name_of_file' (item size: 1) to 24 items.
-A level-1 auxiliary file: content/conclusions.aux
+Reallocating 'name_of_file' (item size: 1) to 20 items.
+A level-1 auxiliary file: content/01_uvod.aux
+Reallocating 'name_of_file' (item size: 1) to 31 items.
+A level-1 auxiliary file: content/02_teoreticka_cast.aux
+Reallocating 'name_of_file' (item size: 1) to 28 items.
+A level-1 auxiliary file: content/03_opis_systemu.aux
+Reallocating 'name_of_file' (item size: 1) to 37 items.
+A level-1 auxiliary file: content/04_identifikacia_systemu.aux
+Reallocating 'name_of_file' (item size: 1) to 39 items.
+A level-1 auxiliary file: content/05_synteza_pid_a_simulacia.aux
+Reallocating 'name_of_file' (item size: 1) to 41 items.
+A level-1 auxiliary file: content/06_riadenie_realneho_systemu.aux
+Reallocating 'name_of_file' (item size: 1) to 21 items.
+A level-1 auxiliary file: content/07_zaver.aux
 Reallocating 'name_of_file' (item size: 1) to 19 items.
 A level-1 auxiliary file: content/resume.aux
 Reallocating 'name_of_file' (item size: 1) to 6 items.
 The style file: plain.bst
 Reallocating 'name_of_file' (item size: 1) to 8 items.
 Database file #1: bibfile.bib
-You've used 1 entry,
+You've used 3 entries,
             2118 wiz_defined-function locations,
-            507 strings with 4245 characters,
-and the built_in function-call counts, 306 in all, are:
-= -- 25
-> -- 18
+            522 strings with 4651 characters,
+and the built_in function-call counts, 804 in all, are:
+= -- 73
+> -- 43
 < -- 0
-+ -- 7
-- -- 6
-* -- 20
-:= -- 60
-add.period$ -- 3
-call.type$ -- 1
-change.case$ -- 5
++ -- 17
+- -- 14
+* -- 47
+:= -- 150
+add.period$ -- 10
+call.type$ -- 3
+change.case$ -- 13
 chr.to.int$ -- 0
-cite$ -- 1
-duplicate$ -- 12
-empty$ -- 23
-format.name$ -- 6
-if$ -- 60
+cite$ -- 3
+duplicate$ -- 33
+empty$ -- 63
+format.name$ -- 14
+if$ -- 163
 int.to.chr$ -- 0
-int.to.str$ -- 1
-missing$ -- 2
-newline$ -- 8
-num.names$ -- 2
-pop$ -- 9
+int.to.str$ -- 3
+missing$ -- 4
+newline$ -- 19
+num.names$ -- 6
+pop$ -- 21
 preamble$ -- 1
-purify$ -- 5
+purify$ -- 13
 quote$ -- 0
-skip$ -- 6
+skip$ -- 17
 stack$ -- 0
-substring$ -- 5
-swap$ -- 1
+substring$ -- 15
+swap$ -- 4
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 2
+type$ -- 8
 warning$ -- 0
-while$ -- 2
-width$ -- 2
-write$ -- 13
+while$ -- 6
+width$ -- 4
+write$ -- 37
