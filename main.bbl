@@ -6,15 +6,26 @@ M.~Bako{\v{s}}ov{\'a}, M.~Fikar, and {\v{L}}.~{\v{C}}irka.
   automatiz{\'a}cie}.
 \newblock STU v Bratislave, Bratislava, 2003.
 
-\bibitem{huba:book:2002}
-M.~Huba, P.~Hubinsk\'y, and K.~\v{Z}\'akov\'a.
-\newblock {\em Te\'oria syst\'emov}.
-\newblock Slovensk\'a technick\'a univerzita v Bratislave, Bratislava, 2002.
+\bibitem{bakosova:book:2012}
+Monika Bako{\v{s}}ov{\'a} and Miroslav Fikar.
+\newblock {\em Riadenie procesov}.
+\newblock Slovensk{\'a} technick{\'a} univerzita v Bratislave, Bratislava,
+  2012.
 
 \bibitem{kaluz:manual:2026}
 M.~Kal\'uz.
 \newblock {\em Armfield HT30XA/HT31X/HT36X: Lab user manual}.
 \newblock \'UIAM, FCHPT STU v Bratislave, Bratislava, 2026.
 \newblock Version 1.0, 10 pages.
+
+\bibitem{paulen:book:2026}
+R.~Paulen.
+\newblock {\em Dynamick\'e syst\'emy}.
+\newblock FCHPT STU v Bratislave, Bratislava, 2026.
+
+\bibitem{SKOGESTAD2003291}
+Sigurd Skogestad.
+\newblock Simple analytic rules for model reduction and pid controller tuning.
+\newblock {\em Journal of Process Control}, 13(4):291--309, 2003.
 
 \end{thebibliography}

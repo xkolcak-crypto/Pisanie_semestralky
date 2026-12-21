@@ -1,7 +1,7 @@
 \chapter{Syntéza PID regulátora a simulácia}
 
 \section{Navrhnutie PID regulátora}
-Derivačná zložka PID regulátora vydáva šum, ktorý sťažuje prácu. V rámci semestrálnej práce som sa rozhodol pracovať len s proporcionálnou a integračnou zložkou regulátora. Prípadnú identifikáciu D zložky regulátora zvážim v rámci pokračovania na bakalársku prácu.
+Derivačná zložka PID regulátora vydáva šum, ktorý sťažuje prácu. V rámci semestrálnej práce som sa rozhodol pracovať len s proporcionálnou a integračnou zložkou regulátora. Prípadnú identifikáciu D zložky regulátora zvážim v rámci pokračovania na bakalársku prácu. V rámci semestrálnej práce syntetizujem PI regulátor.
 
 Na prednáškach z riadenia procesov som sa naučil pracovať s 2 metódami syntézy PID regulátora. V semestrálnej práci som sa zoznámil s 3. metódou -- SIMC.
 
@@ -12,19 +12,24 @@ Na prednáškach z riadenia procesov som sa naučil pracovať s 2 metódami synt
         \hline
         \textbf{Metóda syntézy regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i}$ \\
         \hline
-        A Ziegler-Nichols      & 28,219 & 80,768  & 0,34938 \\
-        B Strejc               & 16,417 & 138,270 & 0,11873 \\
-        C SIMC                 & 15,677 & 138,270 & 0,11338 \\
-        D Manuálny PI          & 16,000 & 138,000 & 0.11594 \\
+        A Ziegler-Nichols      & 28,188 & 80,768  & 0,34900 \\
+        B Strejc               & 16,399 & 138,360 & 0,11853 \\
+        C SIMC                 & 15,660 & 138,360 & 0,11319 \\
+        D Manuálny PI          & 15,000 & 140,000 & 0.10714 \\
         \hline
     \end{tabular}
         \caption{Parametre PI regulátora pre jednotlivé metódy ladenia.}
 \end{table}
 
 Do systému budem implementovať regulátor D, ktorého konštanty $\mathbf{K_p}$ a $\mathbf{T_i}$ som si zvolil.
-
 \section{Simulácia uzatvorenej slučky}
 V schéme URO umiestnim regulátor pred systém podľa obr.~\ref{fig:uzatvoreny_obvod}. 
+
+Riadenie výmenníka bude pozostávať z nastavenia referenčnej teploty vektorom $\mathbf{cold\_outlet}$ a vektorom časov skokových zmien refenčnej teploty $\mathbf{t\_react}$. 
+Tieto vektory sú počas riadenia systému vstupnými dátami.
+
+V URO dôjde k odčítaniu vstupnej matice \texttt{[t\_react; cold\_outlet]}
+
 
 \begin{figure}[htbp]
     \centering
@@ -46,9 +51,9 @@ V schéme URO umiestnim regulátor pred systém podľa obr.~\ref{fig:uzatvoreny_
     ]
         % Uzly
         \node (input) {};
-        \node[sum, right=1.2cm of input] (sum) {};
-        \node[block, right=1.6cm of sum] (controller) {\shortstack{PI regulátor}};
-        \node[block, right=2.0cm of controller] (system) {\shortstack{HT36X}};
+        \node[sum, right=2.5cm of input] (sum) {};
+        \node[block, right=1.3cm of sum] (controller) {\shortstack{PI regulátor}};
+        \node[block, right=2.1cm of controller] (system) {\shortstack{HT36X}};
         \node[right=2.5cm of system] (output) {};
         \node[above=1.0cm of system] (disturbance) {};
 
@@ -57,7 +62,7 @@ V schéme URO umiestnim regulátor pred systém podľa obr.~\ref{fig:uzatvoreny_
         \node[font=\scriptsize] at ([shift={(0,-0.14)}]sum.center) {$-$};
 
         % Hlavná vetva
-        \draw[line] (input) -- node[above] {$w(t)$} (sum);
+        \draw[line] (input) -- node[above] {\shortstack{$w(t)$\\\footnotesize($\mathbf{cold\_outlet})$}} (sum);
         \draw[line] (sum) -- node[above] {$e(t)$} (controller);
         \draw[line] (controller) -- node[above] {\shortstack{$u(t)$\\\footnotesize(\texttt{heater})}} (system);
         \draw[line] (system) -- coordinate (fb_point) node[above] {\shortstack{$y(t)$\\\footnotesize(\texttt{cold\_outlet})}} (output);
@@ -72,10 +77,103 @@ V schéme URO umiestnim regulátor pred systém podľa obr.~\ref{fig:uzatvoreny_
     \label{fig:uzatvoreny_obvod}
 \end{figure}
 
+
 \section{Vyhodnotenie kvality riadenia}
-Ako kvalitné parametre riadenia systému PI regulátorom som zvolil tieto: 
+\label{sec:kvalita_riadenia}
+
+Kvalitu riadenia regulátorov A až D som vyhodnotil zo simulácie uzavretého
+regulačného obvodu s~modelom 1.~rádu. Ako kritériá som zvolil maximálne
+preregulovanie $\sigma_{\max}$ a~čas regulácie $t_{\mathrm{reg}}$.
+Oba ukazovatele som určil samostatne pre každú z~ôsmich skokových zmien
+referenčnej teploty.
+
 \subsection{Maximálne preregulovanie}
 
+Preregulovanie vyjadruje, o~koľko riadená veličina prekročí novú žiadanú
+hodnotu v~smere skokovej zmeny, vztiahnuté na veľkosť tejto zmeny:
+\begin{equation}
+    \sigma_{\max} = \frac{y_{\mathrm{extr}} - w_2}{w_2 - w_1} \cdot 100~\%,
+    \label{eq:preregulovanie}
+\end{equation}
+kde $w_1$ a~$w_2$ sú žiadané hodnoty pred skokom a~po ňom a~$y_{\mathrm{extr}}$
+je extrém výstupnej veličiny v~smere skoku. Ak výstup hodnotu $w_2$
+neprekročí, preregulovanie je nulové.
 
 \subsection{Čas regulácie}
-% Doplniť výsledky času regulácie
+
+Čas regulácie je čas od skokovej zmeny žiadanej hodnoty po okamih, od ktorého
+regulovaná veličina trvalo zostáva v~pásme $\pm 0{,}5~^\circ$C okolo novej
+žiadanej hodnoty.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{cccccc}
+        \hline
+        \textbf{Čas skoku (s)} & \textbf{Zmena $w$ ($^\circ$C)} &
+        \textbf{A} & \textbf{B} & \textbf{C} & \textbf{D} \\
+        \hline
+        1000 & 20 $\to$ 25 & 178,5 & 257,5 & 249,5 & 244,5 \\
+        1500 & 25 $\to$ 30 & 223,5 & 335,0 & 334,5 & 338,0 \\
+        4000 & 30 $\to$ 24 & 177,0 & 190,0 & 110,0 & 101,0 \\
+        5000 & 24 $\to$ 14 & 289,0 & 432,5 & 432,0 & 437,5 \\
+        6000 & 14 $\to$ 19 & 168,5 &  74,0 &  75,0 &  79,0 \\
+        7000 & 19 $\to$ 29 & 272,0 & 429,0 & 428,0 & 433,5 \\
+        8000 & 29 $\to$ 22 & 191,0 & 289,0 & 279,0 & 271,5 \\
+        9000 & 22 $\to$ 25 & 151,0 &  78,0 &  77,0 &  77,0 \\
+        \hline
+    \end{tabular}
+    \caption{Čas regulácie $t_{\mathrm{reg}}$ (s) pre jednotlivé skokové zmeny.}
+    \label{tab:cas_regulacie}
+\end{table}
+
+\subsection{Porovnanie regulátorov}
+
+Súhrnné hodnoty oboch kritérií sú uvedené v~tab.~\ref{tab:suhrn_kvality}
+a~časy regulácie po jednotlivých skokoch v~tab.~\ref{tab:cas_regulacie}.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lccccc}
+        \hline
+        \textbf{Regulátor} & $\boldsymbol{\sigma_{\max}}$ \textbf{(\%)} &
+        $\boldsymbol{\bar{\sigma}}$ \textbf{(\%)} &
+        \multicolumn{3}{c}{\textbf{Čas regulácie (s)}} \\
+         & & & \textbf{min.} & \textbf{priem.} & \textbf{max.} \\
+        \hline
+        A Ziegler--Nichols & 0,0 & 0,0 & 151,0 & 206,3 & 289,0 \\
+        B Strejc           & 2,4 & 0,3 &  74,0 & 260,6 & 432,5 \\
+        C SIMC             & 4,2 & 0,5 &  75,0 & 248,1 & 432,0 \\
+        D Manuálny PI      & 2,6 & 0,3 &  77,0 & 247,8 & 437,5 \\
+        \hline
+    \end{tabular}
+    \caption{Súhrnné porovnanie preregulovania a~času regulácie.}
+    \label{tab:suhrn_kvality}
+\end{table}
+
+Preregulovanie sa pri regulátoroch B, C a~D vyskytlo iba pri skoku
+$14 \to 19~^\circ$C. Aj jeho najväčšia hodnota 4,2~\% predstavuje približne
+$0{,}21~^\circ$C, teda zostáva vnútri zvoleného tolerančného pásma.
+Regulátor~A nepreregulovával pri žiadnom skoku.
+
+Regulátor~A dosiahol najkratší priemerný aj najdlhší čas regulácie a~bol
+najrýchlejší pri piatich z~ôsmich skokov. Pri skokoch v~čase 6000~s
+a~9000~s však boli regulátory B, C a~D výrazne rýchlejšie a~pri skoku
+v~čase 4000~s boli rýchlejšie regulátory C a~D. Podľa zvolených kritérií
+považujem za najvhodnejší regulátor~A. Tento záver platí pre simuláciu
+s~modelom 1.~rádu.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lccc}
+        \hline
+        \textbf{Regulátor} & \textbf{IAE} & \textbf{ISE} & \textbf{Saturácia (\%)} \\
+        \hline
+        A Ziegler--Nichols & 5\,094,6 & 24\,585,7 & 6,4 \\
+        B Strejc           & 6\,059,6 & 26\,703,3 & 1,8 \\
+        C SIMC             & 5\,974,3 & 26\,588,5 & 1,6 \\
+        D Manuálny PI      & 5\,954,0 & 26\,628,0 & 1,5 \\
+        \hline
+    \end{tabular}
+    \caption{Porovnanie kvality riadenia jednotlivých PI regulátorov podľa kritérií IAE, ISE a času saturácie akčného zásahu.}
+    \label{tab:kvalita_riadenia}
+\end{table}

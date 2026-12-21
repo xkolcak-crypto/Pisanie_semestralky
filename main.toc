@@ -1,56 +1,46 @@
 \babel@toc {slovak}{}\relax 
-\contentsline {chapter}{Poďakovanie}{iii}{chapter*.1}%
-\contentsline {chapter}{Abstract}{v}{chapter*.2}%
-\contentsline {chapter}{Abstrakt}{vii}{chapter*.3}%
 \contentsline {chapter}{\numberline {1}Úvod}{1}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Definovanie cieľa riadenia}{1}{section.1.1}%
-\contentsline {subsection}{\numberline {1.1.1}Riadiace veličiny}{1}{subsection.1.1.1}%
-\contentsline {subsection}{\numberline {1.1.2}Riadené veličiny}{2}{subsection.1.1.2}%
-\contentsline {subsection}{\numberline {1.1.3}Poruchové veličiny}{2}{subsection.1.1.3}%
-\contentsline {subsection}{\numberline {1.1.4}Cieľ riadenia}{2}{subsection.1.1.4}%
+\contentsline {section}{\numberline {1.1}Motivácia}{1}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Definovanie cieľa riadenia}{2}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Riadiace veličiny}{2}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Riadené veličiny}{2}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Poruchové veličiny}{2}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Cieľ riadenia}{2}{subsection.1.2.4}%
 \contentsline {chapter}{\numberline {2}Teoretická časť}{3}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Opis a charakteristika systému}{3}{section.2.1}%
-\contentsline {subsection}{\numberline {2.1.1}Stavový opis systému}{3}{subsection.2.1.1}%
-\contentsline {subsection}{\numberline {2.1.2}Opis systému prenosovou funkciou}{4}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Opis systému diferenciálnymi rovnicami}{4}{subsection.2.1.3}%
-\contentsline {section}{\numberline {2.2}Identifikácia systému}{5}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Opis skokových zmien}{5}{subsection.2.2.1}%
-\contentsline {section}{\numberline {2.3}Modely systémov}{6}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Fyzikálny model}{6}{subsection.2.3.1}%
-\contentsline {subsubsection}{\numberline {2.3.1.1}Základné rovnice modelu (protiprúdový výmenník Armfield HT36X)}{6}{subsubsection.2.3.1.1}%
-\contentsline {subsection}{\numberline {2.3.2}Matematický model}{7}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}Stavový model systému (výmenník Armfield HT36X)}{7}{subsection.2.3.3}%
-\contentsline {subsection}{\numberline {2.3.4}Spôsoby posúdenia kvality matematických modelov:}{8}{subsection.2.3.4}%
-\contentsline {section}{\numberline {2.4}Syntéza a riadenie PID regulátora}{9}{section.2.4}%
-\contentsline {subsection}{\numberline {2.4.1}Metódy syntézy regulátorov}{9}{subsection.2.4.1}%
-\contentsline {subsection}{\numberline {2.4.2}Riadenie regulátorov}{11}{subsection.2.4.2}%
-\contentsline {section}{\numberline {2.5}Kritériá kvality riadenia}{11}{section.2.5}%
-\contentsline {chapter}{\numberline {3}Opis systému}{13}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Oboznámenie sa s výmenníkom tepla HT36X}{13}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Hlavné súčasti HT30XA a HT36X}{14}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Vstupné veličiny}{15}{subsection.3.2.1}%
-\contentsline {subsection}{\numberline {3.2.2}Výstupné veličiny}{15}{subsection.3.2.2}%
-\contentsline {chapter}{\numberline {4}Identifikácia systému}{17}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Skokové zmeny}{17}{section.4.1}%
-\contentsline {subsection}{\numberline {4.1.1}Blok Step}{17}{subsection.4.1.1}%
-\contentsline {subsection}{\numberline {4.1.2}Vektory a grafické znázornenie skokových zmien}{17}{subsection.4.1.2}%
-\contentsline {section}{\numberline {4.2}Normalizácia}{18}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Aplikovanie identifikačných metód}{19}{section.4.3}%
-\contentsline {subsection}{\numberline {4.3.1}Matematický model 1. rádu}{19}{subsection.4.3.1}%
-\contentsline {subsection}{\numberline {4.3.2}Matematický model 2. rádu}{20}{subsection.4.3.2}%
-\contentsline {section}{\numberline {4.4}Vyhodnotenie najlepšieho modelu}{20}{section.4.4}%
-\contentsline {subsection}{\numberline {4.4.1}Porovnanie RMSE v matematických modeloch}{20}{subsection.4.4.1}%
-\contentsline {subsection}{\numberline {4.4.2}Určenie SSO vo zvolenom matematickom modeli}{21}{subsection.4.4.2}%
-\contentsline {chapter}{\numberline {5}Syntéza PID regulátora a simulácia}{23}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Navrhnutie PID regulátora}{23}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Simulácia uzatvorenej slučky}{23}{section.5.2}%
-\contentsline {section}{\numberline {5.3}Vyhodnotenie kvality riadenia}{24}{section.5.3}%
-\contentsline {subsection}{\numberline {5.3.1}Maximálne preregulovanie}{24}{subsection.5.3.1}%
-\contentsline {subsection}{\numberline {5.3.2}Čas regulácie}{24}{subsection.5.3.2}%
-\contentsline {chapter}{\numberline {6}Riadenie reálneho systému}{25}{chapter.6}%
-\contentsline {section}{\numberline {6.1}Overenie PI regulátora v simulácii}{25}{section.6.1}%
-\contentsline {section}{\numberline {6.2}Overenie PI regulátora na reálnom systéme}{27}{section.6.2}%
-\contentsline {section}{\numberline {6.3}Posúdenie kritérii kvality riadeného systému}{27}{section.6.3}%
-\contentsline {chapter}{\numberline {7}Záver}{29}{chapter.7}%
-\contentsline {chapter}{\numberline {A}Resumé}{31}{appendix.A}%
-\contentsline {chapter}{Literatúra}{33}{appendix.A}%
+\contentsline {section}{\numberline {2.1}Matematický model}{3}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Identifikácia}{4}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Riadenie}{5}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Uzavretý regulačný obvod (URO)}{5}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}PID regulátory a ich syntéza}{6}{subsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.2.1}Zieglerove--Nicholsove metódy}{6}{subsubsection.2.3.2.1}%
+\contentsline {subsubsection}{\numberline {2.3.2.2}Strejcova metóda}{7}{subsubsection.2.3.2.2}%
+\contentsline {subsubsection}{\numberline {2.3.2.3}SIMC metóda}{8}{subsubsection.2.3.2.3}%
+\contentsline {subsection}{\numberline {2.3.3}Kritériá kvality regulácie}{8}{subsection.2.3.3}%
+\contentsline {chapter}{\numberline {3}Opis systému}{9}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Oboznámenie sa s výmenníkom tepla HT36X}{9}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Hlavné súčasti HT30XA a HT36X}{10}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Vstupné veličiny}{11}{subsection.3.2.1}%
+\contentsline {subsection}{\numberline {3.2.2}Výstupné veličiny}{11}{subsection.3.2.2}%
+\contentsline {chapter}{\numberline {4}Identifikácia systému}{13}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Skokové zmeny}{13}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Blok Step}{13}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Vektory a grafické znázornenie skokových zmien}{13}{subsection.4.1.2}%
+\contentsline {section}{\numberline {4.2}Normalizácia}{14}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Aplikovanie identifikačných metód}{15}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Matematický model 1. rádu}{16}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Matematický model 2. rádu}{16}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Vyhodnotenie najlepšieho modelu}{16}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Výpočet RMSE ako druhý kvalitatívny ukazovateľ systému}{17}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Grafické znázornenie lepšieho modelu}{18}{subsection.4.4.2}%
+\contentsline {chapter}{\numberline {5}Syntéza PID regulátora a simulácia}{19}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Navrhnutie PID regulátora}{19}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Simulácia uzatvorenej slučky}{19}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Vyhodnotenie kvality riadenia}{20}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Maximálne preregulovanie}{20}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Čas regulácie}{20}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Porovnanie regulátorov}{20}{subsection.5.3.3}%
+\contentsline {chapter}{\numberline {6}Riadenie reálneho systému}{23}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Overenie PI regulátora v simulácii}{23}{section.6.1}%
+\contentsline {chapter}{\numberline {7}Záver}{27}{chapter.7}%
+\contentsline {chapter}{\numberline {A}Resumé}{29}{appendix.A}%
+\contentsline {chapter}{Literatúra}{31}{appendix.A}%

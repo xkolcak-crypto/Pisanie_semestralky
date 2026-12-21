@@ -2,8 +2,18 @@
 \label{ch:intro}
 
 Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
+Samotné riadenie uvažujem pri laboratórnych podmienkach:
 
+\begin{itemize}
+    \item izobarické podmienky
+    \item ustálený stav
+    \item teplota prostredia: 20°C
+    \item tlak vzduchu: 101 325 Pa
+    \item teplota voda na vstupe: %(na základe HT36X_final.mat)
+\end{itemize}
 
+\section{Motivácia}
+Prácu s výmenníkom tepla som si zvolil preto, aby som využil a aplikoval nadobudnuté vedomosti rôznych predmetov počas štúdia. Projekt poskytuje veľký priestor na kreativitu v oblasti jednoduchého SISO riadenia systémov, ale aj prediktívneho riadenia a implementácie Model predictive controller. 
 \section{Definovanie cieľa riadenia}
 Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chceme prácou dosiahnuť. Pred návrhom regulátora musíme poznať spôsob fungovania výmenníka tepla, jeho vstupné a výstupné veličiny, ako aj technologické obmedzenia akčných členov.
 
