@@ -1,34 +1,37 @@
 \chapter{Opis systému}
-V tejto práci sa rozhodlo opísať systém prenosovou funkciou, pretože v rámci teórie riadenia sa pre ňu najľahšie navrhujú regulátory. Na základe prenosovej funkcie je možné navrhnúť regulátor, ktorý bude riadiť systém tak, aby dosiahol požadovaný cieľ riadenia.
+V tejto práci som sa rozhodol opísať systém prenosovou funkciou. Dôvod voľby opisu systému prenosovou funkciou je jednoduchosť syntézy PID regulátorov na základe tabuliek. Tabuľky metód syntézy PID regulátora slúžia jednoduchým výpočtom proporcionálnej, intergračnej a derivačnej zložky regulátora (v mojom prípade iba proporcionálnu a integračnú).
 Spustením simulácie pri rôznych hodnotách vstupnej veličiny \texttt{power heater} a následným zaznamenaním výstupnej veličiny \texttt{cold outlet} je možné získať prenosovú charakteristiku systému. Získané dáta je možné vyjadriť graficky, kde na osi x sa nachádza čas a na osi y sa nachádza hodnota výstupnej veličiny.
 Vykreslil som 8 skokových zmien vstupnej veličiny \texttt{power heater} a zaznamenal som výstupnú veličinu \texttt{cold outlet}.
 
 Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
 
-
-
-
 \section{Oboznámenie sa s výmenníkom tepla HT36X}   ~\cite{kaluz:manual:2026}
 \label{ch:ht36x}
 
-Laboratórny systém tvorí základná servisná jednotka \textbf{HT30XA} a vymeniteľný modul rozšíreného rúrkového výmenníka tepla \textbf{HT36X}. Servisná jednotka zabezpečuje napájanie, meranie a riadenie dvoch kvapalinových okruhov (horúcej a studenej vody) a komunikuje s počítačom cez port COM4.
-Fyzické prepojenie servisnej jednotky HT30XA s výmenníkom HT36X je znázornené na obr. ~\ref{fig:ht36x}
+Laboratórny systém tvorí základná servisná jednotka \textbf{HT30XA} a vymeniteľný modul rozšíreného výmenníka tepla typu rúrka v rúrke \textbf{HT36X}. Servisná jednotka zabezpečuje napájanie, meranie a riadenie dvoch kvapalinových okruhov (horúcej a studenej vody) a komunikuje s počítačom cez port COM4.
+Fyzické prepojenie servisnej jednotky HT30XA s výmenníkom HT36X je znázornené na obr.~\ref{fig:ht36x}
 aj s možnosťami nastavenia dĺžky chladiaceho okruhu pomocou ventilov.
 
 \begin{figure}[htbp]
 	\centering
-    \begin{tikzpicture}
-        %\draw[thick, dashed, rounded corners=4pt, fill=gray!8] (0,0) rectangle (13.5,5.0);
-        %\node[align=center, text width=11cm, font=\small] at (6.75,2.5) {
-        \node[inner sep=0pt] at (6.75,2.5) {\includegraphics[width=15cm]{images/ht36x_connection.jpg}};
-    \end{tikzpicture}
+	\includegraphics[width=15cm]{images/vymennik_rurka_v_rurke_protiprud.png}
+	\caption{Schéma toku vody v protiprúdovom výmenníku tepla typu rúrka v rúrke}
+	\label{fig:protiprud}
+\end{figure}
+
+Fyzické prepojenie servisnej jednotky HT30XA s výmenníkom HT36X je znázornené na obr.~\ref{fig:ht36x}
+aj s možnosťami nastavenia dĺžky chladiaceho okruhu pomocou ventilov.
+
+\begin{figure}[htbp]
+	\centering
+	\includegraphics[width=15cm]{images/ht36x_connection.jpg}
 	\caption{Fyzické prepojenie servisnej jednotky HT30XA s rozšíreným rúrkovým výmenníkom tepla HT36X.}
 	\label{fig:ht36x}
 \end{figure}
 
-\section{Hlavné súčasti HT30XA a HT36X} ~\cite{kaluz:manual:2026}
+\section{Hlavné súčasti HT30XA a HT36X}
 
-Medzi kľúčové súčasti servisnej jednotky HT30XA a modulu HT36X patria:
+Medzi kľúčové súčasti servisnej jednotky HT30XA a modulu HT36X ~\cite{kaluz:manual:2026} patria:
 \begin{itemize}
     \item \textbf{Nádrž s elektrickým ohrievačom (\texttt{Heater}):} Akrylová nádoba na horúcu vodu s elektrickým výhrevným telesom (ovládané v rozsahu $0\text{--}100\,\%$, resp. $0\text{--}1720~\text{W}$, nominálny maximálny výkon podľa katalógu $2~\text{kW}$), ponorným teplotným snímačom \texttt{T13} a hladinovým snímačom \texttt{LS1}. Termostatická ochrana obmedzuje maximálnu teplotu vody na $75~^\circ\text{C}$ a bezpečnostný signál \texttt{LS1\_ok} blokuje spustenie ohrievača pri nedostatku vody.
     \item \textbf{Obehové čerpadlo (\texttt{Pump}):} Obojsmerné odstredivé čerpadlo zabezpečujúce cirkuláciu horúcej vody cez výmenník. Umožňuje prepínať medzi súprúdovým (\texttt{co\_current}) a protiprúdovým (\texttt{counter\_current}) usporiadaním, pričom smer prúdenia sa smie meniť len pri zastavenom čerpadle.
@@ -39,23 +42,23 @@ Medzi kľúčové súčasti servisnej jednotky HT30XA a modulu HT36X patria:
     \item \textbf{Konfiguračné ventily (\texttt{V1}--\texttt{V4}):} Štyri manuálne ventily na telese výmenníka umožňujú meniť aktívnu dĺžku chladiaceho okruhu na štvrtinovú ($1/4$), polovičnú ($1/2$), trojštvrtinovú ($3/4$) alebo plnú ($1/1$) dĺžku.
 \end{itemize}
 
-\subsection{Vstupné veličiny} ~\cite{kaluz:manual:2026}
+\subsection{Vstupné veličiny}
 Základnými vstupnými (ovplyvňujúcimi) veličinami systému sú:
 \begin{itemize}
-    \item \texttt{power heater} -- výkon elektrického ohrievača ($0\text{--}100\,\%$, resp. $0\text{--}1720~\text{W}$),
-    \item \texttt{power pump} -- výkon obehového čerpadla horúcej vody ($0\text{--}100\,\%$),
-    \item \texttt{cooling valve} -- otvorenie ventilu chladiacej vody ($0\text{--}100\,\%$).
+    \item \texttt{power heater} →výkon elektrického ohrievača ($0\text{--}100\,\%$, resp. $0\text{--}1720~\text{W}$),
+    \item \texttt{power pump} →výkon obehového čerpadla horúcej vody ($0\text{--}100\,\%$),
+    \item \texttt{cooling valve} →otvorenie ventilu chladiacej vody ($0\text{--}100\,\%$).
 \end{itemize}
 
-\subsection{Výstupné veličiny} ~\cite{kaluz:manual:2026}
+\subsection{Výstupné veličiny}
 Systém poskytuje nasledujúce merané výstupné veličiny:
 \begin{itemize}
-    \item \texttt{hot\_inlet}, \texttt{hot\_outlet} -- vstupná a výstupná teplota horúcej vody ($^\circ\text{C}$),
-    \item \texttt{cold\_inlet}, \texttt{cold\_outlet} -- vstupná a výstupná teplota studenej vody ($^\circ\text{C}$),
-    \item \texttt{t1}, \texttt{t2}, \texttt{t3} -- pomocné teplotné snímače v horúcom okruhu ($^\circ\text{C}$),
-    \item \texttt{t4}, \texttt{t5}, \texttt{t6} -- pomocné teplotné snímače v studenom okruhu ($^\circ\text{C}$),
-    \item \texttt{boiler\_t13} -- teplota horúcej vody v zásobníku ohrievača ($^\circ\text{C}$),
-    \item \texttt{hot\_flow}, \texttt{cold\_flow} -- prietok horúcej a studenej vody ($\text{L/min}$),
-    \item \texttt{level\_ok} -- binárny signál dostatočnej hladiny vody v nádrži (\texttt{LS1\_ok}).
+    \item \texttt{hot\_inlet}, \texttt{hot\_outlet} →vstupná a výstupná teplota horúcej vody ($^\circ\text{C}$),
+    \item \texttt{cold\_inlet}, \texttt{cold\_outlet} →vstupná a výstupná teplota studenej vody ($^\circ\text{C}$),
+    \item \texttt{t1}, \texttt{t2}, \texttt{t3} →pomocné teplotné snímače v horúcom okruhu ($^\circ\text{C}$),
+    \item \texttt{t4}, \texttt{t5}, \texttt{t6} →pomocné teplotné snímače v studenom okruhu ($^\circ\text{C}$),
+    \item \texttt{boiler\_t13} →teplota horúcej vody v zásobníku ohrievača ($^\circ\text{C}$),
+    \item \texttt{hot\_flow}, \texttt{cold\_flow} →prietok horúcej a studenej vody ($\text{L/min}$),
+    \item \texttt{level\_ok} →binárny signál dostatočnej hladiny vody v nádrži (\texttt{LS1\_ok}).
 \end{itemize}
 
