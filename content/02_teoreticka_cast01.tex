@@ -1,4 +1,155 @@
 \chapter{Teoretická časť}
+\label{chap:teoreticka_cast}
+
+Teoretické základy matematického modelovania procesov prestupu tepla, experimentálne metódy identifikácie dynamických systémov z prechodových charakteristík a metódy syntézy regulátorov sú podrobne spracované v literatúre~\cite{bakosova:book:2012}. Tieto postupy tvoria metodický základ pre experimentálnu identifikáciu tepelnej sústavy Armfield HT30XA/HT36X a následný návrh jej regulačných obvodov.
+
+\section{Matematický model}
+\label{sec:matematicky_model}
+
+Matematický model ~\cite{paulen:book:2026} je abstraktný zápis správania sa fyzikálneho systému pomocou matematických vzťahov. Ten istý systém možno opísať viacerými formami, ktoré sa dajú medzi sebou prevádzať, pričom výber závisí od ďalšieho použitia (napríklad pre návrh regulátora). Medzi základné formy opisu systému patria:
+\begin{enumerate}
+    \item \textbf{Diferenciálna rovnica} -- opis v časovej oblasti prostredníctvom derivácií vstupnej a výstupnej veličiny (napr. pri procesoch prestupu tepla odvodená z entalpických bilancií)~\cite{bakosova:book:2012}.
+    \item \textbf{Stavový opis} -- sústava diferenciálnych rovníc prvého rádu zapísaná v maticovom tvare, vhodná najmä pre zložitejšie alebo viacrozmerné systémy.
+    \item \textbf{Prenosová funkcia \(G(s)\)} -- najčastejší opis pre lineárne jednovstupovo-jednovýstupové systémy v Laplaceovej oblasti, definovaný ako pomer Laplaceovho obrazu výstupu a vstupu pri nulových začiatočných podmienkach~\cite{bakosova:book:2012}.
+\end{enumerate}
+
+Pre tepelné sústavy s dopravným oneskorením sa na účely návrhu riadenia často používa prenosová funkcia v štandardnom tvare (napr. model prvého rádu alebo Strejcov model \(n\)-tého rádu)~\cite{bakosova:book:2012}:
+\begin{equation}
+    G(s) = \frac{K}{(Ts + 1)^n} \, e^{-T_d s}
+    \label{eq:prenosova_funkcia_strejc}
+\end{equation}
+Štruktúru modelu definuje zvolená forma opisu, zatiaľ čo konkrétne správanie sústavy (napr. odozva teplôt \texttt{boiler\_t13} alebo \texttt{cold\_outlet} na zmenu výkonu ohrievača \texttt{heater}) určujú hodnoty nasledujúcich parametrov:
+\begin{itemize}
+    \item \textbf{Zosilnenie \(K\)} -- určuje, o koľko sa zmení ustálená hodnota výstupnej veličiny pri jednotkovej zmene vstupnej veličiny.
+    \item \textbf{Časová konštanta \(T\)} -- charakterizuje zotrvačnosť a určuje rýchlosť odozvy systému.
+    \item \textbf{Rád systému \(n\)} -- udáva dynamickú zložitosť modelu (napr. \(n = 1\) alebo \(n = 2\)).
+    \item \textbf{Dopravné oneskorenie \(D\)} -- predstavuje čas, počas ktorého výstup systému ešte nereaguje na zmenu vstupu.
+\end{itemize}
+
+\section{Identifikácia}
+\label{sec:identifikacia}
+
+Identifikácia systému je proces, ktorého cieľom je získať matematický model riadeného procesu a určiť jeho štruktúru a parametre tak, aby čo najvernejšie zodpovedal skutočnému správaniu zariadenia~\cite{bakosova:book:2012}. Podľa spôsobu získania modelu rozlišujeme dve základné skupiny metód:
+\begin{itemize} 
+    \item \textbf{Analytická identifikácia} -- model sa odvodzuje priamo z fyzikálnych a chemických zákonov (zákony zachovania hmoty, energie, entalpické bilancie)~\cite{bakosova:book:2012}.
+    \item \textbf{Experimentálna identifikácia} -- model a jeho parametre sa určujú spracovaním nameraných vstupno-výstupných dát z reálneho procesu (napr. formou aktívneho experimentu so skokovými zmenami vstupnej veličiny).
+\end{itemize}
+
+Pri experimentálnej identifikácii z prechodových (skokových) charakteristík sa v ~\cite{bakosova:book:2012} v praxi využívajú najmä metódy založené na zostrojení \textbf{dotyčnice v inflexnom bode}~\cite{bakosova:book:2012}. Z tejto dotyčnice sa odčítajú časové parametre \(t_u\) (čas prieťahu) a \(t_n\) (čas nábehu), z ktorých sa následne určujú parametre prenosovej funkcie podľa \textbf{Strejcovej metódy}~\cite{bakosova:book:2012}. Kvalita a presnosť takto získaných modelov (napríklad porovnanie modelu 1. a 2. rádu) sa vyhodnocuje štatistickými kritériami, najčastejšie pomocou sumy štvorcov odchýlok (SSO) alebo strednej kvadratickej chyby (\(\text{RMSE}\)).
+
+\begin{table}[h]
+    \centering
+    \caption{Tabuľkové koeficienty Strejcovej metódy pre rády $n = 1$ až $10$}
+    \label{tab:strejc_table}
+    \begin{tabular}{ccccccccccc}
+        \toprule
+        $n$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ \\
+        \midrule
+        $T_u / T_n$ & $0{,}000$ & $0{,}104$ & $0{,}218$ & $0{,}319$ & $0{,}410$ & $0{,}493$ & $0{,}570$ & $0{,}642$ & $0{,}709$ & $0{,}773$ \\
+        $T / T_n$   & $1{,}000$ & $0{,}368$ & $0{,}271$ & $0{,}224$ & $0{,}195$ & $0{,}175$ & $0{,}160$ & $0{,}148$ & $0{,}138$ & $0{,}130$ \\
+        \bottomrule
+    \end{tabular}
+
+\end{table}
+\section{Riadenie}
+\label{sec:riadenie}
+
+\subsection{Uzavretý regulačný obvod (URO)}
+Uzavretý regulačný obvod (URO) je súbor technických prostriedkov zabezpečujúcich automatickú činnosť procesu na princípe zápornej spätnej väzby, kde sa skutočný stav riadenej veličiny vracia na vstup systému~\cite{bakosova:book:2012}. Všeobecná bloková schéma URO pozostáva zo štyroch základných prvkov:
+\begin{itemize}
+    \item \textbf{Riadený systém (\(G_P(s)\))} -- samotný proces, ktorého výstup \(y\) ovplyvňujeme akčnou veličinou \(u\) a na ktorý pôsobia poruchy \(r\).
+    \item \textbf{Merací člen (\(G_m(s)\))} -- sníma skutočnú hodnotu \(y\) a prevádza ju na meraný signál \(y_m\).
+    \item \textbf{Regulátor (\(G_R(s)\))} -- vyhodnocuje regulačnú odchýlku \(e = w - y_m\) (rozdiel medzi žiadanou hodnotou \(w\) a meranou hodnotou \(y_m\)) a generuje akčnú veličinu \(u\).
+    \item \textbf{Akčný člen (\(G_A(s)\))} -- realizuje zásah regulátora priamo na procese (napr. zmena výkonu ohrievača).
+\end{itemize}
+
+Po zahrnutí akčného a meracieho člena do prenosu systému \(G(s) = G_P(s)G_A(s)G_m(s)\) možno pomocou algebry prenosov vyjadriť Laplaceov obraz výstupu URO vzťahom~\cite{bakosova:book:2012}:
+\begin{equation}
+    Y(s) = \frac{G_{pr}(s)}{1 + G(s)G_R(s)} R(s) + \frac{G(s)G_R(s)}{1 + G(s)G_R(s)} W(s)
+    \label{eq:uro_vystup}
+\end{equation}
+kde \(G_{pr}(s)\) je prenos poruchy. Odtiaľ priamo vyplývajú prenos riadenia \(G_{yw}(s)\) (pre \(R(s)=0\)) a prenos poruchy \(G_{yr}(s)\) (pre \(W(s)=0\))~\cite{bakosova:book:2012}:
+\begin{equation}
+    G_{yw}(s) = \frac{G(s)G_R(s)}{1 + G(s)G_R(s)}, \qquad G_{yr}(s) = \frac{G_{pr}(s)}{1 + G(s)G_R(s)}
+    \label{eq:uro_prenosy}
+\end{equation}
+Spoločný menovateľ definuje charakteristickú rovnicu \(1 + G(s)G_R(s) = 0\), ktorej korene určujú stabilitu celého obvodu (pre stabilný systém musia mať všetky korene zápornú reálnu časť)~\cite{bakosova:book:2012}. Úlohou URO je zabezpečiť \textit{reguláciu} (potlačenie porúch) a \textit{sledovanie} (rýchla a presná reakcia na zmenu žiadanej veličiny \(w\))~\cite{bakosova:book:2012}.
+
+\subsection{PID regulátory a ich syntéza}
+V priemyselnej praxi sú najrozšírenejšie lineárne PID regulátory a ich modifikácie (najmä PI regulátory pre tepelné sústavy)~\cite{bakosova:book:2012}. Ideálny prenos PI regulátora v paralelnom (štandardnom) tvare bez interakcie je daný vzťahom~\cite{bakosova:book:2012}:
+\begin{equation}
+    C(s) = K_p \left(1 + \frac{1}{T_i s}\right)
+    \label{eq:pi_regulator}
+\end{equation}
+kde \(K_p\) je proporcionálne zosilnenie, \(T_i\) je integračná časová konštanta a integračné zosilnenie je definované ako \(K_i = K_p / T_i\). Integračná zložka zabezpečuje automatické odstránenie trvalej regulačnej odchýlky~\cite{bakosova:book:2012}. Keďže reálne akčné členy majú technologické obmedzenia (napr. výkon ohrievača v rozsahu \(0\text{--}100~\%\)), pri syntéze je nevyhnutné implementovať ochranu proti saturácii integračnej zložky (\textit{anti-windup}, napr. metódou spätného prepočtu \textit{back-calculation}).
+
+Medzi najpoužívanejšie metódy syntézy (nastavovania parametrov) PI regulátorov na základe identifikovaného modelu patria~\cite{bakosova:book:2012}:
+\begin{itemize}
+    \item \textbf{Zieglerove--Nicholsove metódy} -- experimentálne pravidlá vychádzajúce buď z parametrov prechodovej charakteristiky, alebo z kritického zosilnenia \(K_u\) a periódy kritických kmitov \(P_u\)~\cite{bakosova:book:2012}.
+    \item \textbf{Strejcova metóda} -- navrhuje parametre regulátora na základe identifikovaného modelu sústavy na dosiahnutie požadovanej kvality regulácie alebo fázovej rezervy (napr. \(\text{PM} = 60^\circ\))~\cite{bakosova:book:2012}.
+    \item \textbf{Analytické metódy (napr. SIMC)} -- metódy založené na požadovanej dynamike uzavretého obvodu, ktoré poskytujú dobrý kompromis medzi rýchlosťou odozvy a robustnosťou.
+\end{itemize}
+
+\subsubsection{Zieglerove--Nicholsove metódy}
+Zieglerove--Nicholsove metódy patria medzi najznámejšie experimentálne metódy nastavovania parametrov PID regulátorov~\cite{bakosova:book:2012}. Vychádzajú buď z metódy trvalých kmitov (na základe kritického zosilnenia \(K_u\) a periódy kmitov \(P_u\) na hranici stability), alebo zo spracovania nameranej prechodovej charakteristiky systému~\cite{bakosova:book:2012}. V prípade aproximácie sústavy modelom prvého rádu s dopravným oneskorením (FOPDT) sa parametre regulátora určujú priamo zo vzťahov v tabuľke~\ref{tab:zn_table}. Výsledné nastavenie býva pomerne agresívne, čo zabezpečuje rýchlu reakciu na poruchy, no často za cenu väčšieho prekmitu.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Ziegler--Nicholsova tabuľka nastavení regulátorov pre model $G(s) = \frac{K}{Ts+1}e^{-T_d s}$ (vyjadrené pomocou $K_p$, $T_i$ a $K_i$)}
+    \label{tab:zn_table}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Typ regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i = \dfrac{K_p}{T_i}}$ \\[4pt]
+        \midrule
+        P   & $\dfrac{T}{K \cdot T_d}$ & $\infty$ & $0$ \\[10pt]
+        PI  & $0{,}9 \cdot \dfrac{T}{K \cdot T_d}$ & $3{,}33 \cdot T_d$ & $0{,}27 \cdot \dfrac{T}{K \cdot T_d^2}$ \\[10pt]
+        PID & $1{,}2 \cdot \dfrac{T}{K \cdot T_d}$ & $2 \cdot T_d$ & $0{,}6 \cdot \dfrac{T}{K \cdot T_d^2}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Strejcova metóda}
+Strejcova metóda je experimentálna metóda určená na identifikáciu parametrov riadeného procesu z prechodovej charakteristiky a následné nastavenie regulátorov~\cite{bakosova:book:2012}. Pri návrhu PI regulátora pre model prvého rádu s dopravným oneskorením \(G(s) = \frac{Z_f}{T_f s + 1} e^{-D_f s}\) sa často využíva princíp kompenzácie dominantného pólu sústavy voľbou integračnej časovej konštanty \(T_i = T_f\). Proporcionálne zosilnenie \(K_p\) sa potom určí tak, aby bola dodržaná požadovaná fázová rezerva (napr. \(\text{PM}_{\text{req}} = 60^\circ\)), čo zabezpečuje dobrú stabilitu a menší prekmit v porovnaní so Ziegler--Nicholsovým nastavením. Príslušné vzťahy sú uvedené v tabuľke~\ref{tab:strejc_syntez_table}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Strejcov návrh PI regulátora s kompenzáciou pólu ($\text{PM}_{\text{req}} = 60^\circ$) pre FOPDT ekvivalent $G(s) = \frac{Z_f}{T_f s + 1} e^{-D_f s}$}
+    \label{tab:strejc_syntez_table}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Typ regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i = \dfrac{K_p}{T_i}}$ \\[4pt]
+        \midrule
+        PI ($\text{PM} = 60^\circ$) & $\dfrac{\pi}{6} \cdot \dfrac{T_f}{Z_f D_f}$ & $T_f$ & $\dfrac{\pi}{6} \cdot \dfrac{1}{Z_f D_f}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{SIMC metóda}
+Metóda SIMC (\textit{Simple Internal Model Control}) je jednoduchá analytická metóda syntézy založená na modeli vnútorného riadenia, ktorá podobne ako analytické metódy opísané v ~\cite{SKOGESTAD2003291} vychádza zo znalosti prenosovej funkcie sústavy. Jediným ladiacim parametrom je požadovaná časová konštanta uzavretého regulačného obvodu \(\tau_c\), ktorou možno plynulo regulovať kompromis medzi rýchlosťou odozvy a robustnosťou (odolnosťou voči neistotám modelu). Odporúčaná voľba \(\tau_c = T_d\) vedie k vyváženej dynamike s minimálnym prekmitom, pričom vzťahy na výpočet parametrov sú zhrnuté v tabuľke~\ref{tab:simc_syntez_table}.
+\begin{table}[htbp]
+    \centering
+    \caption{SIMC návrh PI regulátora pre model prvého rádu s dopravným oneskorením $G(s) = \frac{K}{Ts + 1} e^{-T_d s}$ (vyjadrené pomocou $K_p$, $T_i$ a $K_i$)}
+    \label{tab:simc_syntez_table}
+    \begin{tabular}{lccc}
+        \toprule
+        \textbf{Typ regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{K_i = \dfrac{K_p}{T_i}}$ \\[4pt]
+        \midrule
+        PI ($\tau_c$ všeobecne) & $\dfrac{T}{K(\tau_c + T_d)}$ & $\min\!\left(T,\; 4(\tau_c + T_d)\right)$ & $\dfrac{K_p}{T_i}$ \\[10pt]
+        PI (pre $\tau_c = T_d$) & $\dfrac{T}{2 K T_d}$ & $\min\!\left(T,\; 8 T_d\right)$ & $\dfrac{T}{2 K T_d \cdot \min(T,\; 8 T_d)}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Kritériá kvality regulácie}
+Na objektívne porovnanie rôznych regulátorov a posúdenie stability uzavretého obvodu sa využívajú časové, integrálne a frekvenčné kritériá~\cite{bakosova:book:2012}:
+\begin{itemize}
+    \item \textbf{Časové ukazovatele} -- maximálne preregulovanie (prekmit) a čas regulácie (ustálenia) po skokovej zmene žiadanej veličiny~\cite{bakosova:book:2012}.
+    \item \textbf{Integrálne kritériá} -- integrál absolútnej odchýlky \(\text{IAE} = \int_0^\infty |e(t)|\,\mathrm{d}t\) a integrál štvorca odchýlky \(\text{ISE} = \int_0^\infty e^2(t)\,\mathrm{d}t\), ktoré sumárne hodnotia presnosť sledovania referenčného profilu.
+    \item \textbf{Rezervy stability} -- fázová rezerva (PM) a zosilňovacia rezerva (GM), ktoré udávajú odolnosť uzavretého obvodu voči zmenám parametrov modelu a nepresnostiam.
+\end{itemize}
+
+\begin{comment}
+\chapter{Teoretická časť}
 \section{Opis a charakteristika systému} 
 Systém je možné charakterizovať stavovým opisom, prenosovou funkciou alebo frekvenčnou charakteristikou. V tejto práci sa využíva prenosová funkcia, ktorá je vhodná pre lineárne systémy. Prenosová funkcia je definovaná ako pomer Laplaceovej transformácie výstupnej veličiny a Laplaceovej transformácie vstupnej veličiny pri nulových začiatočných podmienkach. Lineárny dynamický systém možno okrem prenosovej funkcie opísať aj ďalšími spôsobmi:
 ~\cite{paulen:book:2026}
@@ -27,7 +178,7 @@ Lineárny časovo invariantný systém je opísaný rovnicami:
     \label{eq:vystupna_rovnica}
 \end{equation}
 Výhodou stavového opisu je možnosť popisu systémov s viacerými vstupmi a výstupmi (MIMO) a prístup k vnútorným veličinám systému.
-\end{comment}
+
 \subsection{Opis systému prenosovou funkciou}
 Prenosová funkcia vyjadruje vzťah medzi vstupom a výstupom v komplexnej oblasti a je definovaná pri nulových začiatočných podmienkach:
 \begin{itemize}
@@ -69,7 +220,7 @@ Pre systém prvého r\'adu z predchádzajúceho príkladu má rovnica tvar:
     \label{eq:dif_prvy_rad}
 \end{equation}
 Aplikovaním Laplaceovej transformácie na túto rovnicu pri nulových začiatočných podmienkach získame prenosovú funkciu podľa rovnice~(\ref{eq:prvy_rad}).
-\end{comment}
+
 ~\cite{bakosova:book:2003}
 \section{URO}
 Uzavretý regulačný obvod (URO) je súbor technických prostriedkov, ktorý slúži na to, aby vybraný proces pracoval uspokojivo v automatickom režime~\cite{bakosova:book:2012}. Jeho základom je princíp zápornej spätnej väzby, kde sa informácia o skutočnom stave riadenej veličiny vracia späť na vstup systému~\cite{bakosova:book:2012}. Všeobecná bloková schéma URO pozostáva zo štyroch základných súčastí: regulátora, akčného člena, riadeného systému a meracieho člena~\cite{bakosova:book:2012}:
@@ -180,7 +331,7 @@ $\Delta t_1, \Delta t_2$ → krajné teplotné rozdiely na koncoch výmenníka (
 $\alpha_1, \alpha_2$ → koeficient prestupu tepla prúdením vnútri a vonku trubky ($\mathrm{W\cdot m^{-2}\cdot K^{-1}}$) \\
 $d_1, d_2$ → vnútorný a vonkajší priemer trubky ($\mathrm{m}$) \\
 $\lambda_w$ → tepelná vodivosť materiálu steny trubky ($\mathrm{W\cdot m^{-1}\cdot K^{-1}}$) \\
-\end{comment}
+
 ~\cite{bakosova:book:2012}
 \subsection{Matematický model}
 
@@ -221,7 +372,7 @@ $K$ $\rightarrow$ matica Kalmanovho zosilnenia (pre odhad šumu) \\
 $\dot{m}_h, \dot{m}_s$ $\rightarrow$ hmotnostný tok teplej a studenej tekutiny ($\frac{\mathrm{kg}}{\mathrm{s}}$) \\
 $t_{h1}$ $\rightarrow$ vstupná teplota teplej tekutiny ($^\circ\mathrm{C}$) \\
 $t_{h2}, t_{s2}$ $\rightarrow$ výstupná teplota teplej a studenej tekutiny ($^\circ\mathrm{C}$)
-\end{comment}
+
 \subsection{Spôsoby posúdenia kvality matematických modelov:}
 \begin{itemize}
     \item \textbf{RMSE} (Root Mean Square Error, niekedy aj RMSD) je metrika, ktorá meria, ako ďaleko sú predpovede modelu (alebo odhady) od skutočných hodnôt – je to druhá odmocnina z priemeru druhých mocnín chýb:
@@ -387,3 +538,4 @@ $\Delta$ → šírka polovičného pásma tolerancie  \\
     \item \textbf{Vzťah k preregulovaniu:} snaha príliš skrátiť čas regulácie zvýšením zosilnenia regulátora často vedie k rozkmitaniu systému, čo v konečnom dôsledku môže $t_{\text{reg}}$ opäť predĺžiť, lebo výstup opakovane opúšťa tolerančné pásmo.
 \end{itemize}
 
+\end{comment}

@@ -1,51 +1,24 @@
 \chapter{Úvod}
 \label{ch:intro}
-Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
-Samotné riadenie uvažujem pri laboratórnych podmienkach:
+Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou, pričom ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. Táto práca je zameraná na oboznámenie sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, experimentálnu identifikáciu jeho dynamiky a návrh regulačného obvodu v prostredí MATLAB/Simulink.
+
+Samotné riadenie a experimentálne merania sa uskutočňujú pri definovaných laboratórnych podmienkach:
 \begin{itemize}
-    \item izobarické podmienky
-    \item ustálený stav
-    \item teplota prostredia: 20°C
-    \item tlak vzduchu: 101 325 Pa
-    \item teplota voda na vstupe: %(na základe HT36X_final.mat)
+    \item izobarické podmienky,
+    \item ustálený počiatočný stav,
+    \item teplota prostredia: $20~^\circ\text{C}$,
+    \item tlak vzduchu: $101\,325~\text{Pa}$,
+    \item teplota vody na vstupe: %(na základe HT36X_final.mat)
 \end{itemize}
 
 \section{Motivácia}
-Prácu s výmenníkom tepla som si zvolil preto, aby som využil a aplikoval nadobudnuté vedomosti rôznych predmetov počas štúdia. Projekt poskytuje veľký priestor na kreativitu v oblasti jednoduchého SISO riadenia systémov. Aplikujem poznatky z matematického modelovania systémov. Vyberiem si jednu z metód opisu systému - diferenciálnych rovníc, prenosovej charakteristiky a statového opisu. Pre zvolenú opisnú metódu uvediem dôvod výber a kritéria voľby. Analogický prístup uplatním pri výbere metódy syntézy regulátora. 
+Výmenníky tepla predstavujú kľúčovú súčasť chemického, energetického a potravinárskeho priemyslu, kde ich efektívne riadenie priamo ovplyvňuje energetickú náročnosť, bezpečnosť prevádzky a kvalitu výsledného produktu. Práca prepája teoretické poznatky z matematického modelovania, identifikácie systémov, optimalizácie a automatického riadenia s reálnym technologickým zariadením.
 
-Silné stránky projektu je flexibilita zadania. Projekt je variabilný pre rôzne scenáre cieľov riadenia. Implementačné možnosti projektu začínajú od jednochuchých SISO PI reuglátorov až po mnohorozmerované riadenie. Projekt umožňuje aj prácu na zložitých systémoch riadenia ako sú Model Predictive Controller alebo robustné riadenie.  
-Ďalšou výhodou systému je interdisciplinarita problémov, ktorým sa výmenník tepla zaoberá. Práca s výmenníkom kvalitne precvičuje vedomosti z riadenia procesov, optimalizácie, chemického inžinierstva a energetiky.
-Neodmysliteľnou výhodou je prístup k materiálom projektu zo strany Armfield ako je napr. manuál (viď. ~\cite{kaluz:manual:2026})  
+Výber laboratórneho rúrkového výmenníka HT36X umožňuje komplexný pohľad na návrh regulačného systému – od základného jednorozmerného (SISO) riadenia pomocou klasických PI regulátorov až po perspektívu pokročilých stratégií, ako sú prediktívne (MPC) alebo robustné riadenie. Pre opis dynamiky sústavy sa volí experimentálna identifikácia na základe prechodových charakteristík v podobe prenosovej funkcie s dopravným oneskorením. Táto metodológia je vhodná pre praktické inžinierske aplikácie, keďže nevyžaduje podrobnú znalosť všetkých fyzikálno-chemických parametrov zariadenia, umožňuje potlačiť vplyv meracieho šumu a poskytuje priamy základ pre analytické i empirické metódy syntézy regulátorov.
 
-Slabé stránky projektu je časová náročnosť, ktorá vyžaduje prácu v laboratóriu aj mimo laboratória. Ďalej prácu sťažujú prevádzkové odlišnosti reálneho systému od manuálu a množstvo každodenných prevádzkových starostí.   
-
-Napriek výhradam neľutujem voľbu výmenníka tepla HT36X pre moju semestrálnu a bakalársku prácu.
+Čitateľ v tejto práci získa ucelený prehľad o tom, ako postupovať pri praktickom zavádzaní riadenia na reálnom tepelnom procese – od konštrukčného oboznámenia sa so zariadením a jeho obmedzeniami, cez spracovanie experimentálnych dát a validáciu matematického modelu, až po návrh, simuláciu a vyhodnotenie kvality regulačných algoritmov v uzavretom obvode s ochranou proti saturácii akčného zásahu.
 
 \section{Definovanie cieľa riadenia}
-Základom riadenia procesov je na začiatku práce zvoliť očakávaný cieľ, ktorý chcem prácou dosiahnuť. Pred návrhom regulátora musím poznať spôsob fungovania výmenníka tepla, jeho vstupné a výstupné veličiny, ako aj technologické obmedzenia akčných členov.
-Cieľom môjho projektu je syntéza kvalitného PI regulátora pre výmenníka tepla pri zvolených kritériach kvality. Moje kritéria kvality PI regulátora sú maximálne prereuglovanie a čas reuglácie. 
+Základom úspešného návrhu regulačného obvodu je jasné stanovenie cieľa riadenia, určenie vstupných, výstupných a poruchových veličín, ako aj rešpektovanie technologických obmedzení akčných členov. Cieľom tejto práce je syntéza a overenie kvalitného PI regulátora pre tepelný výmenník, ktorý dokáže dosiahnuť a udržať požadovanú teplotu vystupujúceho chladeného média pri pôsobení porúch a súčasne spĺňať zvolené kritériá kvality regulácie, predovšetkým maximálne preregulovanie a čas regulácie.
 
-V nasledujúcich pododsekoch uvediem základnú charakteristiku riadenia. 
-\subsection{Riadiaca veličina}
-Vstupnú veličinu, ktorú som si zvolil ako riadiacu je: 
-\begin{itemize}
-    \item \texttt{Power heater}
-\end{itemize}
-Výkon výhrevného telesa som zvolil ako intuitívny spôsob ovplyvňovania tepelnej bilancie systému pri konštantnom nastavení čerpadla a chladiaceho ventilu. Hodnota výkonu je celočíselná (\textit{integer}) v rozsahu od $0$ do $100\,\%$. Zmena výkonu výhrevného telesa ovplyvňuje teplotu studenej vody na výstupe z výmenníka tepla, preto sme ako riadenú veličinu zvolili práve túto výstupnú teplotu.
-
-\subsection{Riadená veličina}
-Výstupnú veličinu, ktorú som si zvolil ako riadenú, ktorú riadim, a pre ktorú syntetizujem PI regulátor je: 
-\begin{itemize}
-    \item \texttt{Cold outlet}
-\end{itemize}
-Teplota výstupnej studenej vody je udávaná v $^\circ\text{C}$.
-
-\subsection{Poruchové veličiny}
-Semestrálna práca berie do úvahy aj poruchové veličiny, ktoré sú príčinou nedokonalostí riadenia systému 
-\begin{itemize}
-    \item teplota studenej vody na vstupe,
-    \item teplota prostredia.
-\end{itemize}
-
-\subsection{Cieľ riadenia}
-Výsledný cieľ je dosiahnutie a udržanie požadovanej teploty studenej vody na výstupe \texttt{cold outlet} pri pôsobení porúch a rešpektovaní obmedzení akčného zásahu ($0\text{--}100\,\%$).
+Ako riadiaca veličina je pri konštantnom nastavení otáčok čerpadla a otvorenia chladiaceho ventilu zvolený výkon elektrického ohrievača, ktorý predstavuje priamy a intuitívny spôsob ovplyvňovania tepelnej bilancie systému. Hodnota výkonu je obmedzená na celočíselný rozsah od $0$ do $100\,\%$. Riadenou veličinou je teplota vypúšťaného chladného média (udávaná v~$^\circ\text{C}$), ktorá priamo reaguje na zmeny výkonu ohrievača. Pri riadení sa uvažuje aj s pôsobením poruchových veličín, ktorými sú zmeny teploty chladného média na vstupe do výmenníka a kolísanie teploty okolitého prostredia.

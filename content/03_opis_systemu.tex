@@ -5,16 +5,16 @@ Vykreslil som 8 skokových zmien vstupnej veličiny \texttt{power heater} a zazn
 
 Riadenie tepelných procesov patrí medzi základné úlohy chemického inžinierstva a procesnej automatizácie~\cite{bakosova:book:2003}. Výmenníky tepla umožňujú nepriamy prenos tepelnej energie medzi dvoma prúdmi kvapalín oddelenými pevnou stenou a ich dynamické správanie je silne ovplyvnené prietokmi, smerom prúdenia i zmenami teplôt na vstupe. V tejto práci sa venujeme oboznámeniu sa s laboratórnym rúrkovým výmenníkom tepla Armfield HT36X v kombinácii so servisnou jednotkou HT30XA, identifikácii jeho dynamiky a návrhu regulačného obvodu v prostredí MATLAB/Simulink.
 
-\section{Oboznámenie sa s výmenníkom tepla HT36X}   ~\cite{kaluz:manual:2026}
+\section{Oboznámenie sa s výmenníkom tepla HT36X} 
 \label{ch:ht36x}
 
-Laboratórny systém tvorí základná servisná jednotka \textbf{HT30XA} a vymeniteľný modul rozšíreného výmenníka tepla typu rúrka v rúrke \textbf{HT36X}. Servisná jednotka zabezpečuje napájanie, meranie a riadenie dvoch kvapalinových okruhov (horúcej a studenej vody) a komunikuje s počítačom cez port COM4.
+Laboratórny systém tvorí základná servisná jednotka \textbf{HT30XA}  ~\cite{kaluz:manual:2026} a vymeniteľný modul rozšíreného výmenníka tepla typu rúrka v rúrke \textbf{HT36X}. Servisná jednotka zabezpečuje napájanie, meranie a riadenie dvoch kvapalinových okruhov (horúcej a studenej vody) a komunikuje s počítačom cez port COM4.
 Fyzické prepojenie servisnej jednotky HT30XA s výmenníkom HT36X je znázornené na obr.~\ref{fig:ht36x}
 aj s možnosťami nastavenia dĺžky chladiaceho okruhu pomocou ventilov.
 
 \begin{figure}[htbp]
 	\centering
-	\includegraphics[width=15cm]{images/vymennik_rurka_v_rurke_protiprud.png}
+	\includegraphics[height=6cm, width=11cm]{images/vymennik_rurka_v_rurke_protiprud.png}
 	\caption{Schéma toku vody v protiprúdovom výmenníku tepla typu rúrka v rúrke}
 	\label{fig:protiprud}
 \end{figure}
