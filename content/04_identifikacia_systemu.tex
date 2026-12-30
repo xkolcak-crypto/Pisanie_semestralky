@@ -1,139 +1,118 @@
 \chapter{Identifikácia systému}
+\label{chap:identifikacia_systemu}
 
-\section{Skokové zmeny}
-\subsection{Blok Step}
-Blok \texttt{Step}, je základný Simulinkový blok, ktorý umožňuje nastaviť skokovú zmenu vstupnej veličiny. V simulácii som nastavil 8 skokových zmien vstupnej veličiny \texttt{power heater} v pravidelných 1200\,s intervaloch.
+\section{Experimentálne meranie a skokové zmeny}
+Na získanie dynamického modelu tepelného výmenníka HT36X bol v prostredí MATLAB/Simulink zrealizovaný aktívny identifikačný experiment, ktorého namerané dáta sú uložené v súbore \texttt{HT36X\_final.mat}. Po počiatočnom ustálení procesu v pracovnom bode pri výkone ohrievača $40\,\%$ ($0\text{--}600\,\text{s}$) bolo aplikovaných celkovo 8 skokových zmien vstupnej veličiny (výkonu ohrievača) s amplitúdou $\pm 20\,\%$ v pravidelných časových intervaloch $1200\,\text{s}$ podľa profilu $40 \to 60 \to 80 \to 100 \to 80 \to 60 \to 40 \to 20 \to 40\,\%$. Súčasne bola zaznamenávaná odozva riadenej výstupnej teploty chladného média.
 
-\begin{tikzpicture}[scale=0.6, transform shape]
-    \node[draw, thick, fill=white, minimum size=1cm, outer sep=0pt] (step) at (0,0) {};
-    \draw[thick] (-0.3,-0.2) -- (0,-0.2) -- (0,0.2) -- (0.3,0.2);
-    \draw[thick] (0.6,0) -- (0.75,0.08) -- (0.75,-0.08) -- cycle;
-\end{tikzpicture}
+Priebeh jednotlivých skokových zmien akčného zásahu spolu s nameranou časovou odozvou výstupnej teploty systému je znázornený na obr.~\ref{fig:stepy_odozva}. Z priebehu možno pozorovať, že zmena výkonu ohrievača vyvoláva aperiodickú odozvu výstupnej teploty s viditeľným dopravným oneskorením a tepelnou zotrvačnosťou. Zvolený interval $1200\,\text{s}$ je dostatočný na ustálenie výstupnej veličiny pri takmer všetkých skokoch, pričom v rámci prípadných budúcich experimentov možno tento časový úsek skrátiť s cieľom zefektívniť dĺžku merania. Zároveň je zrejmé, že rovnaká veľkosť skoku vstupu ($\pm 20\,\%$) vyvoláva v rôznych pracovných oblastiach odlišne veľké zmeny ustálenej výstupnej teploty, čo poukazuje na nelineárny charakter tepelného výmenníka.
 
-\subsection{Vektory a grafické znázornenie skokových zmien}
-Simulácia a namerané dáta v súbore \texttt{HT36X\_final.mat} nezodpovedali jednej skokovej zmene, ale vektoru skokových zmien \texttt{heater} v časovom vektore \texttt{t\_heater}. Pre jednotlivé vektory platí:
-\begin{align}
-\mathbf{t\_heater} &= [\,0,\; 600,\; 600,\; 1800,\; 1800,\; 3000,\; 3000,\; 4200,\; 4200, \notag \\
-&\quad 5400,\; 5400,\; 6600,\; 6600,\; 7800,\; 7800,\; 9000,\; 9000,\; 10200\,] \\
-    \mathbf{heater}    &= [\,40,\; 40,\; 60,\; 60,\; 80,\; 80,\; 100,\; 100,\; 80,\; 80,\; 60,\; 60,\; 40,\; 40,\; 20,\; 20,\; 40,\; 40\,]
-\end{align}
-Hodnoty sa vo vektoroch opakujú dvakrát nie náhodou. Na základe zistení táto redundancia zabraňuje nežiaducej interpolácii hodnôt v čase vznikom rampovej funkcie.
-Každá skoková zmena má vlastný subplot. Skokové zmeny začínajú vždy v 0\,s a následne smerujú k svojmu ustálenému stavu. Čas ustálenia som zvolil na 1200 sekúnd. Je to viac času, než je potrebné. V rámci ďalšieho výskumu je vhodné zvážiť kratší čas ustaľovania v mene efektivity času práce. 
-
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=1.1\textwidth]{images/stepy.pdf}
-    \caption{Skokové zmeny vstupnej veličiny \texttt{power heater} v pravidelných 1200\,s intervaloch.}
-    \label{fig:stepy}
+    % Nahradiť obrázkom zobrazujúcim časový priebeh skokových zmien vstupu a odozvy výstupu systému
+    \includegraphics[width=1\textwidth]{images/stepy.pdf}
+    \caption{Časový priebeh ôsmich skokových zmien výkonu ohrievača a zodpovedajúcej odozvy výstupnej teploty chladného média.}
+    \label{fig:stepy_odozva}
 \end{figure}
-\section{Normalizácia}
-Z obr.~\ref{fig:stepy} vidíme jednotlivé skokové zmeny. Keď výslednú teplotu na osi $y$ (\texttt{cold outlet}) dáme do absolútnej hodnoty a $y(0)$ položíme rovné $0$, získame:
 
-Na obr.~\ref{fig:prechodove_char} môžeme vidieť približne rovnakú odozvu medzi dvojicami rastu a poklesu vstupného signálu. Príkladom je dvojica skokov 80 $\to$ 100\,\% (žltá) a 100 $\to$ 80\,\% (fialová). \\
-Skokové zmeny smerujúce k najvyššiemu výkonu ohrevu \texttt{heater} a od neho majú najnižšiu odozvu na výstupnej teplote \texttt{cold\_outlet}.
-Naopak, najvyššiu zmenu teploty \texttt{cold\_outlet}, a teda najväčšie statické zosilnenie, majú skoky 40 $\to$ 60\,\% (modrá) a 60 $\to$ 40\,\% (svetlomodrá). \\
+\section{Normalizácia prechodových charakteristík}
+Z časového priebehu na obr.~\ref{fig:stepy_odozva} bolo vyčlenených všetkých 8 prechodových charakteristík, pričom každá bola posunutá do spoločného začiatku v čase $\tau = 0\,\text{s}$ a normalizovaná na jednotkový skok vstupu vzťahom $h_k(\tau) = \bigl(y_k(\tau) - y_k(0)\bigr) / \Delta u_k$. Výsledné normalizované prechodové charakteristiky sú zobrazené na obr.~\ref{fig:prechodove_char}.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=1\textwidth]{images/prechodove_charakteristiky.pdf}
-    \caption{Normalizované prechodové charakteristiky jednotlivých skokových zmien \texttt{power heater} v čase 0\,s od bodu $[0, 0]$.}
+    \caption{Normalizované prechodové charakteristiky jednotlivých skokových zmien výkonu ohrievača a ich spoločná priemerná charakteristika (čierna krivka).}
     \label{fig:prechodove_char}
 \end{figure}
-Ďalej pokračujem od prechodových charakteristík smerom k modelovaniu systému. 
-Prechodové charakteristiky som aproximoval do 1 spoločnej prechodovej charakteristiky, ktorá je na obr.~\ref{fig:prechodove_char} znázornená čiernou krivkou. Ostatné prechodové charakteristiky zanedbám. Vzniká tak odchýlka budúceho modelu systému od reality, čo sa prejaví už v nasledujúcej kapitole.
+
+Na obr.~\ref{fig:prechodove_char} je zrejmé, že dvojice skokov smerom nahor a nadol v rovnakej pracovnej oblasti vykazujú veľmi podobný dynamický priebeh aj ustálenú hodnotu (napríklad dvojica skokov $80 \to 100\,\%$ a $100 \to 80\,\%$). Napriek tomu sa jednotlivé krivky výrazne líšia svojou ustálenou hodnotou, teda lokálnym statickým zosilnením. Najnižšiu zmenu výstupnej teploty (najmenšie zosilnenie) vykazujú skokové zmeny v hornej oblasti výkonu ohrievača ($80\text{--}100\,\%$), čo súvisí s rastúcimi tepelnými stratami do okolia pri vyšších teplotách. Naopak, najväčšie statické zosilnenie dosahuje systém v strednej pracovnej oblasti pri skokoch $40 \to 60\,\%$ a $60 \to 40\,\%$.
+
+Pre účely návrhu lineárneho regulátora bolo všetkých osem normalizovaných kriviek spriemerovaných do jednej spoločnej prechodovej charakteristiky, znázornenej na obr.~\ref{fig:prechodove_char} hrubou čiernou krivkou. Takáto linearizácia v celom pracovnom rozsahu nevyhnutne zanedbáva lokálnu nelinearitu zariadenia, čo sa prejaví nenulovou odchýlkou lineárneho modelu od reálnych dát v okrajových pracovných bodoch.
 
 \section{Aplikovanie identifikačných metód}
-Matematický model systému určím na základe rôznych paramertov systému a na základe rôzneho opisu systému. ~\cite{bakosova:book:2003}
+Matematický model výmenníka tepla bol identifikovaný zo spoločnej prechodovej charakteristiky (obr.~\ref{fig:prechodove_char}) v tvare prenosovej funkcie~\eqref{eq:prenosova_funkcia_strejc} zadefinovanej v teoretickej časti~\cite{bakosova:book:2012}. Keďže nameraná priemerná charakteristika obsahuje zvyškový merací šum a priebeh jej počiatočného nábehu neposkytuje jednoznačný vizuálny obraz o presnom ráde sústavy, boli zostavené dva konkurenčné modely -- model 1.~rádu a model 2.~rádu. Ich presnosť bola následne porovnaná na základe štatistických ukazovateľov kvality a presnejší model bol zvolený pre syntézu regulátora.
 
-V mojej práci budem opisovať matematický model \textbf{prenosom systému}, kde \texttt{n} je rád systému, \texttt{Z} zosilnenie systému, \texttt{T} časová konštanta, \texttt{D} časové oneskorenie \\
-\begin{equation}
-G(s) = \frac{Z}{(T s + 1)^n} e^{-D s}
-\end{equation}
-Na základe spoločnej prechodovej charakteristiky (označenej čiernou v obr.~\ref{fig:prechodove_char}) neviem jednoznačne určiť, či funkcia je hladká. Následkom neznalosti kvantifikácie hladkosti čiernej prechodovej funkcie v obr.~\ref{fig:prechodove_char} neviem jednoznačne určiť rád systému.  
-Z tohto dôvodu budem predpokladať 2 rôzne rády systému. Vytvorím 2 rôzne matematické modely výmenníka tepla pre 1. a 2. rád systému, ktoré neskôr na základe kvalitatívnych ukazovateľov porovnám a pre ten lepší budem syntetizovať regulátor.
 \subsection{Matematický model 1. rádu}
-
-Identifikácia prebieha Strejcovou metódou cez určenie zosilnenia systému $Z$. Následne sa vypočíta $0{,}63$-násobok $Z$, pričom čas na osi $x$ získame zo vzťahu $y(T) = 0{,}63 \cdot Z$.
-
-Dosadením získaných premenných získam prenos systému pre 1. rád v tvare: 
+Pre aproximáciu systému modelom 1.~rádu ($n = 1$) bola použitá metóda $63{,}2\,\%$ v kombinácii s určením dopravného oneskorenia z dotyčnice v inflexnom bode (kapitola~\ref{chap:teoreticka_cast}). Z ustálenej hodnoty spoločnej normalizovanej prechodovej charakteristiky bolo určené statické zosilnenie $K = 0{,}1823~^\circ\text{C}/\%$. Dopravné oneskorenie $D = 24{,}23\,\text{s}$ bolo určené ako čas prieťahu $T_u$ z priesečníka dotyčnice v inflexnom bode s časovou osou (pre $n = 1$ je tabuľkový pomer $(T_u/T_n)_{\text{tab}} = 0$, preto platí $D = T_u$). Časová konštanta $T = 138{,}36\,\text{s}$ bola určená z času $t_{63}$, v ktorom normalizovaná odozva dosiahne hodnotu $(1 - e^{-1})\,K \approx 0{,}632\,K$, ako rozdiel $T = t_{63} - D$. Dosadením parametrov do~\eqref{eq:prenosova_funkcia_strejc} má prenosová funkcia modelu 1.~rádu tvar:
 \begin{equation}
-G(s) = \frac{0{,}1823}{(138{,}36 s + 1)^1} e^{-24{,}23\,s}
+    G_S; 1(s) = \frac{0{,}1823}{138{,}36\,s + 1}\,e^{-24{,}23\,s}
+    \label{eq:model_1_rad}
 \end{equation}
-%kde $Z$ je zosilnenie systému, $T$ je časová konštanta a $D$ je dopravné oneskorenie.
 
 \subsection{Matematický model 2. rádu}
+Model vyššieho rádu bol identifikovaný pomocou Strejcovej metódy (sekcia~\ref{sec:identifikacia}). Z dotyčnice zostrojenej v inflexnom bode spoločnej prechodovej charakteristiky boli odčítané čas prieťahu $T_u = 24{,}23\,\text{s}$ a čas nábehu $T_n = 149{,}82\,\text{s}$. Ich pomer nadobúda hodnotu:
 \begin{equation}
     \frac{T_u}{T_n} = 0{,}1617 \in \langle 0{,}104;\, 0{,}218)
     \label{eq:tu_tn_rad}
 \end{equation}
-Na základe tohto intervalu zo Strejcovej tabuľky (tabuľka~\ref{tab:strejc_table}) vyplýva, že ide o systém 2.~rádu ($n = 2$).
-Dosadením získaných premenných získam prenos systému pre 2. rád v tvare:
+Z tabuľky~\ref{tab:strejc_table} vyplýva, že tomuto intervalu prislúcha rád systému $n = 2$ s koeficientmi $(T_u / T_n)_{\text{tab}} = 0{,}104$ a $(T / T_n)_{\text{tab}} = 0{,}368$. Podľa vzťahov~\eqref{eq:strejc_casova_konstanta} a~\eqref{eq:strejc_oneskorenie} vychádza časová konštanta $T = 0{,}368 \cdot 149{,}82 = 55{,}13\,\text{s}$ a dopravné oneskorenie $D = 24{,}23 - 0{,}104 \cdot 149{,}82 = 8{,}65\,\text{s}$. Prenosová funkcia modelu 2.~rádu má tvar:
 \begin{equation}
-G(s) = \frac{0{,}1823}{(55{,}13 s + 1)^2} e^{-8{,}65\,s}
+    G_S; 2(s) = \frac{0{,}1823}{(55{,}13\,s + 1)^2}\,e^{-8{,}65\,s}
+    \label{eq:model_2_rad}
 \end{equation}
 
-\section{Vyhodnotenie najlepšieho modelu}
-Pre zvolený model 1. rádu určím jeho parametre metódou najmenších štvorcov, ktorej cieľom je minimalizovať sumu štvorcov odchýliek (SSO). Táto hodnota vyjadruje celkovú kvadratickú chybu, ktorou sa odozva modelu odlišuje od nameraných dát reálneho systému.
-Suma štvorcov odchýliek charakterizuje rozdiel medzi reálnym systémom a matematickým modelom. V obr.~\ref{fig:sso1} je SSO znázornená ružovou plochou. 
-Keďže hodnota SSO závisí od počtu meraní a je v druhých mocninách pôvodných jednotiek, ako doplnkové kritérium na vyhodnotenie a lepšiu interpretáciu presnosti modelu som zvolil ukazovateľ RMSE.
-Odchýlky medzi modelom a systémom charakterizovanou spoločnou prechodovou charakteristikou v obr.~\ref{fig:sso2} znázornim ako závislosť odchýlok od času.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/SSO 2 - stvorce odchylok model vs. system.pdf}
-    \caption{Štvorce odchýlok modelu voči systému} % UPRAV POPIS
-    \label{fig:sso2}
-\end{figure}
+\section{Vyhodnotenie a výber najlepšieho modelu}
+Presnosť oboch identifikovaných modelov bola overená simuláciou na celom experimentálnom profile skokových zmien ($600\text{--}10\,200\,\text{s}$) a vyhodnotená pomocou štatistických kritérií $\text{SSO}$ a $\text{RMSE}$ zadefinovaných vzťahom~\eqref{eq:kvalita_modelu}. Zatiaľ čo $\text{SSO}$ vyjadruje celkovú kumulovanú kvadratickú odchýlku a závisí od počtu vzoriek, $\text{RMSE}$ umožňuje priamu fyzikálnu interpretáciu priemernej chyby modelu v pôvodných jednotkách ($^\circ\text{C}$).
 
-V obr.~\ref{fig:sso3} je znázorená postupný nárast príspevkov SSO v čase (akumulácia chýb). Výslednu sumu chýb znázornim čiarkovane. Získavam tak hodnotu SSO.
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=0.7\textwidth]{images/SSO 3 - kumulativna SSO model vs. system.pdf}
-    \caption{Kumulatívna suma štvorcov odchýlok modelu voči systému} % UPRAV POPIS
-    \label{fig:sso3}
-\end{figure}
-
-\subsection{Výpočet RMSE ako druhý kvalitatívny ukazovateľ systému}
-Na základe vypočítanej SSO môžem prejsť k výpočtu RMSE. RMSE je pre jednotlivé skokové zmeny opísaná v tabuľke.
+\subsection{Porovnanie modelov na základe ukazovateľa RMSE}
+Výsledky vyhodnotenia chyby $\text{RMSE}$ pre jednotlivé skokové zmeny, ako aj celkové $\text{RMSE}$ a maximálna absolútna odchýlka za celý meraný úsek sú zhrnuté v tabuľke~\ref{tab:porovnanie_rmse}.
 
 \begin{table}[htbp]
     \centering
+    \caption{Porovnanie chýb $\text{RMSE}$ a maximálnej odchýlky modelov 1.~a 2.~rádu na celom experimentálnom profile.}
     \label{tab:porovnanie_rmse}
     \begin{tabular}{lcc}
-        \hline
+        \toprule
         \textbf{Skoková zmena} & \textbf{Model 1. rádu ($^\circ$C)} & \textbf{Model 2. rádu ($^\circ$C)} \\
-        \hline
-        Skok 1  (40 $\to$ 60)   & 1,196 & 1,093 \\
-        Skok 2  (60 $\to$ 80)   & 2,109 & 1,974 \\
-        Skok 3  (80 $\to$ 100)   & 0,888 & 0,760 \\
-        Skok 4  (100 $\to$ 80)   & 2,427 & 2,539 \\
-        Skok 5  (80 $\to$ 60)   & 1,655 & 1,790 \\
-        Skok 6  (60 $\to$ 40)   & 0,432 & 0,536 \\
-        Skok 7  (40 $\to$ 20)   & 0,473 & 0,622 \\
-        Skok 8  (20 $\to$ 40)   & 0,231 & 0,380 \\
-        \hline
-        \textbf{Celkové RMSE} & \textbf{1,403} & \textbf{1,420} \\
-        \textbf{Max. chyba}   & \textbf{3,131} & \textbf{3,144} \\
-        \hline
+        \midrule
+        Skok 1 ($40 \to 60\,\%$)   & $1{,}196$ & $1{,}093$ \\
+        Skok 2 ($60 \to 80\,\%$)   & $2{,}109$ & $1{,}974$ \\
+        Skok 3 ($80 \to 100\,\%$)  & $0{,}888$ & $0{,}760$ \\
+        Skok 4 ($100 \to 80\,\%$)  & $2{,}427$ & $2{,}539$ \\
+        Skok 5 ($80 \to 60\,\%$)   & $1{,}655$ & $1{,}790$ \\
+        Skok 6 ($60 \to 40\,\%$)   & $0{,}432$ & $0{,}536$ \\
+        Skok 7 ($40 \to 20\,\%$)   & $0{,}473$ & $0{,}622$ \\
+        Skok 8 ($20 \to 40\,\%$)   & $0{,}231$ & $0{,}380$ \\
+        \midrule
+        \textbf{Celkové RMSE} & $\mathbf{1{,}403}$ & $\mathbf{1{,}420}$ \\
+        \textbf{Max. chyba}   & $\mathbf{3{,}131}$ & $\mathbf{3{,}144}$ \\
+        \bottomrule
     \end{tabular}
-    \caption{Porovnanie chýb RMSE modelov 1. a 2. rádu}
 \end{table}
-Model 1. rádu má nižšiu maximálnu chybu RMSE. Na základe menšej chyby modelu 1. rádu, môžem konštatovať, že model je kvalitnejší.
-Pre zvolený model 1. rádu určím sumu štvorcov odchýliek metódou najmenších štvorcov. 
-\subsection{Grafické znázornenie lepšieho modelu}
 
-\begin{figure}[H]
+Z tabuľky~\ref{tab:porovnanie_rmse} vyplýva, že oba modely dosahujú veľmi blízku celkovú presnosť. Najväčšie odchýlky oboch modelov sa vyskytujú pri skokoch 2 a 4 (nad $2~^\circ\text{C}$), kde sa najviac prejavuje rozdiel medzi priemerným zosilnením modelu a skutočným lokálnym zosilnením výmenníka v hornej oblasti výkonu. Naopak, v dolnej a strednej pracovnej oblasti (skoky 6 až 8) dosahuje model 1.~rádu veľmi dobrú zhodu s chybou pod $0{,}5~^\circ\text{C}$. Celkovo dosiahol model 1.~rádu nižšiu hodnotu celkového $\text{RMSE}$ ($1{,}403~^\circ\text{C}$ oproti $1{,}420~^\circ\text{C}$) aj nižšiu maximálnu odchýlku ($3{,}131~^\circ\text{C}$ oproti $3{,}144~^\circ\text{C}$). Keďže model 1.~rádu zároveň predstavuje jednoduchšiu štruktúru priamo vhodnú pre analytické metódy syntézy PI regulátorov, bol zvolený ako výsledný model pre nasledujúcu kapitolu.
+
+\subsection{Grafické vyhodnotenie odchýlok zvoleného modelu}
+Pre podrobnejšie posúdenie zhody zvoleného modelu 1.~rádu so skutočnou dynamikou systému boli odchýlky vyhodnotené aj graficky prostredníctvom porovnania časových priebehov a analýzy sumy štvorcov odchýlok ($\text{SSO}$).
+
+Na obr.~\ref{fig:sso1} je znázornené priame porovnanie simulovanej odozvy modelu 1.~rádu a nameranej odozvy reálneho systému v čase. 
+Vyfarbená plocha medzi oboma krivkami vizuálne zobrazuje okamžitý rozdiel $(y_i - \hat{y}_i)$, pričom väčšia plocha indikuje úseky s vyššou nepresnosťou aproximácie. 
+Z grafu je vidieť, že model spoľahlivo zachytáva charakteristickú dynamiku nábehu aj poklesu teploty, avšak mierne sa odchyľuje v ustálených hodnotách vplyvom nelinearity výmenníka.
+
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.8\textwidth]{images/SSO 1 - model vs. system.pdf}
-    \caption{Matematický model systému s nižším RMSE v porovnaní so systémom 1. rádu} % UPRAV POPIS
+    \includegraphics[width=0.75\textwidth]{images/SSO 1 - model vs. system.pdf}
+    \caption{Porovnanie odozvy zvoleného modelu 1.~rádu s nameranou odozvou systému a vyznačením rozdielovej plochy.}
     \label{fig:sso1}
 \end{figure}
-Pre model 1. rádu sa budem v nasledujúcej kapitole zaoberať syntézou regulátora.
-\begin{comment}
 
-\subsection{Porovnanie SSO v matematických modeloch}
-\subsubsection*{Model 1. rádu}
-% Doplň vyhodnotenie pre model 1. rádu
+Detailný časový priebeh štvorcov odchýlok $(y_i - \hat{y}_i)^2$ zvoleného modelu voči reálnemu systému je vykreslený na obr.~\ref{fig:sso2}. 
+Kvadratické vyjadrenie zvýrazňuje časové úseky, v ktorých je nezhoda medzi modelom a procesom najvýraznejšia. 
+Maximá krivky poukazujú najmä na prechodové oblasti po skokových zmenách, kde sa uplatňuje mierna nepresnosť dopravného oneskorenia a zmena dynamiky v rôznych pracovných bodoch, zatiaľ čo v úsekoch s takmer nulovou hodnotou krivky model veľmi presne kopíruje správanie reálneho zariadenia.
 
-\subsubsection*{Model 2. rádu}
-% Doplň vyhodnotenie pre model 2. rádu
-\end{comment}
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/SSO 2 - stvorce odchylok model vs. system.pdf}
+    \caption{Časový priebeh štvorcov odchýlok zvoleného modelu 1.~rádu voči reálnemu systému.}
+    \label{fig:sso2}
+\end{figure}
+
+Priebežný príspevok jednotlivých časových okamihov k celkovej chybe modelu dokumentuje obr.~\ref{fig:sso3}, ktorý zobrazuje kumulatívnu sumu štvorcov odchýlok v čase. 
+Strmejšie nárasty krivky korešpondujú s úsekmi najväčších odchýlok z obr.~\ref{fig:sso2}, kým plochejšie časti potvrdzujú dobrú presnosť modelu v danom časovom intervale. 
+Čiarkovaná vodorovná línia označuje výslednú celkovú hodnotu $\text{SSO}$, ku ktorej kumulatívny priebeh na konci meraného úseku konverguje.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\textwidth]{images/SSO 3 - kumulativna SSO model vs. system.pdf}
+    \caption{Kumulatívna suma štvorcov odchýlok ($\text{SSO}$) zvoleného modelu 1.~rádu voči reálnemu systému.}
+    \label{fig:sso3}
+\end{figure}

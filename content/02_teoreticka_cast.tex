@@ -1,42 +1,45 @@
 \chapter{Teoretická časť}
 \label{chap:teoreticka_cast}
 
-Teoretické základy matematického modelovania dynamických systémov, metódy experimentálnej identifikácie z prechodových charakteristík a postupy syntézy spätnoväzbových regulátorov sú podrobne spracované v literatúre~\cite{bakosova:book:2012}. Tieto všeobecné princípy tvoria metodický základ pre opis správania riadených procesov a návrh ich regulačných obvodov.
+Teoretické základy matematického modelovania dynamických systémov, metódy experimentálnej identifikácie z prechodových charakteristík a postupy syntézy spätnoväzbových regulátorov sú podrobne spracované v literatúre~\cite{bakosova:book:2012}, pričom všeobecné systémové princípy modelovania a analýzy lineárnych dynamických systémov rozvíja aj~\cite{huba:book:2002}. Tieto všeobecné princípy tvoria metodický základ pre opis správania riadených procesov a návrh ich regulačných obvodov.
 
 \section{Matematický model}
 \label{sec:matematicky_model}
 
-Matematický model~\cite{paulen:book:2026} je abstraktný formálny zápis správania sa fyzikálneho systému pomocou matematických vzťahov. Ten istý systém možno opísať viacerými ekvivalentnými formami, ktoré sa dajú medzi sebou prevádzať, pričom ich výber závisí od účelu analýzy alebo návrhu riadenia. Medzi základné formy opisu lineárnych dynamických systémov patria:
+Matematický model~\cite{huba:book:2002} je abstraktný formálny zápis (sústava matematických výrazov), ktorý vyhovujúcim spôsobom opisuje zvolené statické a dynamické vlastnosti fyzikálneho systému pomocou matematických vzťahov. Ten istý systém možno opísať viacerými ekvivalentnými formami, ktoré sa dajú medzi sebou prevádzať, pričom ich výber závisí od účelu analýzy alebo návrhu riadenia. Medzi základné formy opisu lineárnych dynamických systémov patria:
 \begin{enumerate}
-    \item \textbf{Diferenciálna rovnica} $\to$ opis v časovej oblasti prostredníctvom časových derivácií vstupnej a výstupnej veličiny~\cite{bakosova:book:2012}.
-    \item \textbf{Stavový opis} $\to$ sústava diferenciálnych rovníc prvého rádu zapísaná v maticovom tvare, vhodná najmä pre zložitejšie alebo viacrozmerné systémy.
-    \item \textbf{Prenosová funkcia \(G(s)\)} $\to$ najčastejší opis pre lineárne SISO systémy v Laplaceovej oblasti, definovaný ako pomer Laplaceovho obrazu výstupnej veličiny \(Y(s)\) a vstupnej veličiny \(U(s)\) pri nulových začiatočných podmienkach~\cite{bakosova:book:2012}.
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Diferenciálna rovnica} $\to$ vstupno-výstupný opis v časovej oblasti prostredníctvom časových derivácií vstupnej a výstupnej veličiny~\cite{bakosova:book:2012, huba:book:2002}.
+    \item \textbf{Stavový opis} $\to$ sústava \(n\) diferenciálnych rovníc prvého rádu (vektorová stavová rovnica) doplnená algebraickou výstupnou rovnicou, zapísaná v maticovom tvare, vhodná najmä pre zložitejšie alebo viacrozmerné systémy~\cite{huba:book:2002}.
+    \item \textbf{Prenosová funkcia \(G(s)\)} $\to$ najčastejší opis pre jednorozmerné lineárne SISO systémy (\textit{Single Input -- Single Output}) v Laplaceovej oblasti, definovaný ako pomer Laplaceovho obrazu výstupnej veličiny \(Y(s)\) a vstupnej veličiny \(U(s)\) pri nulových začiatočných podmienkach~\cite{bakosova:book:2012, huba:book:2002} (v~\cite{huba:book:2002} sa prenos systému označuje aj symbolom \(S(s)\)).
 \end{enumerate}
 Pre aperiodické dynamické systémy s dopravným oneskorením sa na účely návrhu riadenia štandardne používa prenosová funkcia \(n\)-tého rádu (Strejcov model)~\cite{bakosova:book:2012}:
 \begin{equation}
     G(s) = \frac{K}{(Ts + 1)^n} \, e^{-D s}
     \label{eq:prenosova_funkcia_strejc}
-\end{equation}
-kde \(s\) je premenná v Laplaceovej oblasti a jednotlivé parametre modelu majú nasledujúci význam:
+\end{equation} kde \(s\) je komplexná premenná v Laplaceovej oblasti~\cite{huba:book:2002} a jednotlivé parametre modelu majú nasledujúci význam:
 \begin{itemize}
-    \item \textbf{Zosilnenie \(K\)} $\to$ určuje pomer zmeny ustálenej hodnoty výstupnej veličiny k veľkosti skokovej zmeny vstupnej veličiny.
-    \item \textbf{Časová konštanta \(T\)} $\to$ charakterizuje zotrvačnosť a určuje rýchlosť odozvy systému (\(T > 0\)).
-    \item \textbf{Rád systému \(n\)} $\to$ udáva dynamickú zložitosť modelu, pričom \(n\) patrí do množiny kladných prirodzených čísel (\(n \in \mathbb{N}^+\), t. j. \(n = 1, 2, 3, \dots\)).
-    \item \textbf{Dopravné oneskorenie \(D\)} $\to$ predstavuje časový interval, počas ktorého výstup systému ešte nereaguje na zmenu vstupu (\(D \ge 0\)).
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Zosilnenie \(K\)} $\to$ určuje pomer zmeny ustálenej hodnoty výstupnej veličiny k veľkosti skokovej zmeny vstupnej veličiny~\cite{huba:book:2002}.
+    \item \textbf{Časová konštanta \(T\)} $\to$ charakterizuje zotrvačnosť a určuje rýchlosť odozvy systému (\(T > 0\), má rozmer času)~\cite{huba:book:2002}.
+    \item \textbf{Rád systému \(n\)} $\to$ udáva dynamickú zložitosť modelu (pri rýdzo racionálnom tvare stupeň polynómu menovateľa, resp. počet elementárnych zásobníkov energie), pričom \(n\) patrí do množiny kladných prirodzených čísel (\(n \in \mathbb{N}^+\), t. j. \(n = 1, 2, 3, \dots\))~\cite{huba:book:2002}.
+    \item \textbf{Dopravné oneskorenie \(D\)} $\to$ predstavuje časový interval, počas ktorého výstup systému ešte nereaguje na zmenu vstupu (\(D \ge 0\))~\cite{huba:book:2002}.
 \end{itemize}
 
 \section{Identifikácia}
 \label{sec:identifikacia}
 
-Identifikácia systému je proces, ktorého cieľom je získať matematický model riadeného procesu a určiť jeho štruktúru a parametre tak, aby čo najvernejšie zodpovedal skutočnému správaniu systému~\cite{bakosova:book:2012}. Podľa spôsobu získania modelu sa rozlišujú dve základné skupiny metód:
-\begin{itemize} 
-    \item \textbf{Analytická identifikácia} $\to$ model sa odvodzuje priamo z fyzikálnych a prírodovedných zákonov (zákony zachovania hmoty, energie a hybnosti)~\cite{bakosova:book:2012}.
-    \item \textbf{Experimentálna identifikácia} $\to$ model a jeho parametre sa určujú spracovaním nameraných vstupno-výstupných dát z reálneho procesu, napríklad formou aktívneho experimentu so skokovými zmenami vstupnej veličiny~\cite{bakosova:book:2012}.
+Identifikácia systému je analytická, experimentálna a vyhodnocovacia činnosť, ktorej cieľom je získať matematický model riadeného procesu a určiť jeho štruktúru a parametre tak, aby čo najvernejšie zodpovedal skutočnému správaniu systému~\cite{bakosova:book:2012, huba:book:2002}. Podľa spôsobu získania modelu sa rozlišujú dve základné skupiny metód:
+\begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Analytická identifikácia (systémová analýza)} $\to$ model sa odvodzuje priamo z fyzikálnych a prírodovedných zákonov aplikovaných na toky hmoty, energie a hybnosti~\cite{bakosova:book:2012, huba:book:2002}.
+    \item \textbf{Experimentálna identifikácia} $\to$ model a jeho parametre sa určujú spracovaním nameraných vstupno-výstupných dát z reálneho procesu, napríklad formou aktívneho experimentu so skokovými zmenami vstupnej veličiny~\cite{bakosova:book:2012, huba:book:2002}.
 \end{itemize}
 
 \subsection{Strejcova identifikačná metóda}
-Jednou z klasických metód experimentálnej identifikácie aperiodických systémov s dopravným oneskorením z prechodovej charakteristiky je \textbf{Strejcova metóda}~\cite{bakosova:book:2012}. Metóda aproximuje nameranú odozvu prenosovou funkciou v tvare rovnice~\eqref{eq:prenosova_funkcia_strejc}. Predpokladajme, že na systém v počiatočnom ustálenom stave \(y_0 = y(t_0)\) pôsobí v čase \(t_0\) skoková zmena vstupnej veličiny \(u(t)\) z hodnoty \(u_0\) na hodnotu \(u_\infty\), teda \(\Delta u = u_\infty - u_0\), pričom sa výstupná veličina \(y(t)\) ustáli na novej hodnote \(y_\infty = \lim_{t \to \infty} y(t)\). Postup určenia parametrov \(K\), \(n\), \(T\) a \(D\) z nameranej odozvy \(y(t)\) pozostáva z nasledujúcich krokov:
+Jednou z klasických metód experimentálnej identifikácie aperiodických systémov s dopravným oneskorením z prechodovej charakteristiky je \textbf{Strejcova metóda}~\cite{bakosova:book:2012}. Metóda aproximuje nameranú odozvu prenosovou funkciou v tvare rovnice~\eqref{eq:prenosova_funkcia_strejc}. Predpokladajme, že na systém v počiatočnom ustálenom stave \(y_0 = y(t_0)\) pôsobí v čase \(t_0\) skoková zmena vstupnej veličiny \(u(t)\) z hodnoty \(u_0\) na hodnotu \(u_\infty\), teda \(\Delta u = u_\infty - u_0\), pričom sa výstupná veličina \(y(t)\) ustáli na novej ustálenej hodnote \(y_\infty = \lim_{t \to \infty} y(t)\)~\cite{huba:book:2002}. Postup určenia parametrov \(K\), \(n\), \(T\) a \(D\) z nameranej odozvy \(y(t)\) pozostáva z nasledujúcich krokov:
 \begin{enumerate}
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
     \item \textbf{Výpočet zosilnenia \(K\):}
     Zosilnenie sa určí ako pomer zmeny ustálenej hodnoty výstupu a veľkosti skoku vstupnej veličiny:
     \begin{equation}
@@ -80,7 +83,6 @@ Jednou z klasických metód experimentálnej identifikácie aperiodických syst�
         \label{eq:strejc_oneskorenie}
     \end{equation}
 \end{enumerate}
-
 \begin{table}[htbp]
     \centering
     \setlength{\tabcolsep}{4.5pt}
@@ -140,7 +142,7 @@ Uzavretý regulačný obvod (URO) je súbor technických prostriedkov zabezpeču
         \node[font=\scriptsize] at ([shift={(0,-0.14)}]sum.center) {$-$};
 
         % Hlavná vetva
-        \draw[line] (input) -- node[above] {\shortstack{$w(t)$\\\footnotesize(\texttt{riadica veličina})}} (sum);
+        \draw[line] (input) -- node[above] {\shortstack{$w(t)$\\\footnotesize(\texttt{žiadaná veličina})}} (sum);
         \draw[line] (sum) -- node[above] {$e(t)$} (controller);
         \draw[line] (controller) -- node[above] {\shortstack{$u(t)$\\\footnotesize(\texttt{heater})}} (system);
         \draw[line] (system) -- coordinate (fb_point) node[above] {\shortstack{$y(t)$\\\footnotesize(\texttt{riadená veličina})}} (output);
@@ -151,43 +153,46 @@ Uzavretý regulačný obvod (URO) je súbor technických prostriedkov zabezpeču
         % Spätná väzba
         \draw[line] (fb_point) |- ([yshift=-0.5cm]system.south) -| (sum);
     \end{tikzpicture}
-    \caption{Bloková schéma uzatvoreného regulačného obvodu pre výmenník HT36X.}
+    \caption{Bloková schéma uzavretého regulačného obvodu pre výmenník HT36X.}
     \label{fig:uzatvoreny_obvod}
 \end{figure}
 Na obr.~\ref{fig:uzatvoreny_obvod} predstavujú jednotlivé signály žiadanú veličinu \(w(t)\), regulačnú odchýlku \(e(t) = w(t) - y_m(t)\), akčnú (riadiacu) veličinu \(u(t)\), poruchovú veličinu \(r(t)\), skutočný výstup systému \(y(t)\) a meraný výstupný signál \(y_m(t)\). Obvod pozostáva zo štyroch základných blokov:
 \begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
     \item \textbf{Regulátor (\(G_R(s)\))} $\to$ vyhodnocuje regulačnú odchýlku \(e(t)\) a generuje akčnú veličinu \(u(t)\).
     \item \textbf{Akčný člen (\(G_A(s)\))} $\to$ realizuje riadiaci zásah regulátora priamo na procese.
     \item \textbf{Riadený systém / sústava (\(G_P(s)\))} $\to$ samotný proces, ktorého výstup \(y(t)\) sa riadi a na ktorý pôsobia poruchy \(r(t)\).
     \item \textbf{Merací člen (\(G_m(s)\))} $\to$ sníma skutočnú výstupnú hodnotu \(y(t)\) a prevádza ju na meraný signál \(y_m(t)\).
 \end{itemize}
-Po zahrnutí akčného a meracieho člena do výsledného prenosu sústavy \(G(s) = G_P(s)G_A(s)G_m(s)\) možno pomocou algebry prenosov vyjadriť Laplaceov obraz výstupu URO vzťahom~\cite{bakosova:book:2012}:
+Po zahrnutí akčného a meracieho člena do výsledného prenosu sústavy \(G(s) = G_P(s)G_A(s)G_m(s)\) možno pomocou algebry prenosov vyjadriť Laplaceov obraz výstupu URO vzťahom~\cite{bakosova:book:2012, huba:book:2002}:
 \begin{equation}
     Y(s) = \frac{G_{pr}(s)}{1 + G(s)G_R(s)} R(s) + \frac{G(s)G_R(s)}{1 + G(s)G_R(s)} W(s)
     \label{eq:uro_vystup}
 \end{equation}
-kde \(Y(s)\), \(R(s)\) a \(W(s)\) sú Laplaceove obrazy výstupnej veličiny \(y(t)\), poruchovej veličiny \(r(t)\) a žiadanej veličiny \(w(t)\), a \(G_{pr}(s)\) je prenos poruchy. Odtiaľ priamo vyplývajú prenos riadenia \(G_{yw}(s)\) (pre \(R(s)=0\)) a prenos poruchy \(G_{yr}(s)\) (pre \(W(s)=0\))~\cite{bakosova:book:2012}:
+kde \(Y(s)\), \(R(s)\) a \(W(s)\) sú Laplaceove obrazy výstupnej veličiny \(y(t)\), poruchovej veličiny \(r(t)\) a žiadanej veličiny \(w(t)\), a \(G_{pr}(s)\) je prenos poruchy. Odtiaľ priamo vyplývajú prenos riadenia \(G_{yw}(s)\) (pre \(R(s)=0\)) a prenos poruchy \(G_{yr}(s)\) (pre \(W(s)=0\))~\cite{bakosova:book:2012, huba:book:2002}:
 \begin{equation}
     G_{yw}(s) = \frac{G(s)G_R(s)}{1 + G(s)G_R(s)}, \qquad G_{yr}(s) = \frac{G_{pr}(s)}{1 + G(s)G_R(s)}
     \label{eq:uro_prenosy}
 \end{equation}
-Spoločný menovateľ definuje charakteristickú rovnicu \(1 + G(s)G_R(s) = 0\), ktorej korene určujú stabilitu celého obvodu (pre stabilný lineárny systém musia mať všetky korene zápornú reálnu časť)~\cite{bakosova:book:2012}. Úlohou URO je zabezpečiť \textit{reguláciu} (potlačenie vplyvu porúch) a \textit{sledovanie} (rýchlu a presnú reakciu na zmenu žiadanej veličiny \(w\))~\cite{bakosova:book:2012}.
+Spoločný menovateľ definuje charakteristickú rovnicu \(1 + G(s)G_R(s) = 0\), ktorej korene určujú stabilitu celého obvodu (pre stabilný lineárny systém musia mať všetky póly zápornú reálnu časť, t. j. \(\operatorname{Re} s_i < 0\))~\cite{bakosova:book:2012, huba:book:2002}. Úlohou URO je zabezpečiť \textit{reguláciu} (potlačenie vplyvu porúch) a \textit{sledovanie} (rýchlu a presnú reakciu na zmenu žiadanej veličiny \(w\))~\cite{bakosova:book:2012}.
 
 \subsection{PID regulátory a ich syntéza}
-V priemyselnej praxi patria medzi najrozšírenejšie lineárne PID regulátory~\cite{bakosova:book:2012}. Ideálny PID regulátor spája tri zložky $\to$ proporcionálnu (P), integračnú (I) a derivačnú (D). Jeho riadiaci zákon v časovej oblasti a prenosová funkcia \(G_R(s)\) v Laplaceovej oblasti majú tvar~\cite{bakosova:book:2012}:
+V priemyselnej praxi patria medzi najrozšírenejšie lineárne PID regulátory~\cite{bakosova:book:2012}. Ideálny PID regulátor spája tri zložky $\to$ proporcionálnu (P), integračnú (I) a derivačnú (D). Jeho riadiaci zákon v časovej oblasti a prenosová funkcia \(G_R(s)\) v Laplaceovej oblasti majú tvar~\cite{bakosova:book:2012}: kde \(Z_R\) je proporcionálne zosilnenie, \(T_i\) je integračná časová konštanta a \(T_D\) je derivačná časová konštanta.
 \begin{equation}
-    u(t) = K_p \left( e(t) + \frac{1}{T_i}\int_0^t e(\tau)\,\mathrm{d}\tau + T_D \frac{\mathrm{d}e(t)}{\mathrm{d}t} \right), \qquad G_R(s) = K_p \left(1 + \frac{1}{T_i s} + T_D s\right)
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \qquad G_R(s) = Z_R \left(1 + \frac{1}{T_i s} + T_D s\right)
     \label{eq:pid_regulator}
 \end{equation}
-kde \(K_p\) je proporcionálne zosilnenie, \(T_i\) je integračná časová konštanta a \(T_D\) je derivačná časová konštanta. Jednotlivé zložky ovplyvňujú riadenie nasledujúcim spôsobom:
+%kde \(Z_R\) je proporcionálne zosilnenie, \(T_i\) je integračná časová konštanta a \(T_D\) je derivačná časová konštanta.
 \begin{itemize}
-    \item \textbf{Proporcionálna zložka (P)} $\to$ reaguje priamo úmerne na okamžitú regulačnú odchýlku \(e(t)\). Zvyšovanie \(K_p\) zrýchľuje odozvu, no samotná P zložka nedokáže úplne odstrániť trvalú regulačnú odchýlku a príliš veľké \(K_p\) vedie ku kmitaniu.
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+    \item \textbf{Proporcionálna zložka (P)} $\to$ reaguje priamo úmerne na okamžitú regulačnú odchýlku \(e(t)\). Zvyšovanie \(Z_R\) zrýchľuje odozvu, no samotná P zložka nedokáže úplne odstrániť trvalú regulačnú odchýlku a príliš veľké \(Z_R\) vedie ku kmitaniu.
     \item \textbf{Integračná zložka (I)} $\to$ integruje odchýlku v čase, čím úplne odstraňuje trvalú regulačnú odchýlku. Príliš malá hodnota \(T_i\) však zväčšuje prekmit a zhoršuje stabilitu.
     \item \textbf{Derivačná zložka (D)} $\to$ reaguje na rýchlosť zmeny odchýlky, čím tlmí kmitanie a znižuje prekmit. Zosilňuje však merací šum, preto sa v mnohých aplikáciách vynecháva.
 \end{itemize}
 Vynechaním derivačnej zložky (\(T_D = 0\)) vzniká PI regulátor s prenosovou funkciou~\cite{bakosova:book:2012}:
 \begin{equation}
-    G_R(s) = K_p \left(1 + \frac{1}{T_i s}\right)
+    G_R(s) = Z_R \left(1 + \frac{1}{T_i s}\right)
     \label{eq:pi_regulator}
 \end{equation}
 
@@ -199,6 +204,7 @@ Parametre PI regulátora možno určiť na základe identifikovaného modelu prv
 \end{equation}
 kde \(K\) je zosilnenie, \(T\) je časová konštanta a \(D\) je dopravné oneskorenie riadeného systému. Medzi často využívané metódy syntézy patria~\cite{bakosova:book:2012}:
 \begin{itemize}
+    \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
     \item \textbf{Zieglerove--Nicholsove metódy} $\to$ experimentálne pravidlá založené na prechodovej charakteristike alebo na kritickom zosilnení \(K_u\) a perióde kritických kmitov \(P_u\)~\cite{bakosova:book:2012}.
     \item \textbf{Strejcova metóda} $\to$ metóda nastavenia regulátora priamo z parametrov identifikovaného modelu pre dosiahnutie stabilnej a menej kmitavej odozvy~\cite{bakosova:book:2012}.
     \item \textbf{Analytické metódy (napr. SIMC)} $\to$ metódy vychádzajúce z požadovanej rýchlosti odozvy uzavretého obvodu, ktoré ponúkajú vyvážený kompromis medzi rýchlosťou a robustnosťou~\cite{SKOGESTAD2003291}.
@@ -210,9 +216,10 @@ Zieglerove--Nicholsove metódy patria medzi klasické experimentálne metódy na
 \begin{table}[htbp]
     \centering
     \caption{Ziegler--Nicholsova tabuľka}
+    \label{tab:zn_table}
     \begin{tabular}{lccc}
         \toprule
-        \textbf{Typ regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{\dfrac{K_p}{T_i}}$ \\[4pt]
+        \textbf{Typ regulátora} & $\mathbf{Z_R}$ & $\mathbf{T_i}$ & $\mathbf{\dfrac{Z_R}{T_i}}$ \\[4pt]
         \midrule
         P   & $\dfrac{T}{K \cdot D}$ & $\infty$ & $0$ \\[10pt]
         PI  & $0{,}9 \cdot \dfrac{T}{K \cdot D}$ & $3{,}33 \cdot D$ & $0{,}27 \cdot \dfrac{T}{K \cdot D^2}$ \\[10pt]
@@ -222,7 +229,7 @@ Zieglerove--Nicholsove metódy patria medzi klasické experimentálne metódy na
 \end{table}
 
 \subsubsection{Strejcova metóda}
-Strejcova metóda umožňuje priamy výpočet parametrov PI regulátora z parametrov identifikovaného modelu~\eqref{eq:fopdt_syntez}~\cite{bakosova:book:2012}. Integračná časová konštanta sa volí rovná časovej konštante modelu (\(T_i = T\)) a proporcionálne zosilnenie \(K_p\) sa určuje podľa vzťahu v tabuľke~\ref{tab:strejc_syntez_table}. V porovnaní so Ziegler--Nicholsovou metódou poskytuje konzervatívnejšie nastavenie, čo vedie k menšiemu prekmitu a lepšej stabilite obvodu.
+Strejcova metóda umožňuje priamy výpočet parametrov PI regulátora z parametrov identifikovaného modelu~\eqref{eq:fopdt_syntez}~\cite{bakosova:book:2012}. Integračná časová konštanta sa volí rovná časovej konštante modelu (\(T_i = T\)) a proporcionálne zosilnenie \(Z_R\) sa určuje podľa vzťahu v tabuľke~\ref{tab:strejc_syntez_table}. % V porovnaní so Ziegler--Nicholsovou metódou poskytuje konzervatívnejšie nastavenie, čo vedie k menšiemu prekmitu a lepšej stabilite obvodu.
 
 \begin{table}[htbp]
     \centering
@@ -230,15 +237,30 @@ Strejcova metóda umožňuje priamy výpočet parametrov PI regulátora z parame
     \label{tab:strejc_syntez_table}
     \begin{tabular}{lccc}
         \toprule
-        \textbf{Typ regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{\dfrac{K_p}{T_i}}$ \\[4pt]
+        \textbf{Typ regulátora} & $\mathbf{Z_R}$ & $\mathbf{T_i}$ & $\mathbf{\dfrac{Z_R}{T_i}}$ \\[4pt]
         \midrule
         PI & $\dfrac{\pi}{6} \cdot \dfrac{T}{K D}$ & $T$ & $\dfrac{\pi}{6} \cdot \dfrac{1}{K D}$ \\
         \bottomrule
     \end{tabular}
 \end{table}
 
+\subsection{Identifikácia modelu 1.~rádu}
+Pre aperiodické systémy 1.~rádu s dopravným oneskorením ($n = 1$ v rovnici~\eqref{eq:prenosova_funkcia_strejc}) má normalizovaná odozva na jednotkový skok v čase $t_0 = 0$ analytický tvar:
+\begin{equation}
+    h(t) = K\left(1 - e^{-\frac{t - D}{T}}\right) \qquad \text{pre } t \ge D
+    \label{eq:odozva_1_rad}
+\end{equation}
+V časovom okamihu $t_{63} = D + T$ nadobúda odozva hodnotu $h(D + T) = K(1 - e^{-1}) \approx 0{,}632\,K$. Po určení statického zosilnenia $K$ podľa~\eqref{eq:strejc_zosilnenie} a dopravného oneskorenia $D$ (napríklad ako času prieťahu $T_u$ z priesečníka dotyčnice v inflexnom bode s časovou osou) sa časová konštanta $T$ určí priamo odčítaním času $t_{63}$, v ktorom odozva dosiahne $63{,}2\,\%$ svojej ustálenej zmeny:
+\begin{equation}
+    T = t_{63} - D
+    \label{eq:metoda_63}
+\end{equation}
+
+
 \subsubsection{SIMC metóda}
-Metóda SIMC (\textit{Simple Internal Model Control}) je jednoduchá analytická metóda syntézy založená na modeli vnútorného riadenia~\cite{SKOGESTAD2003291}, ktorá vychádza zo znalosti prenosovej funkcie sústavy~\eqref{eq:fopdt_syntez}. Jediným ladiacim parametrom je požadovaná časová konštanta uzavretého regulačného obvodu \(\tau_c\), ktorou možno plynulo nastaviť kompromis medzi rýchlosťou odozvy a robustnosťou (odolnosťou voči neistotám modelu). Odporúčaná voľba \(\tau_c = D\) vedie k vyváženej dynamike s minimálnym prekmitom, pričom vzťahy na výpočet parametrov sú zhrnuté v tabuľke~\ref{tab:simc_syntez_table}.
+Metóda SIMC (\textit{Simple Internal Model Control}) je jednoduchá analytická metóda syntézy založená na modeli vnútorného riadenia~\cite{SKOGESTAD2003291}.
+
+Metóda vychádza z prenosovej funkcie sústavy~\eqref{eq:fopdt_syntez}. Hlavný parameter je časová konštanta URO \(\tau_c\), ktorou možno plynulo nastaviť kompromis medzi rýchlosťou odozvy a robustnosťou (odolnosťou voči neistotám modelu). Odporúčaná voľba \(\tau_c = D\) vedie k dynamike s minimálnym prekmitom, pričom sú v tabuľke~\ref{tab:simc_syntez_table}.
 
 \begin{table}[htbp]
     \centering
@@ -246,7 +268,7 @@ Metóda SIMC (\textit{Simple Internal Model Control}) je jednoduchá analytická
     \label{tab:simc_syntez_table}
     \begin{tabular}{lccc}
         \toprule
-        \textbf{Typ regulátora} & $\mathbf{K_p}$ & $\mathbf{T_i}$ \textbf{(s)} & $\mathbf{\dfrac{K_p}{T_i}}$ \\[4pt]
+        \textbf{Typ regulátora} & $\mathbf{Z_R}$ & $\mathbf{T_i}$ & $\mathbf{\dfrac{Z_R}{T_i}}$ \\[4pt]
         \midrule
         PI ($\tau_c$ všeobecne) & $\dfrac{T}{K(\tau_c + D)}$ & $\min\!\left(T,\; 4(\tau_c + D)\right)$ & $\dfrac{T}{K(\tau_c + D)\cdot\min\!\left(T,\; 4(\tau_c + D)\right)}$ \\[10pt]
         PI (pre $\tau_c = D$) & $\dfrac{T}{2 K D}$ & $\min\!\left(T,\; 8 D\right)$ & $\dfrac{T}{2 K D \cdot \min(T,\; 8 D)}$ \\
@@ -257,12 +279,13 @@ Metóda SIMC (\textit{Simple Internal Model Control}) je jednoduchá analytická
 \subsection{Kritériá kvality regulácie}
 Na objektívne porovnanie rôznych regulátorov a posúdenie stability uzavretého obvodu sa využívajú časové, integrálne a frekvenčné ukazovatele kvality~\cite{bakosova:book:2012}:
 \begin{itemize}
+    %\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
     \item \textbf{Maximálne preregulovanie (\(\sigma_{\max}\))} $\to$ vyjadruje najväčšie percentuálne prekročenie novej ustálenej hodnoty výstupu po skokovej zmene žiadanej veličiny:
     \begin{equation}
         \sigma_{\max} = \frac{y_{\max} - y_\infty}{y_\infty - y_0} \cdot 100\,\%
         \label{eq:preregulovanie}
     \end{equation}
-    kde \(y_{\max}\) je maximálna (extrémna) dosiahnutá hodnota výstupu, \(y_0\) je počiatočná ustálená hodnota a \(y_\infty\) je nová ustálená hodnota výstupu. Tento ukazovateľ je vhodný najmä pre procesy s technologickými alebo bezpečnostnými obmedzeniami, kde prekročenie požadovanej hodnoty môže viesť k znehodnoteniu produktu alebo poškodeniu zariadenia.
+    kde \(y_{\max}\) je maximálna (extrémna) dosiahnutá hodnota výstupu, \(y_0\) je počiatočná ustálená hodnota a \(y_\infty\) je nová ustálená hodnota výstupu. Tento ukazovateľ je vhodný najmä pre procesy s technologickými alebo bezpečnostnými obmedzeniami, kde prekročenie požadovanej hodnoty môže viesť k poškodeniu zariadenia.
     \item \textbf{Čas regulácie / ustálenia (\(t_r\))} $\to$ predstavuje najkratší čas od okamihu skokovej zmeny žiadanej veličiny \(t_0\), po ktorom výstupná veličina natrvalo zostane v predpísanom pásme tolerancie \(\pm\delta\) okolo ustálenej hodnoty \(y_\infty\):
     \begin{equation}
         t_r = \inf \left\{ t \ge t_0 \;\middle|\; |y(\tau) - y_\infty| \le \delta \cdot |y_\infty - y_0| \;\;\forall \tau \ge t \right\} - t_0

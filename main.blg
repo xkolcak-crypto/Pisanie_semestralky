@@ -23,32 +23,32 @@ Reallocating 'name_of_file' (item size: 1) to 8 items.
 Database file #1: bibfile.bib
 You've used 5 entries,
             2118 wiz_defined-function locations,
-            533 strings with 4872 characters,
-and the built_in function-call counts, 1279 in all, are:
-= -- 120
-> -- 52
+            534 strings with 4937 characters,
+and the built_in function-call counts, 1346 in all, are:
+= -- 125
+> -- 63
 < -- 0
-+ -- 21
-- -- 16
-* -- 72
-:= -- 231
++ -- 25
+- -- 20
+* -- 81
+:= -- 243
 add.period$ -- 16
 call.type$ -- 5
-change.case$ -- 19
+change.case$ -- 21
 chr.to.int$ -- 0
 cite$ -- 5
 duplicate$ -- 56
 empty$ -- 112
-format.name$ -- 16
-if$ -- 266
+format.name$ -- 20
+if$ -- 278
 int.to.chr$ -- 0
 int.to.str$ -- 5
 missing$ -- 7
 newline$ -- 29
 num.names$ -- 10
-pop$ -- 29
+pop$ -- 31
 preamble$ -- 1
-purify$ -- 18
+purify$ -- 20
 quote$ -- 0
 skip$ -- 31
 stack$ -- 0

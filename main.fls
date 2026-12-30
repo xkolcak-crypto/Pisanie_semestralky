@@ -602,6 +602,7 @@ OUTPUT content\02_teoreticka_cast.aux
 INPUT .\content\02_teoreticka_cast.tex
 INPUT .\content\02_teoreticka_cast.tex
 INPUT content\02_teoreticka_cast.tex
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathit.enc
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\enc\dvips\lm\lm-mathex.enc
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmr8.tfm
@@ -609,7 +610,6 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\tex\latex\lm\t1lmtt.fd
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmtt8.tfm
-INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\tfm\public\lm\ec-lmri10.tfm
 INPUT .\content\03_opis_systemu.tex
 INPUT .\content\03_opis_systemu.tex
 OUTPUT content\03_opis_systemu.aux
@@ -650,6 +650,12 @@ INPUT .\images\prechodove_charakteristiky.pdf
 INPUT .\images\prechodove_charakteristiky.pdf
 INPUT .\images\prechodove_charakteristiky.pdf
 INPUT .\images\prechodove_charakteristiky.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
+INPUT .\images\SSO 1 - model vs. system.pdf
 INPUT .\images\SSO 2 - stvorce odchylok model vs. system.pdf
 INPUT .\images\SSO 2 - stvorce odchylok model vs. system.pdf
 INPUT .\images\SSO 2 - stvorce odchylok model vs. system.pdf
@@ -662,12 +668,6 @@ INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
 INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
 INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
 INPUT .\images\SSO 3 - kumulativna SSO model vs. system.pdf
-INPUT .\images\SSO 1 - model vs. system.pdf
-INPUT .\images\SSO 1 - model vs. system.pdf
-INPUT .\images\SSO 1 - model vs. system.pdf
-INPUT .\images\SSO 1 - model vs. system.pdf
-INPUT .\images\SSO 1 - model vs. system.pdf
-INPUT .\images\SSO 1 - model vs. system.pdf
 INPUT .\content\05_synteza_pid_a_simulacia.tex
 INPUT .\content\05_synteza_pid_a_simulacia.tex
 OUTPUT content\05_synteza_pid_a_simulacia.aux
@@ -757,6 +757,8 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmex10.
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmex10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi10.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi5.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi5.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi7.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmi7.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmmib10.pfb
@@ -779,6 +781,8 @@ INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmssbx1
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmssbx10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy10.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy10.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy5.pfb
+INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy5.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy7.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmsy7.pfb
 INPUT C:\Users\alexa\AppData\Local\Programs\MiKTeX\fonts\type1\public\lm\lmtk10.pfb
